@@ -1,0 +1,21 @@
+# Work records stay on each PC; never commit them.
+*/Requests/*
+*/Logs/*
+*/Live/*
+!*/Requests/.gitkeep
+!*/Logs/.gitkeep
+!*/Live/.gitkeep
+.agent-sessions/
+__pycache__/
+_backup/
+.claude/settings.local.json
+
+# Logo Layout Tool: private token, settings and the large Node runtime.
+Logo Agent/.local/
+Logo Agent/runtime/node.exe
+
+# Big or licensed material that is not part of the team.
+3D Agent Team/References/booth-library/
+3D Agent Team/Human Scale/
+3D Agent Team/COURSE+ATTACHEMENTS/
+*.bak-*

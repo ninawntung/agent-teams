@@ -1,0 +1,7 @@
+{
+  "_note": "USD per 1 million tokens, used only for the dashboard's estimated cost. Edit when prices change. Leave a value null if unknown; cost then shows as blank. On a subscription plan (ChatGPT, Claude Pro/Max) the cost is notional: watch tokens instead.",
+  "claude-opus-5-5": {"input": 4.0, "cache_write": 5.0, "cache_read": 0.2, "output": 20.0},
+  "gpt-6.1-sol": {"input": null, "cache_write": null, "cache_read": null, "output": null},
+  "gpt-6.2-sol": {"input": null, "cache_write": null, "cache_read": null, "output": null},
+  "codex-auto-review": {"input": null, "cache_write": null, "cache_read": null, "output": null}
+}

@@ -1,0 +1,98 @@
+[
+  {
+    "family": "Quiet architectural studio",
+    "number": 0,
+    "id": "002d05738d6563ac",
+    "path": "References\\booth-library\\images\\002d05738d6563aca62fa7d9fb9908bdb37be944e7a56c155cfd3ec1516f24fd.jpg",
+    "sha256": "002d05738d6563aca62fa7d9fb9908bdb37be944e7a56c155cfd3ec1516f24fd",
+    "reason": "Rounded white/blue portal on neutral ground"
+  },
+  {
+    "family": "Quiet architectural studio",
+    "number": 17,
+    "id": "02e34adbdbaa2e8f",
+    "path": "References\\booth-library\\images\\02e34adbdbaa2e8fd437240855354e009ceb6053beba4d72ad39aa566ed92876.jpg",
+    "sha256": "02e34adbdbaa2e8fd437240855354e009ceb6053beba4d72ad39aa566ed92876",
+    "reason": "Blue wedge and timber floor against black"
+  },
+  {
+    "family": "Luminous technology",
+    "number": 257,
+    "id": "2f4820f24236aab6",
+    "path": "References\\booth-library\\images\\2f4820f24236aab654f9ed224ddb720d111901fbd122a9cfbb8dd26154827f07.jpg",
+    "sha256": "2f4820f24236aab654f9ed224ddb720d111901fbd122a9cfbb8dd26154827f07",
+    "reason": "Repeated blue ribs and illuminated floor"
+  },
+  {
+    "family": "Luminous technology",
+    "number": 783,
+    "id": "86c08783ea91be76",
+    "path": "References\\booth-library\\images\\86c08783ea91be76006fb0023b2ad5a05eb17d6354301218a6a8564917a33303.jpg",
+    "sha256": "86c08783ea91be76006fb0023b2ad5a05eb17d6354301218a6a8564917a33303",
+    "reason": "Cyan dark-stage technology hierarchy"
+  },
+  {
+    "family": "Hall context",
+    "number": 316,
+    "id": "39a1ea1c7c1d125f",
+    "path": "References\\booth-library\\images\\39a1ea1c7c1d125f6643df164ca97c061492068fefc68faed6d39800f8fbb112.jpg",
+    "sha256": "39a1ea1c7c1d125f6643df164ca97c061492068fefc68faed6d39800f8fbb112",
+    "reason": "Pavilion framed with hall structure"
+  },
+  {
+    "family": "Hall context",
+    "number": 43,
+    "id": "07592ff329b734da",
+    "path": "References\\booth-library\\images\\07592ff329b734daa31c9ebf9546a16c9bb1387f1ce59b3d77c43d9fec0b50bc.png",
+    "sha256": "07592ff329b734daa31c9ebf9546a16c9bb1387f1ce59b3d77c43d9fec0b50bc",
+    "reason": "Real merchandise and crowd atmosphere"
+  },
+  {
+    "family": "Warm retail and hospitality",
+    "number": 550,
+    "id": "5ef3ffed722fd8c1",
+    "path": "References\\booth-library\\images\\5ef3ffed722fd8c130fced4060359028e3b0505fdf913f484e83621979a40a94.tif",
+    "sha256": "5ef3ffed722fd8c130fced4060359028e3b0505fdf913f484e83621979a40a94",
+    "reason": "Timber and warm interior treatment"
+  },
+  {
+    "family": "Warm retail and hospitality",
+    "number": 171,
+    "id": "1f3221aca29ab70a",
+    "path": "References\\booth-library\\images\\1f3221aca29ab70a14f3b46961d69a7af36412aa240a6392e4ff23e1f29f7047.jpg",
+    "sha256": "1f3221aca29ab70a14f3b46961d69a7af36412aa240a6392e4ff23e1f29f7047",
+    "reason": "Cream classical arches"
+  },
+  {
+    "family": "Diagrammatic and aerial",
+    "number": 7,
+    "id": "01414bb2fdb4bd7d",
+    "path": "References\\booth-library\\images\\01414bb2fdb4bd7dca63adc5799efa0589326a39aad04d4e84f767afdf7598ab.jpg",
+    "sha256": "01414bb2fdb4bd7dca63adc5799efa0589326a39aad04d4e84f767afdf7598ab",
+    "reason": "Elevated minimal shelving presentation"
+  },
+  {
+    "family": "Diagrammatic and aerial",
+    "number": 39,
+    "id": "06b38fe5cd5c1411",
+    "path": "References\\booth-library\\images\\06b38fe5cd5c1411731b581f14eb7432753987c4569624cad6ec983bceafd6ce.png",
+    "sha256": "06b38fe5cd5c1411731b581f14eb7432753987c4569624cad6ec983bceafd6ce",
+    "reason": "Sketch presentation rather than final materials"
+  },
+  {
+    "family": "Playful and themed",
+    "number": 622,
+    "id": "69d5c2f62957aef1",
+    "path": "References\\booth-library\\images\\69d5c2f62957aef19cd2f4b6f19de97eeefb120d2f7aeb568a024be1119919ef.jpg",
+    "sha256": "69d5c2f62957aef19cd2f4b6f19de97eeefb120d2f7aeb568a024be1119919ef",
+    "reason": "Tree silhouettes and vivid accent hierarchy"
+  },
+  {
+    "family": "Playful and themed",
+    "number": 796,
+    "id": "886016b54bd92184",
+    "path": "References\\booth-library\\images\\886016b54bd92184d639578f54f769c62e7363289beb4f35d18d66ac1273ca9d.jpg",
+    "sha256": "886016b54bd92184d639578f54f769c62e7363289beb4f35d18d66ac1273ca9d",
+    "reason": "Pink toy-house language"
+  }
+]

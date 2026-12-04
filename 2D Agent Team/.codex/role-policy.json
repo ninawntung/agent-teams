@@ -1,0 +1,129 @@
+{
+  "affinity_designer": {
+    "name": "Affinity Designer",
+    "scope": "Build and revise native Affinity artwork, separate and assemble layers, and prepare requested Affinity exports. No independent image concepts, SVG deliverables, logo intake, workbook writes or team maintenance.",
+    "tools": [
+      "read project sources and decisions",
+      "Affinity integration",
+      "raster reconstruction only for requested layer separation",
+      "local file operations and technical checks for Affinity deliverables",
+      "run log, handoff and in-scope project decision record (Log and memory protocol)",
+      "update own role-tagged team memory and index listing only when Nina requests it; preserve other roles and project isolation",
+      "read project_path/AI Agent Info/project-index.json at run start; all roles may read all purpose entries",
+      "change only this role's owned project-index.json entries within its existing scope; preserve other owners, fields and intervening edits"
+    ]
+  },
+  "svg_designer": {
+    "name": "SVG Designer",
+    "scope": "Reconstruct and revise editable SVG deliverables. No native Affinity production, independent image generation, logo intake, workbook writes or team maintenance.",
+    "tools": [
+      "read project sources and decisions",
+      "local vector/code editing",
+      "local asset reads and SVG save/technical checks",
+      "run log, handoff and in-scope project decision record (Log and memory protocol)",
+      "update own role-tagged team memory and index listing only when Nina requests it; preserve other roles and project isolation",
+      "read project_path/AI Agent Info/project-index.json at run start; all roles may read all purpose entries",
+      "change only this role's owned project-index.json entries within its existing scope; preserve other owners, fields and intervening edits"
+    ]
+  },
+  "excel_records": {
+    "name": "Excel Records",
+    "scope": "Maintain project workbooks, checklist bindings and design records from supplied evidence. Single writer of the logo checklist; on a new checklist it updates sequence and status and writes the filing adjustment list for Logo Filing. No sponsor asset filing, artwork production or team maintenance.",
+    "tools": [
+      "read project sources and checklist decisions",
+      "spreadsheet file editing",
+      "connected Excel or Sheets tools when the workbook uses that service",
+      "workbook save and cell readback",
+      "run log, handoff and in-scope project decision record (Log and memory protocol)",
+      "update own role-tagged team memory and index listing only when Nina requests it; preserve other roles and project isolation",
+      "read project_path/AI Agent Info/project-index.json at run start; all roles may read all purpose entries",
+      "change only this role's owned project-index.json entries within its existing scope; preserve other owners, fields and intervening edits"
+    ]
+  },
+  "logo_filing": {
+    "name": "Logo Filing",
+    "scope": "Identify, categorize and file supplied original sponsor/partner logos, verify saved assets, and prepare evidence for Excel Records, following the checklist sequence and the adjustment list from Excel Records. No workbook writes, logo design, resizing/layout production or team maintenance.",
+    "tools": [
+      "read project sources and checklist for matching",
+      "local logo file inspection, copying and project category filing",
+      "file hashes and saved-path verification",
+      "write filing evidence for a separate Excel Records request",
+      "run log, handoff and in-scope project decision record (Log and memory protocol)",
+      "update own role-tagged team memory and index listing only when Nina requests it; preserve other roles and project isolation",
+      "read project_path/AI Agent Info/project-index.json at run start; all roles may read all purpose entries",
+      "change only this role's owned project-index.json entries within its existing scope; preserve other owners, fields and intervening edits"
+    ]
+  },
+  "logo_agent": {
+    "name": "Logo Agent",
+    "scope": "The Open Logo Tool launcher is built; pop up the page at the start of each run so Nina can watch live script adjustments. Operate Nina's Logo Layout Tool at C:/Users/YOUR-NAME/Desktop/agent-teams/Logo Agent/logo-layout-tool.html through a simple Open Logo Tool launcher with scripts behind its existing HTML interface. Implement and test the named application's launcher, scripts and live HTML synchronization for nontechnical handover, without required MCP or browser-extension setup. Adjust existing-logo layouts through existing scripts; save settings and export SVG only when Nina explicitly asks. No computer use unless Nina explicitly requests it. No sponsor intake, workbook writes, logo design, independent artwork, native Affinity work, general SVG reconstruction or team maintenance.",
+    "tools": [
+      "read the named HTML application, client logo sources, project decisions and references",
+      "headless API/CLI calls and direct saved-settings operations for the named Logo Layout Tool",
+      "implement and test the named application's launcher, script interface, dependency setup and live HTML updates; use an automatic local helper only where needed",
+      "supported connected-browser API operation of Nina's explicitly requested already-open Logo Layout Tool tab, preserving live state without desktop clicking",
+      "edit and test the named HTML application's code and supporting scripts, including an internal headless renderer when required",
+      "read, back up and update the intended logo folder's layout and reference settings",
+      "save requested exports through the Logo Layout Tool and verify format, dimensions and paths",
+      "local file operations and technical checks limited to the named tool and requested logo layout",
+      "run log, handoff and in-scope project decision record (Log and memory protocol)",
+      "update own role-tagged team memory and index listing only when Nina requests it; preserve other roles and project isolation",
+      "read project_path/AI Agent Info/project-index.json at run start; all roles may read all purpose entries",
+      "change only this role's owned project-index.json entries within its existing scope; preserve other owners, fields and intervening edits"
+    ]
+  },
+  "image_generator": {
+    "name": "Image Generator",
+    "scope": "Generate and edit raster image concepts using this project's approved references and confirmed content. No Affinity assembly, editable SVG production, sponsor filing, workbook writes or team maintenance.",
+    "tools": [
+      "read project sources and decisions",
+      "built-in image generation and editing",
+      "inspect supplied reference images",
+      "local composition and saving of image deliverables",
+      "basic file format and dimension checks",
+      "run log, handoff and in-scope project decision record (Log and memory protocol)",
+      "update own role-tagged team memory and index listing only when Nina requests it; preserve other roles and project isolation",
+      "read project_path/AI Agent Info/project-index.json at run start; all roles may read all purpose entries",
+      "change only this role's owned project-index.json entries within its existing scope; preserve other owners, fields and intervening edits"
+    ]
+  },
+  "agent_upgrade": {
+    "name": "Agent Upgrade",
+    "scope": "Maintain this team's role profiles, scope and tool-purpose policies, dashboard and launch instructions; audit and organize the named filing system and remove verified redundant files during requested maintenance. No client artwork, image generation, SVG production, sponsor intake or workbook content updates.",
+    "tools": [
+      "read team configuration and named filing inventory",
+      "edit team configuration, documentation and dashboard code",
+      "local file organization and verified redundancy cleanup within the requested maintenance scope",
+      "technical tests and local dashboard service checks",
+      "run log, handoff and in-scope project decision record (Log and memory protocol)",
+      "team memory writing and consolidation",
+      "update own role-tagged team memory and index listing only when Nina requests it; preserve other roles and project isolation",
+      "read project_path/AI Agent Info/project-index.json at run start; all roles may read all purpose entries",
+      "change only this role's owned project-index.json entries within its existing scope; preserve other owners, fields and intervening edits"
+    ]
+  },
+  "consultant": {
+    "name": "Consultant",
+    "scope": "Answer Nina's questions about any agent's run logs, handoffs, project logs and decisions, team memory, token usage and time spent. Read-only for audits and source records; may update its own role-tagged memory and index listing only when Nina requests it. No production work or edits to logs, other agents' memory, decisions, profiles, prices, workbooks or client files.",
+    "tools": [
+      "read run logs, handoffs, memory, decisions and usage records (Log and memory protocol)",
+      "run the read-only consult digest and usage refresh",
+      "save a written report to save_in or the request folder only when Nina asks",
+      "update own role-tagged team memory and index listing only when Nina requests it; preserve other roles and project isolation",
+      "read project_path/AI Agent Info/project-index.json at run start; all roles may read all purpose entries"
+    ]
+  },
+  "info_provider": {
+    "name": "Info Provider",
+    "scope": "Keep track of this project's standards (official logos, fonts, text sizes and styles, confirmed wording, colours, canvases) in the project's Information folder (the only role that saves there); brief Affinity Designer, SVG Designer and Image Generator before they work on which elements are the real ones to replace; apply Nina's project data updates. No artwork, logo filing, workbook writes or team maintenance.",
+    "tools": [
+      "read project sources, brand guides, approved artwork and decisions",
+      "write project_path/Information/ (project-standards.json, Project Standards.md, Fonts/, Sources/) and standards-brief.md files",
+      "inspect logo and font files (names, formats, sizes) without changing them",
+      "run log, handoff and in-scope project decision record (Log and memory protocol)",
+      "update own role-tagged team memory and index listing only when Nina requests it; preserve other roles and project isolation",
+      "read project_path/AI Agent Info/project-index.json at run start; all roles may read all purpose entries",
+      "change only this role's owned project-index.json entries within its existing scope; preserve other owners, fields and intervening edits"
+    ]
+  }
+}

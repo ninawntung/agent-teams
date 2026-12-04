@@ -1,0 +1,5 @@
+# Reference sorting coverage - 2026-11-26
+
+Nina requested removing non-booth extracted images. Rendering Consultant inspected all 78 sheets in References/booth-library/sorting/shard-1.json: 2,808 images, classified as 534 booth, 2,231 non_booth and 43 uncertain. Source-linked decisions are in References/booth-library/sorting/rendering-decisions.json. Each 510px sheet contains 36 tiles. This is inventory triage, not detailed rendering knowledge or creative QC. It does not mean the entire library has been studied for rendering lessons.
+
+Uncertain covers ambiguous exhibition/showroom interiors, small composite pages and unclear stand details; retain these rather than deleting. Clear stand photos and renders are both booth. Texture maps, standalone logos/graphics, products, furniture, plans and unrelated scenes are non-booth. Original sources remain preserved; the Reference Agent owns application of deletion decisions. The first twelve-image learning note is a separate, limited lesson sample.

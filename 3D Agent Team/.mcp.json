@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "omnibridge": {
+      "type": "stdio",
+      "command": "C:\\Users\\YOUR-NAME\\.local\\bin\\omnibridge.exe",
+      "args": []
+    },
+    "freecad": {
+      "type": "stdio",
+      "command": "C:\\Users\\YOUR-NAME\\anaconda3\\envs\\py312\\Scripts\\uvx.exe",
+      "args": [
+        "freecad-mcp"
+      ]
+    }
+  }
+}

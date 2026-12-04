@@ -1,0 +1,19 @@
+# 3D booth team Codex settings. Model defaults match the Astra team; Agent Upgrade maintains this file.
+model = "gpt-6-astra"  # Nina 2026-11-26: all agents default to GPT-6 Astra
+model_reasoning_effort = "medium"
+
+# OmniBridge: AutoCAD (full AutoCAD only).
+[mcp_servers.omnibridge]
+command = "C:\\Users\\YOUR-NAME\\.local\\bin\\omnibridge.exe"
+args = []
+
+# SketchUp + V-Ray trial combination (Nina 2026-11-30): live SketchUp through the su_mcp plugin (port 9876).
+[mcp_servers.sketchup]
+command = 'C:\Users\YOUR-NAME\AppData\Local\Programs\Python\Python311\python.exe'
+args = ['C:\Users\YOUR-NAME\.claude\mcp\sketchup_bridge\server.py']
+
+
+# Per-role overrides (read by Dashboard/app.py; the Coordinator passes them to subagents where the host allows).
+# Nina 2026-11-27: Design reads shapes from the mood picture (stage 4 and the silhouette check), so it thinks harder.
+[role_defaults.design_consultant]
+model_reasoning_effort = "high"

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2D Team · Live workspace</title>
+<style>
+:root{--ink:#1d2b3a;--line:#dde2ea;--muted:#64707e;--bg:#eef1f5;--card:#fff;--accent:#23513f}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg);font:15px "Segoe UI",sans-serif}
+header{height:66px;background:#183d34;color:#eef3f8;display:flex;align-items:center;gap:14px;padding:0 max(4vw,20px)}header strong{font-size:22px;letter-spacing:-.5px}header small{border-left:1px solid #5c7f72;padding-left:14px;color:#cddcd5}
+main{max-width:1320px;margin:26px auto 50px;padding:0 22px}h1{font-size:30px;font-weight:650;letter-spacing:-1px;margin:0 0 6px}.intro{margin:0 0 22px;color:var(--muted)}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:20px}h2{margin:0;font-size:19px}h3{font-size:15px;margin:18px 0 8px}
+.head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.hint{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.card{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fafbfd;min-height:96px}
+.card.coord{grid-column:span 2;border-width:2px}
+.card .top{display:flex;align-items:center;gap:8px;font-weight:650}.dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;background:#c3c9d2}
+.card .task{font-size:13px;margin:6px 0 4px;overflow-wrap:anywhere}.card .meta{font-size:12px;color:var(--muted)}
+.card .for{display:inline-block;font-size:11px;font-weight:650;background:#e6eef8;color:#2c4a6e;border-radius:6px;padding:1px 6px;margin:5px 0 0}
+.state{font-size:11px;font-weight:650;text-transform:uppercase;letter-spacing:.04em;margin-left:auto;color:var(--muted)}
+.s-working{border-color:#7fb38a;background:#f1faf2}.s-working .dot{background:#2f9e4f;animation:pulse 1.4s infinite}
+.s-active .dot{background:#6fbf84}.s-waiting{border-color:#e2c27a;background:#fffaf0}.s-waiting .dot{background:#e0a31a}
+.s-blocked{border-color:#e39a9a;background:#fff4f4}.s-blocked .dot{background:#d23f3f}.s-stale .dot{background:#9aa3ad}.s-done .dot{background:#5c84b8}
+.s-idle{opacity:.72}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #2f9e4f66}70%{box-shadow:0 0 0 7px #2f9e4f00}100%{box-shadow:0 0 0 0 #2f9e4f00}}
+.steps{display:flex;gap:4px;flex-wrap:wrap;margin-top:8px}.step{flex:1 1 90px;font-size:11px;border:1px solid var(--line);border-radius:7px;padding:4px 6px;background:#fff;color:var(--muted)}
+.step.done{background:#eef8ef;border-color:#9fcca8;color:#2d6b3b}.step.current{background:#fff8ea;border-color:#e6c47f;color:#7a5300;font-weight:650}
+.live-grid{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(280px,1fr);gap:18px}
+#feed{list-style:none;padding:0;margin:0;max-height:430px;overflow:auto}#feed li{border-bottom:1px solid #eceff3;padding:7px 0;font-size:13px;line-height:1.45}#feed time{color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.r-fail,.r-blocked{color:#c03535;font-weight:600}.r-pending{color:#a87500}
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:20px;align-items:start}
+.agent{width:100%;border:1px solid transparent;background:transparent;padding:10px;display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;border-radius:10px;color:inherit;margin-bottom:3px;font:inherit}
+.agent:hover{background:#f2f5f9}.agent[aria-pressed=true]{background:#e9f2e2;border-color:#afc99a}.agent b{display:block;font-size:14px}.agent small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.symbol{background:#dfe9e2;border-radius:8px;width:32px;height:32px;display:grid;place-items:center;font-weight:700;flex-shrink:0}.agent.team .symbol{background:#183d34;color:#fff}
+.group{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:12px 0 4px 4px}
+#chosen{font-size:24px;font-weight:650;margin:0 0 6px}#role-scope{line-height:1.55;margin:0 0 18px}
+label{display:block;font-weight:650;font-size:14px}textarea{font:inherit;width:100%;resize:vertical;padding:14px;border:1px solid var(--line);border-radius:10px;min-height:150px;margin:8px 0 16px;line-height:1.55;background:#fcfdfe}
+input.folder,select{font:inherit;width:100%;padding:11px;margin:8px 0 0;border:1px solid var(--line);border-radius:10px;background:#fcfdfe}
+.folder-grid,.delivery-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.delivery{background:#f5f7fa;border:1px solid var(--line);border-radius:12px;padding:16px;margin:20px 0}
+.workflows{background:#f3f8f1;border:1px solid #c9dcc0;border-radius:12px;padding:14px 16px;margin:0 0 18px}.workflows[hidden]{display:none}
+.wf{display:flex;gap:10px;align-items:flex-start;margin:8px 0;cursor:pointer;font-weight:600}.wf input{width:18px;height:18px;margin-top:2px;accent-color:#28523f}.wf span small{display:block;font-weight:400;color:var(--muted);font-size:12px;line-height:1.5;margin-top:2px}
+.new-agent-option{display:flex;align-items:center;gap:9px;margin-top:14px;cursor:pointer;width:fit-content}
+#drop{border:1px dashed #9fb0a8;border-radius:10px;background:#f7faf8;padding:16px;width:100%;cursor:pointer;color:var(--accent);margin:8px 0;font:inherit}#drop.over{background:#e2efe6}
+#list{padding:0;margin:0}#list li{display:flex;justify-content:space-between;gap:12px;font-size:14px;margin:5px 0;overflow-wrap:anywhere}#list li button{background:none;border:0;cursor:pointer;color:var(--muted)}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:18px}.run{background:var(--accent);color:#fff;border:0;border-radius:10px;padding:13px 24px;cursor:pointer;font:600 15px "Segoe UI",sans-serif}.run:disabled{opacity:.6}
+#result:empty{display:none}#result{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;background:#f1f6f2;border-radius:10px;padding:12px;margin:14px 0 0}
+.ghost{background:#fff;border:1px solid #afc99a;color:var(--accent);border-radius:8px;padding:7px 14px;cursor:pointer;font:600 13px "Segoe UI",sans-serif}
+table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:8px 10px;border-bottom:1px solid #e6e9ee;white-space:nowrap}th{font-size:12px;background:#f5f7fa}td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}tr.heavy td{background:#fdf1e4}.tablewrap{overflow-x:auto}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #648853;outline-offset:2px}
+@media(max-width:980px){.live-grid,.layout{grid-template-columns:1fr}.folder-grid,.delivery-grid{grid-template-columns:1fr}.card.coord{grid-column:auto}}
+</style></head><body>
+<header><strong>2D Team</strong><small>Live workspace</small></header>
+<main><h1>Team workspace</h1><p class="intro">Watch which agents are working right now and for which Coordinator, and send instructions to a Team Coordinator or one agent.</p>
+
+<section id="live" aria-labelledby="live-title">
+ <div class="head"><h2 id="live-title">Live team board</h2><span class="hint" id="live-updated">Connecting…</span></div>
+ <div class="live-grid">
+  <div><div class="cards" id="cards" aria-live="polite"></div></div>
+  <div><h3 style="margin-top:0">Recent steps</h3><ul id="feed"></ul></div>
+ </div>
+ <p class="hint">Green pulsing = working now · amber = waiting for another agent or you · red = blocked · grey = stale (no update for 30 min) · blue = done. The blue tag on a card shows which Coordinator the agent is working for; one agent can show a card for each Coordinator. Refreshes every 3 seconds.</p>
+</section>
+
+<div class="layout">
+ <section aria-labelledby="pick"><h2 id="pick" style="margin-bottom:8px">Choose who to ask</h2><div id="agents"></div></section>
+ <section><h2 id="chosen"></h2><p class="hint" id="role-scope"></p>
+  <form id="job">
+   <fieldset class="workflows" id="workflows" hidden><legend class="hint">Workflow for this Coordinator (optional, tick one)</legend>
+    <label class="wf" for="wf-image"><input type="checkbox" id="wf-image" value="image_separation"><span>Image separation task<small>Image Generator makes 3 options → you pick (or ask for more) → you choose Affinity Designer or SVG Designer → Info Provider briefs the standards → separation with editable text.</small></span></label>
+    <label class="wf" for="wf-logo"><input type="checkbox" id="wf-logo" value="logo_update"><span>Logo update task<small>Excel Records reads your checklist (and any new Excel sheet) → Logo Filing files the SVG logos in class and sequence order → Excel Records updates status → you are asked whether you need a new logo output (total size, categories, logos per row) → Logo Agent adjusts it live in the HTML for your final check. You are asked for the checklist if none is recorded.</small></span></label>
+   </fieldset>
+   <label for="brief">Your request</label><textarea id="brief" required maxlength="20000"></textarea>
+   <div class="folder-grid"><div><label for="project-path">Project</label><input class="folder" id="project-path" list="recent-project-paths" type="text" placeholder="C:\Clients\Harbour" maxlength="4096"><p class="hint">Client project root. Agent records stay in its AI Agent Info folder.</p></div>
+   <div><label for="save-in">Save in</label><input class="folder" id="save-in" type="text" placeholder="Optional output folder" maxlength="4096"><p class="hint">Optional output folder for the finished files.</p></div></div>
+   <datalist id="recent-project-paths"></datalist>
+   <label for="files">Attachments</label><input type="file" multiple id="files" hidden><button id="drop" type="button">＋ Choose files, drop them here, or paste an image</button><ul id="list"></ul>
+   <div class="delivery"><div class="delivery-grid"><div><label for="engine">Run with</label><select id="engine"><option value="codex">Codex (ChatGPT)</option><option value="claude">Claude Opus 5.5</option></select></div>
+    <div><label for="session">Current agent window</label><select id="session"></select></div></div>
+    <label class="new-agent-option" for="new-agent"><input id="new-agent" type="checkbox">New window</label><p class="hint" id="delivery-note">Checked: Send opens a new window. For the Team Coordinator each new window gets the next free number (01, 02 …) in its title. Unchecked: sends to the selected window.</p></div>
+   <div class="actions"><span class="hint" id="hint"></span><button id="run" class="run">Send ↗</button></div><p id="result" role="status"></p></form></section>
+</div>
+
+<section id="usage" aria-labelledby="usage-title"><div class="head"><h2 id="usage-title">時間與訂閱額度百分比</h2><button type="button" class="ghost" id="usage-refresh">更新記錄</button></div>
+ <p class="hint" id="usage-note">帳戶層面的任務期間觀察，並非專案精確用量。經過時間包含等待，並非實際運算時間。百分比不變不代表零用量；不同視窗不可相加。</p>
+ <p class="hint" id="usage-project"></p><h3>Top 3 · 觀察到的帳戶額度增幅</h3>
+ <p class="hint" id="quota-ranking-note">按相同額度類型及視窗長度分組；每筆為單一視窗內的任務片段，不是任務精確成本。</p>
+ <div id="quota-top3"></div><h3>完整任務記錄</h3><div class="tablewrap"><table id="usage-runs"></table></div></section>
+
+<section id="tokens" aria-labelledby="tokens-title"><div class="head"><h2 id="tokens-title">Token records</h2><button type="button" class="ghost" id="tokens-refresh">Refresh tokens</button></div>
+ <p class="hint" id="tokens-note">Each agent's share of all recorded tokens (including cached input) in the last 7 days, across Codex and Claude. Time runs from an agent's first to last response, including waiting. Highlighted runs used over 2× that agent's usual total.</p>
+ <h3>Ranking</h3><div class="tablewrap"><table id="tokens-summary"></table></div>
+ <h3>Recent runs</h3><div class="tablewrap"><table id="tokens-runs"></table></div></section>
+</main>
+<script>
+const KEY={{ token|tojson }};
+const rolePolicy={{ roles|tojson }};
+const profiles=[
+ ['coordinator','Team Coordinator','Runs the team · 01, 02 …','T','Team, for this project: [what you need]. Requirement: [size, wording, style].','Team'],
+ ['image_generator','Image Generator','Options & concepts','✦','Read my project information and references, then generate three option images in the same style using the confirmed wording and details.','Concept & standards'],
+ ['info_provider','Info Provider','Project standards & data updates','i','Update the project standards: [logo / font / text size / wording change]. Or: list the current standards for this project.','Concept & standards'],
+ ['affinity_designer','Affinity Designer','Layers, layout & location.json','◩','Separate the attached artwork into layers, assemble it in Affinity, and save the native layered .af file with location.json. Keep ordinary text editable and preserve original logos.','Production'],
+ ['svg_designer','SVG Designer','Editable vectors','◇','Rebuild this concept as an editable SVG with live text.','Production'],
+ ['logo_filing','Logo Filing','Logo filing only','◉','File these logos for this project following the checklist classes and sequence, and prepare verified evidence for Excel Records.','Logos & records'],
+ ['excel_records','Excel Records','Checklist & workbook updates','▦','Here is the new logo checklist: update the sequence and status, and list the filing adjustments for Logo Filing.','Logos & records'],
+ ['logo_agent','Logo Agent','Logo Layout Tool','L','Open the Logo Tool page so I can watch, then adjust the layout below through the existing launcher scripts. Logo folder: [paste folder path]. Change: [what you want]. Save and export SVG only when I say so.','Logos & records'],
+ ['consultant','Consultant','Logs, tokens & time','?','Which agents used the most tokens and time this week, what did each run do, and is anything unfinished or failed?','Support'],
+ ['agent_upgrade','Agent Upgrade','Roles & filing maintenance','⚙','Review the agent roles and allowed tools, or audit this named folder, organize its files and remove verified redundant copies.','Support']
+].filter(p=>rolePolicy[p[0]]);
+const el=id=>document.getElementById(id);
+const nameOf=id=>{if(/^coordinator_\d+$/.test(id||''))return 'Coordinator '+id.split('_')[1];return (rolePolicy[id]&&rolePolicy[id].name)||id||'(no request)'};
+const sessionSelect=el('session'),newAgent=el('new-agent');
+const wfBoxes=[el('wf-image'),el('wf-logo')];
+const recentKey='astra-recent-project-paths';
+let recentProjects=[];
+try{const saved=JSON.parse(localStorage.getItem(recentKey)||'[]');if(Array.isArray(saved))recentProjects=saved.filter(p=>typeof p==='string'&&p.trim()).slice(0,12)}catch{}
+function renderRecent(){el('recent-project-paths').replaceChildren(...recentProjects.map(p=>new Option(p,p)))}
+function rememberProject(p){if(!p)return;recentProjects=[p,...recentProjects.filter(x=>x.toLowerCase()!==p.toLowerCase())].slice(0,12);try{localStorage.setItem(recentKey,JSON.stringify(recentProjects));localStorage.setItem('astra-watch-project',p)}catch{}renderRecent()}
+renderRecent();
+async function checkProject(p){if(!p)return '';const r=await fetch('/project-path/check',{method:'POST',headers:{'X-Astra-Key':{{ token|tojson }},'Content-Type':'application/json'},body:JSON.stringify({project_path:p})});const d=await r.json();if(!r.ok)throw Error(d.error||'Could not check the project folder.');return d.project_path}
+let sessions=[],selectedSessions={},active=0,busy=false;
+try{selectedSessions=JSON.parse(localStorage.getItem('astra-sessions')||'{}')}catch{}
+let watched='';try{watched=localStorage.getItem('astra-watch-project')||''}catch{}
+const drafts=profiles.map(p=>({text:p[4],files:[],status:'',saveIn:'',projectPath:watched,projectEdited:false,newAgent:false,workflow:''}));
+let group='';
+profiles.forEach(([id,name,sub,icon,,grp],i)=>{
+ if(grp!==group){group=grp;const g=document.createElement('div');g.className='group';g.textContent=grp;el('agents').append(g)}
+ const b=document.createElement('button');b.type='button';b.className='agent'+(id==='coordinator'?' team':'');
+ const s=document.createElement('span');s.className='symbol';s.textContent=icon;s.setAttribute('aria-hidden','true');
+ const box=document.createElement('span');const l=document.createElement('b');l.textContent=name;const sm=document.createElement('small');sm.textContent=sub;box.append(l,sm);b.append(s,box);
+ b.onclick=()=>{if(busy)return;saveDraft();active=i;render()};b.dataset.index=i;el('agents').append(b)});
+function saveDraft(){const d=drafts[active];d.text=el('brief').value;d.saveIn=el('save-in').value;d.projectPath=el('project-path').value}
+wfBoxes.forEach(box=>box.onchange=()=>{wfBoxes.forEach(o=>{if(o!==box)o.checked=false});drafts[active].workflow=box.checked?box.value:''});
+const engineName=()=>el('engine').value==='claude'?'Claude':'Codex';
+el('project-path').addEventListener('input',()=>{drafts[active].projectEdited=true});
+const sessionKey=()=>profiles[active][0]+':'+el('engine').value;
+function renderSessions(){const key=sessionKey();const m=sessions.filter(s=>s.agent===profiles[active][0]&&s.engine===el('engine').value);sessionSelect.replaceChildren();
+ if(!m.length)sessionSelect.add(new Option('No open window · tick New window',''));
+ m.forEach(s=>sessionSelect.add(new Option(s.name+' · '+engineName()+' · '+s.id.slice(0,6),s.id)));
+ sessionSelect.disabled=busy||newAgent.checked;if(m.some(s=>s.id===selectedSessions[key]))sessionSelect.value=selectedSessions[key];
+ const chosen=m.find(s=>s.id===sessionSelect.value);const d=drafts[active];
+ if(!newAgent.checked&&chosen&&chosen.project_path&&!d.projectEdited){d.projectPath=chosen.project_path;el('project-path').value=d.projectPath}
+ el('project-path').title=chosen&&chosen.project_path?'Selected window project: '+chosen.project_path:'';
+ selectedSessions[key]=sessionSelect.value;try{localStorage.setItem('astra-sessions',JSON.stringify(selectedSessions))}catch{}}
+sessionSelect.onchange=()=>{drafts[active].projectEdited=false;const chosen=sessions.find(s=>s.id===sessionSelect.value);if(chosen&&chosen.project_path){drafts[active].projectPath=chosen.project_path;el('project-path').value=chosen.project_path}selectedSessions[sessionKey()]=sessionSelect.value;try{localStorage.setItem('astra-sessions',JSON.stringify(selectedSessions))}catch{}};
+async function refreshSessions(){const r=await fetch('/sessions');if(!r.ok)throw Error('Could not load agent windows.');sessions=(await r.json()).sessions;renderSessions()}
+function showEngine(){const coord=profiles[active][0]==='coordinator';el('hint').textContent=newAgent.checked?(coord?'A new numbered Team Coordinator window opens when you send.':'A new '+engineName()+' window opens when you send.'):'Continues in the selected '+engineName()+' window.';renderSessions()}
+newAgent.onchange=()=>{drafts[active].newAgent=newAgent.checked;showEngine()};
+try{el('engine').value=localStorage.getItem('astra-engine')||'codex'}catch{}
+el('engine').onchange=()=>{try{localStorage.setItem('astra-engine',el('engine').value)}catch{}showEngine()};
+function render(){const d=drafts[active];const id=profiles[active][0];el('role-scope').textContent=rolePolicy[id].scope;
+ el('agents').querySelectorAll('.agent').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.index)===active)));
+ el('workflows').hidden=id!=='coordinator';wfBoxes.forEach(b=>b.checked=b.value===d.workflow);
+ el('chosen').textContent=profiles[active][1];el('brief').value=d.text;el('save-in').value=d.saveIn;el('project-path').value=d.projectPath;el('result').textContent=d.status;newAgent.checked=d.newAgent;showFiles();showEngine()}
+function showFiles(){el('list').replaceChildren();drafts[active].files.forEach((f,i)=>{const li=document.createElement('li');const n=document.createElement('span');n.textContent=f.name;const b=document.createElement('button');b.type='button';b.textContent='Remove';b.onclick=()=>{if(!busy){drafts[active].files.splice(i,1);showFiles()}};li.append(n,b);el('list').append(li)})}
+function add(items){if(!busy){drafts[active].files.push(...items);showFiles()}}
+document.addEventListener('paste',e=>{if(busy||e.defaultPrevented||!e.clipboardData)return;const imgs=Array.from(e.clipboardData.files).filter(f=>f.type.startsWith('image/'));if(!imgs.length)return;e.preventDefault();add(imgs)});
+el('drop').onclick=()=>el('files').click();el('files').onchange=e=>{add(e.target.files);e.target.value=''};
+el('drop').ondragover=e=>{e.preventDefault();el('drop').classList.add('over')};el('drop').ondragleave=()=>el('drop').classList.remove('over');el('drop').ondrop=e=>{e.preventDefault();el('drop').classList.remove('over');add(e.dataTransfer.files)};
+function lock(on){busy=on;['brief','save-in','project-path'].forEach(i=>el(i).readOnly=on);el('run').disabled=on;el('engine').disabled=on;newAgent.disabled=on;wfBoxes.forEach(b=>b.disabled=on);sessionSelect.disabled=on||newAgent.checked}
+el('job').onsubmit=async e=>{e.preventDefault();if(busy)return;if(!newAgent.checked&&!sessionSelect.value){el('result').textContent='No window is open for this choice. Tick New window, then Send.';return}
+ const d=drafts[active];saveDraft();const who=profiles[active][1];const form=new FormData();form.set('session_id',sessionSelect.value);form.set('new_agent',String(newAgent.checked));form.set('agent',profiles[active][0]);form.set('engine',el('engine').value);form.set('request',d.text);form.set('save_in',d.saveIn);form.set('workflow',profiles[active][0]==='coordinator'?d.workflow:'');d.files.forEach(f=>form.append('files',f));
+ lock(true);el('result').textContent='Saving instruction for '+who+'…';
+ try{const checked=await checkProject(d.projectPath.trim());d.projectPath=checked;el('project-path').value=checked;form.set('project_path',checked);
+  const r=await fetch('/requests',{method:'POST',headers:{'X-Astra-Key':KEY},body:form});if(r.status===413)throw Error('Upload exceeds the 512 MB limit. Split the batch and try again.');
+  const data=await r.json();if(!r.ok){if(newAgent.checked&&data.session_id){selectedSessions[sessionKey()]=data.session_id;d.newAgent=false;await refreshSessions()}throw Error(data.error||'Request failed.')}
+  rememberProject(checked);selectedSessions[sessionKey()]=data.session_id;d.newAgent=false;await refreshSessions().catch(()=>{});
+  d.status=(data.delivery&&data.delivery.message||'Saved to the agent queue; receipt is not confirmed.')+'\nFor '+(data.name||who)+' ? Replies appear in its agent window.\nSaved in '+data.folder;d.files=[];d.text=profiles[active][4];d.workflow='';render();pollLive()}
+ catch(err){d.status=err.message;el('result').textContent=d.status}finally{lock(false)}};render();refreshSessions().catch(err=>{el('result').textContent=err.message});
+
+/* ---------- live board ---------- */
+function ago(min){if(min==null)return '';if(min<1)return 'just now';if(min<60)return Math.round(min)+' min ago';return Math.round(min/60)+' h ago'}
+const STATE_LABEL={working:'Working',active:'Active',waiting:'Waiting',blocked:'Blocked',stale:'Stale',done:'Done',idle:'Idle'};
+const WF_LABEL={image_separation:'Image separation',logo_update:'Logo update',general:'General'};
+function card(c){const d=document.createElement('div');d.className='card s-'+c.state+(c.coordinator?' coord':'');
+ const top=document.createElement('div');top.className='top';const dot=document.createElement('span');dot.className='dot';const n=document.createElement('span');n.textContent=c.name;top.append(dot,n);
+ const st=document.createElement('span');st.className='state';st.textContent=STATE_LABEL[c.state]||c.state;top.append(st);
+ d.append(top);if(c.by_name&&!c.coordinator){const f=document.createElement('span');f.className='for';f.textContent='for '+c.by_name;d.append(f)}
+ const task=document.createElement('div');task.className='task';task.textContent=c.task||(c.last_event?'Last: '+c.last_event.act:(c.coordinator?'Window open · no status yet':'No activity yet'));
+ const meta=document.createElement('div');meta.className='meta';const bits=[];if(c.workflow&&WF_LABEL[c.workflow])bits.push(WF_LABEL[c.workflow]);if(c.stage)bits.push('step '+c.stage);if(c.project)bits.push(c.project.split(/[\\/]/).pop());if(c.age_min!=null)bits.push(ago(c.age_min));if(c.windows)bits.push(c.windows+' window'+(c.windows>1?'s':'')+' open');meta.textContent=bits.join(' · ');
+ d.append(task,meta);
+ if(c.steps){const row=document.createElement('div');row.className='steps';c.steps.forEach(s=>{const x=document.createElement('span');x.className='step '+s.state;x.textContent=s.label;row.append(x)});d.append(row)}
+ return d}
+function renderFeed(feed){const ul=el('feed');ul.replaceChildren();if(!feed.length){const li=document.createElement('li');li.className='hint';li.textContent='No steps logged in the last 2 days.';ul.append(li);return}
+ feed.forEach(f=>{const li=document.createElement('li');const t=document.createElement('time');t.textContent=(f.t||'').slice(5).replace('T',' ');const who=document.createElement('b');who.textContent=f.name+' ';const act=document.createElement('span');act.textContent=f.act+' ';const res=document.createElement('span');res.className='r-'+f.result;res.textContent='('+f.result+')';li.append(t,who,act,res);ul.append(li)})}
+let polling=false;
+async function pollLive(){if(polling)return;polling=true;try{const r=await fetch('/live',{cache:'no-store',signal:AbortSignal.timeout(10000)});if(!r.ok)throw Error('status '+r.status);const data=await r.json();
+  el('cards').replaceChildren(...data.cards.map(card));renderFeed(data.feed);
+  const working=data.cards.filter(c=>c.state==='working').length;const coords=data.cards.filter(c=>c.coordinator&&c.windows).length;
+  el('live-updated').textContent=(working?working+' working now · ':'Nobody working now · ')+(coords?coords+' Coordinator window'+(coords>1?'s':'')+' open · ':'')+'updated '+data.updated.slice(11)}
+ catch(err){el('live-updated').textContent='Live board offline: '+err.message}finally{polling=false}}
+pollLive();setInterval(pollLive,3000);setInterval(()=>refreshSessions().catch(()=>{}),10000);
+window.addEventListener('focus',()=>pollLive());
+el('project-path').addEventListener('change',()=>loadUsage());
+
+/* ---------- time and subscription observations (same as the 3D team) ---------- */
+const missing='無資料';
+const pct=n=>n==null?missing:Number(n).toLocaleString('zh-HK',{maximumFractionDigits:4})+'%';
+const windowLabel=r=>r.slot==null?missing:(r.slot==='primary'?'主要':'次要')+' · '+(r.window_minutes==null?missing:(r.window_minutes%1440===0?r.window_minutes/1440+' 日':r.window_minutes%60===0?r.window_minutes/60+' 小時':r.window_minutes+' 分鐘'))+(r.limit_id?' · '+r.limit_id:'');
+const quotaChange=r=>r.delta_pp==null?missing:r.delta_pp===0?'顯示不變（非零用量）':'+'+Number(r.delta_pp).toLocaleString('zh-HK',{maximumFractionDigits:4})+' 個百分點';
+function fillTable(table,cols,rows,empty,rowClass){table.replaceChildren();const h=table.createTHead().insertRow();cols.forEach(([l,,num])=>{const th=document.createElement('th');th.textContent=l;if(num)th.className='num';h.append(th)});
+ const body=table.createTBody();if(!rows.length){const c=body.insertRow().insertCell();c.colSpan=cols.length;c.textContent=empty||missing;return}
+ rows.forEach(row=>{const tr=body.insertRow();if(rowClass)tr.className=rowClass(row);cols.forEach(([,v,num])=>{const td=tr.insertCell();const val=v(row);td.textContent=val==null?(empty?'':missing):val;if(num)td.className='num'})})}
+let usageSequence=0;
+function renderTop3(data){const box=el('quota-top3');box.replaceChildren();
+ el('quota-ranking-note').textContent='按相同額度類型及視窗長度分組；單一視窗片段，不是任務精確成本。重設前後不相加；排除無資料、單一快照及不明下降片段。最多三筆。最新快照（香港）：'+(data.observed_through||missing);
+ if(!data.top3_groups.length){box.textContent='無可比較的增幅資料';return}
+ data.top3_groups.forEach(group=>{const title=document.createElement('h4');title.textContent=windowLabel(group)+' / '+group.engine;box.append(title);
+ const wrap=document.createElement('div');wrap.className='tablewrap';const table=document.createElement('table');wrap.append(table);box.append(wrap);
+ fillTable(table,[['排名',r=>r.rank+(r.tie_count>1?'（同分 '+r.tie_count+' 筆）':'')],['任務 / 代理',r=>(r.task||r.request)+' / '+nameOf(r.agent)],['觀察期間（香港）',r=>r.observation_start+' → '+r.observation_end],['已用額度',r=>pct(r.used_start)+' → '+pct(r.used_end)],['增幅',quotaChange]],group.rows)})}
+async function loadUsage(){const sequence=++usageSequence;const project=(el('project-path').value||'').trim();const b=el('usage-refresh');b.disabled=true;b.textContent='讀取中…';
+ el('usage-project').textContent=project?'專案：'+project:'全部明確歸屬的任務';
+ try{const r=await fetch('/usage'+(project?'?project='+encodeURIComponent(project):''),{cache:'no-store'});const data=await r.json();if(sequence!==usageSequence)return;if(!r.ok)throw Error(data.error||'未能讀取記錄');
+  el('usage-note').textContent=data.note;renderTop3(data);
+  fillTable(el('usage-runs'),[['任務 / 代理',r=>(r.task||r.request)+' / '+nameOf(r.agent)],['專案 / 平台',r=>(r.project||'未指定專案')+' / '+r.engine],['任務開始（香港）',r=>r.task_start],['最後活動（香港）',r=>r.task_end],['經過時間（分鐘，非運算時間）',r=>r.elapsed_minutes],['額度視窗',windowLabel],['快照期間（香港）',r=>r.observation_start?r.observation_start+' → '+r.observation_end:missing],['已用訂閱額度',r=>r.used_start==null?missing:pct(r.used_start)+' → '+pct(r.used_end)],['變化',quotaChange],['記錄說明',r=>[r.boundary==='window_changed'?'新視窗／重設邊界':r.boundary==='decrease_uncertain'?'百分比下降，原因未明；已分段':'',r.status==='single_sample'?'只有一個快照，無法計算變化':'',r.reset_at?'預定重設：'+r.reset_at:'',r.request].filter(Boolean).join(' · ')]],data.rows);
+  b.textContent='更新記錄 · '+data.updated.slice(11)}
+ catch(err){if(sequence===usageSequence){el('usage-note').textContent=err.message;b.textContent='更新記錄'}}finally{if(sequence===usageSequence)b.disabled=false}}
+el('usage-refresh').onclick=loadUsage;loadUsage();
+setInterval(()=>{if(document.visibilityState==='visible')loadUsage()},60000);
+
+/* ---------- token records ---------- */
+const percent=n=>n==null?'':Number(n).toFixed(2)+'%';
+async function loadTokens(){const b=el('tokens-refresh');b.disabled=true;b.textContent='Reading…';
+ try{const r=await fetch('/usage/tokens',{cache:'no-store'});const data=await r.json();if(!r.ok)throw Error(data.error||'Could not read token records.');
+  fillTable(el('tokens-summary'),[['Rank',r=>r.rank,1],['Agent',r=>nameOf(r.agent)],['Usage %',r=>percent(r.usage_pct),1],['Runs',r=>r.runs,1],['Time (min)',r=>r.minutes,1]],data.ranking,'No usage found yet.');
+  fillTable(el('tokens-runs'),[['Date',r=>r.date],['Agent',r=>nameOf(r.agent)],['Engine',r=>r.engine],['Calls',r=>r.calls,1],['Time (min)',r=>r.minutes,1],['Usage %',r=>percent(r.usage_pct),1],['Cache hit',r=>percent(r.cache_hit_pct),1],['Request',r=>r.request]],data.recent_runs.slice(0,25),'No usage found yet.',r=>r.heavy?'heavy':'');
+  b.textContent='Refresh tokens · '+data.updated.slice(11)}
+ catch(err){el('tokens-note').textContent=err.message;b.textContent='Refresh tokens'}finally{b.disabled=false}}
+el('tokens-refresh').onclick=loadTokens;loadTokens();
+</script></body></html>

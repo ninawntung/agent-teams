@@ -1,0 +1,2643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo Layout Tool — group scaling</title>
+<style>
+:root{
+  --bg:#f3f3f1; --panel:#ffffff; --line:#e2e0db; --text:#22211f; --muted:#77736b;
+  --accent:#9a6f3c; --accent-soft:#f5ede2; --warn:#b4541f; --ok:#3f7a4a; --grid:#00a6d6;
+}
+*{box-sizing:border-box}
+.mv{padding:0 6px;font-size:11px;line-height:18px}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--text);font:13px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:15px;margin:0 12px 0 0;font-weight:650;letter-spacing:.2px}
+header .spacer{flex:1}
+.status{color:var(--muted);font-size:12px}
+main{flex:1;display:flex;min-height:0}
+aside{width:330px;flex:none;overflow:auto;background:var(--panel);border-right:1px solid var(--line);padding:4px 14px 40px}
+section{border-bottom:1px solid var(--line);padding:12px 0}
+section h2{font-size:11px;text-transform:uppercase;letter-spacing:.8px;color:var(--muted);margin:0 0 8px;font-weight:650}
+.tool-menu{border-bottom:1px solid var(--line);padding:12px 0}
+.tool-menu>summary{cursor:pointer;font-weight:650;color:var(--text)}
+.tool-menu>section:last-child{border-bottom:0;padding-bottom:0}
+.exact-size{margin:8px 0;font-size:12px}
+.exact-size>summary{cursor:pointer;color:var(--muted)}
+.row{display:flex;align-items:center;gap:8px;margin:6px 0;flex-wrap:wrap}
+.row label{min-width:110px;color:var(--muted)}
+input[type=number]{width:70px}
+input[type=number],input[type=text],select{padding:4px 6px;border:1px solid var(--line);border-radius:5px;font:inherit;background:#fff;color:var(--text)}
+input[type=range]{flex:1}
+button{font:inherit;padding:5px 11px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--text);cursor:pointer}
+button:hover{border-color:#c9c4ba}
+button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+button.primary:hover{filter:brightness(1.07)}
+button.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.45;cursor:default}
+.hint{color:var(--muted);font-size:12px;margin:4px 0}
+.cats{display:flex;flex-direction:column;gap:6px}
+.cat{border:1px solid var(--line);border-radius:7px;padding:7px 8px}
+.cat .top{display:flex;align-items:center;gap:6px}
+.cat .name{font-weight:600;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cat .meta{display:flex;gap:10px;align-items:center;margin-top:5px;color:var(--muted);font-size:12px}
+.cat .meta input{width:62px}
+.cat.off{background:#f7f6f3}
+.cat.off .name{color:var(--muted);text-decoration:line-through}
+.cat .offnote{color:var(--warn)}
+.cat .grip{cursor:grab;color:var(--muted);font-size:15px;line-height:1;padding:0 2px;user-select:none}
+.cat.drop-before{box-shadow:0 -3px 0 var(--accent)}
+.cat.drop-after{box-shadow:0 3px 0 var(--accent)}
+.cat.dragging{opacity:.4}
+.lgcat{border:1px solid var(--line);border-radius:7px;margin:6px 0}
+.lgcat>summary{cursor:pointer;padding:6px 8px;display:flex;align-items:center;gap:6px;list-style:none}
+.lgcat>summary::-webkit-details-marker{display:none}
+.lgcat>summary .nm{flex:1;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lgcat .lgrows{padding:0 8px 6px}
+.lgrow{display:flex;align-items:center;gap:6px;padding:2px 0}
+.lgrow img{width:44px;height:22px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:3px;flex:none}
+.lgrow .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer}
+.lgrow.off .nm,.lgrow.off img{opacity:.45}
+.cat label.show{display:flex}
+.cat .meta input.lbl{width:auto;flex:1;min-width:0}
+.newcat{border:1px dashed #c9c4ba;border-radius:7px;padding:8px;margin-top:8px}
+.newcat input[type=text]{flex:1;min-width:0}
+.workspace{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.stage{flex:1;min-height:0;overflow:auto;display:flex;padding:20px}
+#page{margin:auto;flex:none;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.12),0 8px 30px rgba(0,0,0,.08)}
+.empty{margin:auto}
+#reportBox{flex:none;background:var(--panel);border-top:1px solid var(--line)}
+#reportBox>summary{cursor:pointer;padding:8px 20px;font-weight:600;user-select:none}
+#reportBox[open] .report{max-height:38vh;overflow:auto}
+#page image{cursor:move}
+#page{touch-action:none;user-select:none}
+.stage.filedrop{outline:3px dashed var(--accent);outline-offset:-10px;background:var(--accent-soft)}
+.report{padding:0 20px 20px}
+.report h3{margin:14px 0 6px;font-size:13px}
+.report table{border-collapse:collapse;width:100%;max-width:900px;font-size:12px}
+.report th,.report td{text-align:left;padding:4px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.report th{color:var(--muted);font-weight:600}
+.report td.num,.report th.num{text-align:right;font-variant-numeric:tabular-nums}
+.report tr.sel td{background:var(--accent-soft)}
+.report tr{cursor:pointer}
+.warn{color:var(--warn)}
+.okc{color:var(--ok)}
+.warnings{margin:6px 0 0;padding-left:18px;color:var(--warn)}
+.sel-box{background:var(--accent-soft);border-radius:7px;padding:8px 10px}
+.empty{color:var(--muted);text-align:center;padding:60px 20px;max-width:520px}
+.empty b{color:var(--text)}
+code{background:#f0eee9;padding:1px 4px;border-radius:3px;font-size:12px}
+@media (max-width:800px){main{flex-direction:column}aside{width:100%;border-right:0;border-bottom:1px solid var(--line);max-height:50vh}}
+.lgcat>summary{position:relative;min-height:42px;min-width:0}.row-drop{display:none}.grouping-drag .row-drop{display:flex;position:absolute;z-index:5;box-sizing:border-box;align-items:center;justify-content:center;top:0;bottom:0;left:0;width:50%;background:var(--panel);border:1px dashed var(--accent);font-size:12px}.grouping-drag .row-drop[data-row-side="right"]{left:50%}.row-drop.drag-over{background:var(--accent-soft)}.selection-group{border:2px solid var(--group-color);border-radius:6px;margin:6px 0;padding:6px}.selection-group.drag-over{outline:2px solid var(--accent)}.selection-group .row{gap:4px;flex-wrap:wrap}.selection-member{display:inline-flex;font-size:11px;gap:3px;align-items:center;margin:2px}.selection-member button{padding:0 4px}
+.grouping-drag .row-drop{display:none}.grouping-drag .group-drop{display:flex;left:0;width:100%}.grouping-drag .same-group-drop .group-drop{display:none}.grouping-drag .same-group-drop .row-drop:not(.group-drop){display:flex}.grouping-drag .same-group-drop .row-drop[data-row-side="left"]{top:25%;bottom:25%;left:0;width:50%}.grouping-drag .same-group-drop .row-drop[data-row-side="right"]{top:25%;bottom:25%;left:50%;width:50%}.grouping-drag .same-group-drop .row-drop[data-row-side="above"]{top:0;bottom:75%;left:0;width:100%;font-size:10px}.grouping-drag .same-group-drop .row-drop[data-row-side="below"]{top:75%;bottom:0;left:0;width:100%;font-size:10px}.selection-group .lgcat>summary{gap:3px}.selection-group .lgcat .nm{min-width:15px}.selection-group .lgcat input[type=number]{width:50px!important}.selection-group .lgcat button{padding:2px;font-size:10px}
+.grouping-drag .no-group-target .group-drop{display:none}.selection-group>summary{cursor:pointer}.selection-group>summary>.row{display:inline-flex;width:calc(100% - 18px);vertical-align:middle}.selection-row{margin-top:5px}
+.outside-group{display:none}.grouping-drag .outside-group{display:block;padding:10px;border:2px dashed var(--accent);margin:5px 0}.outside-group.drag-over{background:var(--accent-soft)}
+.lgcat>summary{flex-wrap:wrap}.category-per-row{display:flex;align-items:center;gap:4px;font-size:11px;flex:0 0 100%;order:20}
+.copy-drag .drag-over::after{content:" Copy";font-weight:700}.copy-drag .outside-group::after{content:" - Copy"}
+/* ==== Studio workspace (Claude redesign, 4 Dec 2026). Presentation only: artwork colours, settings and layout geometry are unchanged. ==== */
+:root{
+  --bg:#f3f4f6;--panel:#fff;--panel-2:#f8f9fa;--line:#e6e8ec;--line-2:#d6d9df;
+  --text:#14161a;--muted:#636a76;--subtle:#98a0ac;
+  --ink:#17191e;--accent:#0f766e;--accent-soft:#e8f4f2;--accent-line:#a6d4cc;
+  --warn:#b45309;--danger:#b42318;--ok:#15803d;--grid:#00a6d6;
+  --r-sm:6px;--r:9px;--r-lg:12px;
+  --shadow-1:0 1px 2px rgba(16,24,40,.05);
+  --shadow-2:0 1px 3px rgba(16,24,40,.06),0 10px 28px rgba(16,24,40,.09);
+  --font:"Inter","Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+}
+:not(svg)[hidden]{display:none!important}
+body{font:13px/1.45 var(--font);background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+::selection{background:#c8ebe5}
+
+/* Controls */
+button,select,input[type=text],input[type=number],input:not([type]){min-height:30px;border:1px solid var(--line-2);border-radius:var(--r-sm);padding:4px 9px;background:#fff;color:var(--text);font:inherit;font-size:12.5px;transition:background .12s,border-color .12s,box-shadow .12s,color .12s}
+button{font-weight:550;padding:4px 11px;white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover:not(:disabled){background:var(--panel-2);border-color:#c4c8d0}
+button:active:not(:disabled){background:#eef0f3}
+button.primary{background:var(--ink);border-color:var(--ink);color:#fff;box-shadow:var(--shadow-1)}
+button.primary:hover:not(:disabled){background:#2b2e35;border-color:#2b2e35;filter:none}
+button.on{background:var(--accent-soft);border-color:var(--accent-line);color:var(--accent)}
+button:disabled{opacity:.42;cursor:default}
+button svg{width:16px;height:16px;flex:none}
+select{padding-right:6px;cursor:pointer}
+input[type=text]:hover,input[type=number]:hover,select:hover,input:not([type]):hover{border-color:#c4c8d0}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
+button:focus-visible,summary:focus-visible,input[type=checkbox]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input::placeholder{color:var(--subtle);opacity:1}
+input[type=number]{width:62px;font-variant-numeric:tabular-nums}
+input[type=checkbox]{width:15px;height:15px;margin:0;accent-color:var(--accent);cursor:pointer;flex:none}
+input[type=range]{accent-color:var(--accent)}
+input[type=color]{-webkit-appearance:none;appearance:none;width:26px;height:26px;min-height:0;padding:0;border:1px solid var(--line-2);border-radius:6px;background:none;cursor:pointer;flex:none}
+input[type=color]::-webkit-color-swatch-wrapper{padding:2px}
+input[type=color]::-webkit-color-swatch{border:0;border-radius:4px}
+code{background:var(--panel-2);border:1px solid var(--line)}
+.hint{color:var(--muted);font-size:11.5px}
+.row{gap:8px;margin:8px 0}
+.row label{min-width:92px;color:var(--muted);font-size:12px}
+
+/* Header */
+header{height:56px;min-height:56px;padding:0 16px;gap:8px;background:var(--panel);border-bottom:1px solid var(--line);box-shadow:none;flex-wrap:nowrap;z-index:10}
+header h1{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:650;letter-spacing:-.01em;margin:0 6px 0 0;white-space:nowrap}
+.brand-mark{display:grid;grid-template-columns:repeat(2,6px);gap:3px;place-content:center;width:28px;height:28px;padding:0;border-radius:8px;background:var(--ink);box-shadow:none}
+.brand-mark i{width:6px;height:6px;border-radius:1.5px;background:#fff}.brand-mark i:nth-child(2){background:#5eead4}.brand-mark i:last-child{opacity:.4}
+header .spacer{flex:1}
+#status{display:block;max-width:420px;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding:3px 10px 3px 9px;border:1px solid var(--line);border-radius:999px;background:var(--panel-2);color:var(--muted);font-size:11.5px;line-height:18px}
+#status::before{content:"";display:inline-block;width:6px;height:6px;margin:0 7px 1px 0;border-radius:50%;background:var(--subtle);vertical-align:middle}
+#status.is-ok::before{background:#22a06b}#status.is-warn{color:var(--warn);border-color:#f3d9b8;background:#fffaf2}#status.is-warn::before{background:#e8890c}
+.history-group{display:flex;gap:2px;padding-right:8px;margin-right:2px;border-right:1px solid var(--line)}
+.history-group button{width:32px;padding:0;border-color:transparent;background:transparent;color:var(--muted)}
+.history-group button:hover:not(:disabled){color:var(--text);background:var(--panel-2);border-color:var(--line)}
+#btnSvg{min-width:0}
+.file-menu{position:relative}
+.file-menu>summary{list-style:none;display:flex;align-items:center;min-height:30px;padding:4px 11px;border:1px solid var(--line-2);border-radius:var(--r-sm);font-size:12.5px;font-weight:550;cursor:pointer;background:#fff}
+.file-menu>summary::-webkit-details-marker{display:none}
+.file-menu>summary::after{content:"";width:6px;height:6px;margin:-3px 0 0 8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);opacity:.55}
+.file-menu>summary:hover,.file-menu[open]>summary{background:var(--panel-2);border-color:#c4c8d0}
+.file-menu .file-actions{position:absolute;right:0;top:38px;width:200px;padding:5px;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-2);z-index:30}
+.file-actions button{display:flex;justify-content:flex-start;width:100%;margin:0;border:0;background:transparent;font-weight:500}
+.file-actions button:hover:not(:disabled){background:var(--panel-2)}
+
+/* Panels */
+main{background:var(--bg)}
+aside{width:344px;padding:0 0 28px;background:var(--panel);border-right:1px solid var(--line);scrollbar-width:thin;scrollbar-color:#d3d7de transparent}
+aside>section,aside>.tool-menu{padding:14px 16px;border-bottom:1px solid var(--line)}
+.inspector{width:316px;flex:none;overflow:auto;background:var(--panel);border-left:1px solid var(--line);scrollbar-width:thin;scrollbar-color:#d3d7de transparent}
+.inspector input[type=number]{width:58px}.inspector .row{gap:6px}
+.inspector input[type=range]{flex:1 1 60px;width:60px;min-width:0}
+.inspector #offY{width:72px}.inspector #pageW,.inspector #pageH{width:68px}
+.panel-title{padding:16px 16px 10px;font-size:11px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+section h2{margin:0 0 10px;font-size:10.5px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+
+/* Accordions (Add, Page setup, Spacing, Headings, Advanced) */
+.tool-menu{padding:0;border-bottom:1px solid var(--line)}
+aside>.tool-menu,#logoPick .tool-menu{padding:0}
+.tool-menu>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font-size:12.5px;font-weight:600;color:var(--text);cursor:pointer;user-select:none}
+.tool-menu>summary::-webkit-details-marker{display:none}
+.tool-menu>summary::after{content:"";width:6px;height:6px;margin-right:3px;border-right:1.5px solid var(--subtle);border-bottom:1.5px solid var(--subtle);transform:rotate(-45deg);transition:transform .15s}
+.tool-menu[open]>summary::after{transform:rotate(45deg)}
+.tool-menu>summary:hover{background:var(--panel-2)}
+.tool-menu>section{padding:2px 16px 14px;border:0}
+.tool-menu>section+section{border-top:1px solid var(--line);padding-top:12px}
+.tool-menu>section h2{margin-bottom:6px}
+.inspector .tool-menu:first-of-type{border-top:1px solid var(--line)}
+
+/* Logos on this page */
+#logoPick{padding:16px}
+#logoPick>h2{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:0 0 12px;font-size:14px;font-weight:650;letter-spacing:-.01em;text-transform:none;color:var(--text)}
+#lgCount{display:inline;margin:0;font-size:12px;font-weight:450;color:var(--muted)}
+.search-row{gap:6px;margin:0 0 8px}
+#lgSearch{padding-left:30px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' fill='none' stroke='%2398a0ac' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='6' cy='6' r='4.5'/%3E%3Cpath d='m9.5 9.5 3 3'/%3E%3C/svg%3E") no-repeat 10px center}
+.list-actions{display:flex;gap:6px;align-items:center;margin:0 0 10px}
+.list-actions #deleteCheckedLayout{margin-left:auto}
+#resetSelected,#deleteCheckedLayout,#btnClearEdits{font-size:12px;color:var(--text)}
+#deleteCheckedLayout:not(:disabled){color:var(--danger)}
+#deleteCheckedLayout:hover:not(:disabled){background:#fef3f2;border-color:#f4c7c2}
+#addMenu{margin:0 0 12px;border:1px solid var(--line);border-radius:var(--r)}
+#addMenu>summary{padding:8px 12px;border-radius:var(--r)}
+#addMenu>summary::before{content:"+";margin-right:8px;font-size:15px;font-weight:500;line-height:1;color:var(--accent)}
+#addMenu>summary{justify-content:flex-start}#addMenu>summary::after{margin-left:auto}
+#addMenu[open]>summary{border-bottom:1px solid var(--line);border-radius:var(--r) var(--r) 0 0}
+#addMenu>section{padding:10px 12px}
+#addMenu .row label{min-width:64px}
+#lgList>.hint{padding:18px 4px;text-align:center}
+
+/* Category cards */
+.lgcat{margin:6px 0;background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:none;transition:border-color .12s,box-shadow .12s}
+.lgcat:hover{border-color:var(--line-2)}
+.lgcat[open]{border-color:var(--line-2);box-shadow:var(--shadow-1)}
+.lgcat>summary{gap:6px;padding:8px 10px 8px 4px;min-height:46px;align-items:center}
+.lgcat>summary .nm{font-size:12.5px;font-weight:600;line-height:1.3;white-space:normal;min-width:60px;cursor:pointer}
+.lgcat>summary>.hint{padding:1px 7px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line);font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted)}
+.lgcat>summary input[data-category-scale]{width:60px!important;min-height:28px;padding:3px 6px;text-align:right;background:#fff;font-variant-numeric:tabular-nums}
+.lgcat>summary input[data-category-scale]+span{margin-left:-3px;color:var(--muted);font-size:12px}
+.lgcat>summary::after{content:"";order:19;width:6px;height:6px;margin:0 4px 0 6px;border-right:1.5px solid var(--subtle);border-bottom:1.5px solid var(--subtle);transform:rotate(-45deg);transition:transform .15s}
+.lgcat[open]>summary::after{transform:rotate(45deg)}
+[data-row-grip]{display:inline-flex;align-items:center;justify-content:center;min-width:18px;min-height:28px;border-radius:5px;color:#b3b9c3;font-size:13px}
+[data-row-grip]:hover{background:var(--accent-soft);color:var(--accent)}
+.category-per-row{justify-content:space-between;margin-top:6px;padding:6px 0 0 45px;border-top:1px solid #f0f1f4;color:var(--muted);font-size:11.5px}
+.category-per-row input{width:54px!important;min-height:26px!important;padding:2px 7px;font-size:12px;text-align:right;font-variant-numeric:tabular-nums}
+.lgcat .lgrows{padding:10px 12px 12px;border-top:1px solid var(--line);background:var(--panel-2);border-radius:0 0 var(--r) var(--r)}
+.lgrows>[data-duplicate-category]{min-height:26px;padding:2px 9px;font-size:11.5px}
+.lgrows>label.row{color:var(--muted);font-size:12px}
+.lgrow{gap:8px;padding:4px 0}
+.lgrow img{width:52px;height:28px;padding:2px;border:1px solid var(--line);border-radius:5px;background:#fff}
+.lgrow .nm{font-size:12px}
+.lgrow.off .nm,.lgrow.off img{opacity:.4}
+
+/* Named groups */
+.selection-group{margin:10px 0;padding:8px 8px 10px;background:#fff;border:1px solid var(--line);border-left:3px solid var(--group-color);border-radius:var(--r);box-shadow:none}
+.selection-group .group-header{margin:0 0 4px}
+.selection-group .group-header .row{margin:0;gap:6px;flex-wrap:nowrap;align-items:center}
+.selection-group [data-group-name]{min-width:60px;padding-left:4px;border-color:transparent;background:transparent;font-size:13px;font-weight:650}
+.selection-group [data-group-name]:hover,.selection-group [data-group-name]:focus{background:#fff;border-color:var(--line-2)}
+.selection-group [data-group-color]{width:24px!important;height:24px}
+.selection-group [data-group-hex]{width:72px!important;min-height:26px;padding:2px 6px!important;font:11px/1 ui-monospace,"Cascadia Mono",Consolas,monospace!important;color:var(--muted)}
+.selection-group .lgcat{margin:5px 0;box-shadow:none}
+.selection-group .lgcat>summary{gap:5px;padding:7px 8px 7px 3px}
+.selection-group .lgcat button{padding:2px 8px;font-size:11.5px}
+.selection-group .lgrows{border-radius:0 0 var(--r) var(--r)}
+.selection-group>.hint{padding:10px;border:1px dashed var(--line-2);border-radius:var(--r-sm);text-align:center}
+.selection-row>.hint{margin:10px 2px 2px;font-size:10px;font-weight:650;letter-spacing:.08em;text-transform:uppercase;color:var(--subtle)}
+
+/* Drag targets: same geometry as before, quieter colours */
+.grouping-drag .row-drop{border-radius:var(--r-sm);color:var(--accent);font-weight:600}
+.outside-group{border-radius:var(--r);text-align:center;color:var(--accent)}
+.grouping-drag .outside-group{border:1.5px dashed var(--accent-line);margin:0 0 8px}
+
+/* Canvas */
+.workspace{background:var(--bg)}
+.canvas-toolbar{display:flex;align-items:center;min-height:48px;padding:8px 14px;gap:6px 6px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.canvas-toolbar button,.canvas-toolbar select{min-height:30px;font-size:12px}
+.canvas-toolbar>.spacer{flex:1;min-width:8px}
+.toolbar-group{display:flex;align-items:center;gap:4px;flex:none}
+.toolbar-sep{flex:none;width:1px;height:20px;margin:0 6px;background:var(--line)}
+.canvas-toolbar section{padding:0;border:0}
+.hand-tools .row{display:contents}
+#selectionCount{margin:0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stage{padding:20px;background-color:#eceef1;background-image:radial-gradient(#cfd4db .7px,transparent .7px);background-size:18px 18px}
+#page{border:0;box-shadow:0 1px 2px rgba(16,24,40,.06),0 14px 44px rgba(16,24,40,.12)}
+.stage.filedrop{outline:2px dashed var(--accent);background-color:var(--accent-soft)}
+.empty{max-width:420px;padding:40px 36px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow-2);text-align:center}
+.empty .empty-icon{display:grid;place-items:center;width:44px;height:44px;margin:0 auto 18px;border-radius:12px;background:var(--accent-soft);color:var(--accent);font-size:22px}
+.empty h2{margin:0 0 6px;font-size:20px;font-weight:650;letter-spacing:-.02em;color:var(--text);text-transform:none}
+.empty p{margin:0 0 22px;color:var(--muted)}
+.empty .row{justify-content:center}
+.empty button{min-height:36px;padding:6px 16px}
+#reportBox{font-size:12px;background:var(--panel);border-top:1px solid var(--line)}
+#reportBox>summary{padding:10px 16px;font-weight:600;color:var(--muted);list-style-position:inside}
+.report{padding:0 16px 16px}
+.report th{font-size:11px;font-weight:600;letter-spacing:.02em;color:var(--muted)}
+.report td,.report th{border-bottom-color:var(--line)}
+.report tr:hover td{background:var(--panel-2)}
+
+/* Responsive */
+@media(max-width:1280px){aside{width:316px}.inspector{width:288px}.row label{min-width:84px}}
+@media(max-width:1000px){header{gap:6px;padding:0 10px}#status{max-width:200px}main{flex-direction:row;flex-wrap:wrap;overflow:auto}aside{width:50%;max-height:none;border-right:1px solid var(--line)}.inspector{width:50%;order:3;flex:1 1 300px;border-left:0;border-top:1px solid var(--line)}.workspace{order:-1;flex:1 1 100%;min-height:70vh}}
+@media(max-width:700px){header{height:auto;padding:8px 10px;flex-wrap:wrap}header h1 span:not(.brand-mark){display:none}#status{order:10;flex:1 1 100%;max-width:none}aside,.inspector{width:100%;flex:1 1 100%;border-right:0}.stage{padding:16px}.empty{padding:24px}}
+.empty:not([hidden])~#page{display:none}
+.move-all #page,.move-all #page *{cursor:move!important}
+.move-all .stage{background-color:#e6f1ef}
+/* Help guide */
+#btnHelp{color:var(--muted)}#btnHelp:hover:not(:disabled){color:var(--text)}
+.link-button{display:inline;min-height:0;margin-top:16px;padding:0;border:0;background:none;color:var(--accent);font-weight:550;text-decoration:underline;text-underline-offset:3px}
+.link-button:hover:not(:disabled){background:none;color:#0b5c56}
+#helpDialog{width:min(680px,calc(100vw - 32px));max-height:calc(100vh - 48px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--text);box-shadow:0 24px 64px rgba(16,24,40,.22);overflow:hidden}
+#helpDialog[open]{display:flex;flex-direction:column}
+#helpDialog::backdrop{background:rgba(20,22,26,.38)}
+.help-head{display:flex;align-items:center;gap:12px;padding:18px 20px 0}
+.help-head h2{flex:1;margin:0;font-size:17px;font-weight:650;letter-spacing:-.01em;text-transform:none;color:var(--text)}
+.help-head button{width:32px;padding:0;border-color:transparent;background:transparent;color:var(--muted);font-size:20px;line-height:1}
+.help-tabs{display:flex;gap:2px;padding:12px 20px 0;border-bottom:1px solid var(--line);overflow-x:auto}
+.help-tabs button{min-height:34px;padding:6px 12px;border:0;border-bottom:2px solid transparent;border-radius:0;background:none;color:var(--muted);font-weight:550}
+.help-tabs button:hover:not(:disabled){background:none;color:var(--text)}
+.help-tabs button[aria-selected=true]{color:var(--text);border-bottom-color:var(--accent)}
+.help-body{padding:18px 20px 22px;overflow:auto;font-size:13px;line-height:1.6}
+.help-body section{padding:0;border:0}
+.help-body p{margin:0 0 12px;color:var(--muted)}
+.help-body ol{margin:0;padding:0;list-style:none;counter-reset:step}
+.help-body ol>li{position:relative;margin:0 0 14px;padding-left:38px;counter-increment:step}
+.help-body ol>li::before{content:counter(step);position:absolute;left:0;top:0;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font-size:12px;font-weight:700}
+.help-body li b{color:var(--text)}
+.help-body li span{display:block;color:var(--muted)}
+.help-body ul{margin:0;padding-left:18px}.help-body ul>li{margin:0 0 9px}
+.help-body ol ul{margin:6px 0 0;color:var(--muted)}.help-body ol ul>li{margin:0 0 4px}
+.help-body pre{margin:6px 0 0;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:var(--panel-2);font:12px/1.5 ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--text)}
+.help-body kbd{display:inline-block;min-width:22px;padding:1px 6px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;background:#fff;font:11.5px/1.5 var(--font);text-align:center;color:var(--text)}
+.help-keys{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;align-items:center;margin:0}
+.help-keys dd{margin:0;color:var(--muted)}
+.help-note{margin-top:16px!important;padding:10px 12px;border-radius:8px;background:var(--accent-soft);color:#0b5c56!important}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Logo Layout Tool</h1>
+  <button id="btnFolder" class="primary">Choose folder…</button>
+  <button id="btnReconnect" hidden>Reconnect folder</button>
+  <button id="btnRefresh" disabled>Refresh</button>
+  <span class="status" id="status">No folder loaded</span>
+  <span class="spacer"></span>
+  <select id="zoom" title="Zoom"><option value="fit">Fit page</option><option value="0.75">75%</option><option value="1">100%</option><option value="1.5">150%</option><option value="2">200%</option><option value="3">300%</option></select>
+  <button id="btnGrid">Grid</button>
+  <button id="btnGridMm">10-unit grid</button>
+  <button id="btnSave" disabled>Save settings</button>
+  <button id="btnSvg" disabled>Export SVG</button>
+  <input type="file" id="dirInput" webkitdirectory multiple hidden>
+</header>
+<main>
+<aside>
+  <section>
+    <h2>Logo scale (%)</h2>
+    <div id="baselineTable" style="max-height:380px;overflow:auto"></div><button id="resetSelected" disabled>Reset selected</button>
+    <select id="scalePreset" hidden><option value="custom">Custom %</option></select>
+    
+    <div class="row" style="display:none"><label>Sizing</label>
+      <select id="sizeMode"><option value="fit">Proportional to paper (stable sizes)</option><option value="fixed">Set top-tier size for this paper</option></select></div>
+    <div class="row" id="lockRow"><label></label><label style="min-width:0;color:var(--text)"><input type="checkbox" id="lockOn"> Same sizes on every page</label></div>
+    
+    <div class="row" id="fixedRow" style="display:none"><label>Top tier L</label><input type="number" id="fixedLD" step="any" min="1"> <span class="u"></span></div>
+    
+    <div class="row"><label></label><label style="min-width:0;color:var(--text)"><input type="checkbox" id="limOn"> Height limits for extreme shapes</label></div>
+    <div class="row" id="limRow"><label>Min / max height</label><input type="number" id="limMin" min="0" step="5">% / <input type="number" id="limMax" min="100" step="5">%</div>
+    
+  </section>
+
+  <section id="logoPick">
+    <h2>Logos on this page <span id="lgCount" style="text-transform:none;letter-spacing:0;font-weight:400"></span></h2>
+    
+    <div class="row"><input type="text" id="lgSearch" placeholder="Search logos…" style="flex:1;min-width:0"><button id="lgAllOn" title="Show every logo">Show all</button></div>
+    <div class="row"><button id="addSelectionGroup" type="button">Add group</button></div>
+    <div class="row"><button id="deleteCheckedLayout" type="button" disabled>Delete</button></div>
+    <div id="lgList"><div class="hint">Load a folder to see logos.</div></div>
+    
+  </section>
+
+  <section>
+    <h2>Quick add</h2>
+    <div class="row"><label style="min-width:70px">Into</label><select id="afCat" style="flex:1;min-width:0"></select></div>
+    <div class="row"><button id="afPick">Add a logo…</button><input type="file" id="afFiles" accept=".png,.jpg,.jpeg,.svg,image/png,image/jpeg,image/svg+xml" hidden></div>
+    
+  </section>
+
+  <section>
+    <h2>Categories</h2>
+    <input type="checkbox" id="showRowSharing" hidden>
+    <div class="cats" id="cats"><div class="hint">Load a folder to see categories.</div></div>
+    
+    
+    
+    <div class="row"><button id="btnNewCat">+ New category…</button></div>
+    <div class="newcat" id="newCatBox" hidden>
+      <div class="row"><label style="min-width:70px">Name</label><input type="text" id="ncName" placeholder="e.g. Wine Partner"></div>
+      <div class="row"><label style="min-width:70px">Size no.</label><input type="number" id="ncNum" min="1" step="1"> </div>
+      <div class="row"><label style="min-width:70px">Logos</label><input type="file" id="ncFiles" multiple accept=".png,.jpg,.jpeg,.svg,image/png,image/jpeg,image/svg+xml" style="flex:1;min-width:0"></div>
+      <div class="row" style="display:none"><label style="min-width:70px">Same row as</label><select id="ncRowWith" style="flex:1;min-width:0"></select></div>
+      <div class="row" style="display:none"><label style="min-width:70px">Place it</label><select id="ncRowSide"><option value="right">on the right</option><option value="left">on the left</option></select></div>
+      <div class="row"><button id="ncAdd" class="primary">Add category</button><button id="ncCancel">Cancel</button></div>
+      <div class="hint" id="ncHint"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Page</h2>
+    <div class="row"><label>Size</label><select id="pagePreset"></select></div>
+    <div class="row"><label>Orientation</label><button id="btnPortrait">Portrait</button><button id="btnLandscape">Landscape</button></div>
+    <div class="row"><label>Width × height</label><input type="number" id="pageW" step="any"> × <input type="number" id="pageH" step="any"> <span class="u"></span></div>
+    <div class="row"><label>Margin</label><input type="number" id="margin" step="any" min="0"> <span class="u"></span></div>
+  </section>
+
+  <section>
+    <h2>Spacing</h2>
+    <div class="row"><label>Gap G</label><input type="number" id="gap" step="any" min="0"> <span class="u"></span></div>
+    
+    <div class="row"><label>Between categories</label><input type="number" id="secGap" step="0.1" min="0"> × G</div>
+    <div class="row"><label>Extra between logos</label><input type="number" id="spaceX" step="any" min="0"> <span class="u"></span></div>
+    <div class="row"><label>Extra between rows</label><input type="number" id="spaceY" step="any" min="0"> <span class="u"></span></div>
+    
+  </section>
+
+
+
+  <section>
+    <h2>Hand editing</h2>
+    <div class="row"><button id="btnSelectAll">Select all visible</button><button id="btnClearSelection">Clear selection</button><span id="selectionCount" class="hint" aria-live="polite">0 selected</span></div>
+    
+    
+    <div class="row"><button id="btnClearEdits" disabled>Reset selected hand edits</button></div>
+    
+  </section>
+
+  <section id="selSection" hidden>
+    <h2>Selected logo</h2>
+    <div class="sel-box">
+      <div id="selName" style="font-weight:600"></div>
+      <div id="selInfo" class="hint"></div>
+      <div class="row"><span>Size: <output id="selSizeReadout">100%</output></span></div>
+      
+      <div class="row"><label style="min-width:80px">Selected logo scale</label><input type="range" id="selF" min="50" max="200" step="1"><input type="number" id="selFNum" min="50" max="200" step="1" style="width:62px">%</div>
+      <div class="row"><label style="min-width:80px">Category</label><select id="selCat" style="flex:1;min-width:0" title="Move this logo into another category (layout only, the file is not moved)"></select></div>
+      <div class="row"><label style="min-width:80px">Order</label><button id="selEarlier" title="One place earlier (left / up)">◀</button><input type="number" id="selPos" min="1" step="1" style="width:52px"><span id="selPosOf" class="hint" style="margin:0"></span><button id="selLater" title="One place later (right / down)">▶</button></div>
+      <div class="row" id="selHomeRow"><button id="selHome">Back to its own folder</button><span id="selHomeInfo" class="hint" style="margin:0"></span></div>
+      <div class="row"><label style="min-width:80px">Move X / Y</label><input type="number" id="selDx" step="any" style="width:62px"><input type="number" id="selDy" step="any" style="width:62px"> <span class="u"></span></div>
+      <div class="row"><button id="selResetSize">Reset to auto size</button><button id="selReset">Reset size + position</button></div>      
+    </div>
+  </section>
+
+  <section>
+    <h2>Headings</h2>
+    <div class="row"><label>Heading to logos</label><input type="number" id="headingGap" min="0" step="any"> <span class="u"></span></div>
+    <div class="row"><label></label><label style="min-width:0;color:var(--text)"><input type="checkbox" id="headShow"> Show category headings</label></div>
+    <div class="row" id="keepSpaceRow"><label></label><label style="min-width:0;color:var(--text)"><input type="checkbox" id="headKeep"> Keep heading space when hidden (logos stay the same size)</label></div>
+    <div class="row"><label>Font family</label><input type="text" id="headFont" list="headingFonts" style="width:170px"><datalist id="headingFonts"><option value="Century Gothic"><option value="Times New Roman"><option value="Arial"><option value="Segoe UI"></datalist></div>
+    <div class="row"><label>Font style</label><select id="headStyle"><option value="normal">Regular</option><option value="bold">Bold</option><option value="italic">Italic</option><option value="bold italic">Bold italic</option></select></div>
+    <div class="row"><label>Text size</label><input type="number" id="headSize" step="0.5" min="1"> pt</div>
+    <div class="row"><label>Text colour</label><input type="color" id="headColor"><input type="text" id="headColorHex" aria-label="Text colour HEX" placeholder="#RRGGBB" pattern="#[0-9a-fA-F]{6}" maxlength="7" spellcheck="false" style="width:95px"></div>
+    <div class="row"><label></label><label style="min-width:0;color:var(--text)"><input type="checkbox" id="headRules"> Lines either side</label></div>
+    <div class="row"><label>Line colour</label><input type="color" id="ruleColor"><input type="text" id="ruleColorHex" aria-label="Line colour HEX" placeholder="#RRGGBB" pattern="#[0-9a-fA-F]{6}" maxlength="7" spellcheck="false" style="width:95px"></div>
+    <div class="row"><label></label><label style="min-width:0;color:var(--text)"><input type="checkbox" id="headExport"> Include headings in exports</label></div>
+    
+  </section>
+
+  <section>
+    <h2>Reference image</h2>
+    <div class="row"><button id="refLoad">Load image…</button><button id="refRemove" disabled>Remove</button><input type="file" id="refFile" accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml,.png,.jpg,.jpeg,.webp,.gif,.svg" hidden></div>
+    <div class="hint" id="refName">No reference image</div>
+    <div class="row"><label>Opacity</label><input type="range" id="refOpacity" min="0" max="100" step="1"><span id="refOpacityVal" style="min-width:36px;text-align:right"></span></div>
+    <div class="row"><label>Fit</label><select id="refFit"><option value="xMidYMid meet">Whole image (fit inside)</option><option value="xMidYMid slice">Fill page (crop)</option><option value="none">Stretch to page</option></select></div>
+    <div class="row"><label></label><label style="min-width:0;color:var(--text)"><input type="checkbox" id="refShow" checked> Show</label></div>
+    <div class="row"><label></label><label style="min-width:0;color:var(--text)"><input type="checkbox" id="refExport"> Include in SVG export (as background)</label></div>
+  </section>
+
+  <section>
+    <h2>Trimming</h2>
+    <div class="row"><label>White tolerance</label><input type="range" id="trimWhite" min="0" max="60" step="1"><span id="trimWhiteVal"></span></div>
+    
+  </section>
+
+</aside>
+
+<div class="workspace">
+  <div class="stage" id="stage">
+    <div class="empty" id="emptyMsg"><b>Choose a logo folder to start.</b><br>Each subfolder is a category (its number sets the order and size rank); each image inside is a logo.<br><br>Or click <b>Load demo logos</b> on the left to try it.</div>
+    <svg id="page" xmlns="http://www.w3.org/2000/svg" hidden></svg>
+  </div>
+  <details id="reportBox" hidden><summary id="reportSum">Size table &amp; checks</summary><div class="report" id="report"></div></details>
+</div>
+</main>
+
+<script>
+"use strict";
+/* ---------------- constants & state ---------------- */
+const PT_PER_MM = 72 / 25.4;
+const PRESETS = {
+  "A4": [210, 297, "mm"], "A3": [297, 420, "mm"], "A5": [148, 210, "mm"], "Letter": [215.9, 279.4, "mm"],
+  "IG post 1080 × 1080": [1080, 1080, "px"], "IG post 1080 × 1350": [1080, 1350, "px"],
+  "IG post 1080 × 1440": [1080, 1440, "px"], "Screen 1920 × 1080": [1920, 1080, "px"],
+  "Custom (mm)": null, "Custom (px)": null
+};
+const APPROVED = [1, 0.65, 0.42, 0.382];
+const IMG_EXT = ["png", "jpg", "jpeg", "svg"];
+
+function defaultSettings() {
+  return {
+    version: 1,
+    page: { preset: "A4", w: 210, h: 297, unit: "mm", margin: 15, valign: "center" },
+    gap: 8, secGap: 2, spaceX: 0, spaceY: 0,
+    heading: { show: true, size: 14, color: "#a57a45", rules: true, ruleColor: "#e2d0b0", export: false, keepSpace: true },
+    scale: { profile: "category-table", divisor: 1.68, categoryBaseline: {}, preset: "custom", custom: [100, 65, 42, 38.2], mode: "fit", fixedLD: 60, lock: true },
+    limits: { on: true, min: 45, max: 130 },
+    trim: { white: 12 },
+    cats: {}, logos: {}, order: [],
+    moves: {},   // logo key → category it was moved into (layout only: the files stay where they are)
+    catOrder: [],   // free page order of categories (▲▼ / drag); empty = folder-number order
+    hidden: [],     // logo keys unticked in "Logos on this page" (not shown or exported; files untouched)
+    auto: { minutes: 0, exportOnChange: false },
+    grid: { on: false, units: false },
+    offset: { x: 0, y: 0 },   // move the whole layout (page units); the reference image stays put
+    pdf: { svgVector: true },
+    raster: { dpi: 300 }
+  };
+}
+
+const S = {
+  source: "none",       // none | fs | input | demo
+  dir: null,            // FileSystemDirectoryHandle
+  rootName: "",
+  canWrite: false,
+  categories: [],       // [{folder,num,name,rank,logos:[...]}]
+  settings: defaultSettings(),
+  selected: null,       // primary selected logo key
+  sel: new Set(),       // all selected logo keys (Shift+click)
+  layout: null,
+  timer: null,
+  lastSig: "",
+  busy: false
+};
+const cache = new Map();
+const $ = s => document.querySelector(s);
+
+/* ---------------- units ---------------- */
+const unit = () => S.settings.page.unit;
+const toPt = v => unit() === "mm" ? v * PT_PER_MM : v * 0.75;
+const fromPt = v => unit() === "mm" ? v / PT_PER_MM : v / 0.75;
+const fmtU = v => unit() === "mm" ? fromPt(v).toFixed(1) : String(Math.round(fromPt(v)));
+const pagePt = () => ({ w: toPt(S.settings.page.w), h: toPt(S.settings.page.h) });
+
+/* ---------------- helpers ---------------- */
+function parseNum(s) {
+  const m = s.match(/^(\d+|[A-Za-z]+)[\s_\-.]+(.*)$/);
+  if (!m) return { num: Infinity, name: s.trim(), prefix: "" };
+  const prefix = m[1].toUpperCase();
+  const num = /^\d+$/.test(prefix) ? +prefix : 1000 + [...prefix].reduce((n, c) => n * 26 + c.charCodeAt(0) - 64, 0);
+  return { num, name: m[2].trim(), prefix };
+}
+const byNum = (a, b) => (a.num - b.num) || a.name.localeCompare(b.name);
+const median = arr => { const a = [...arr].sort((x, y) => x - y); const n = a.length; return n ? (n % 2 ? a[(n - 1) / 2] : (a[n / 2 - 1] + a[n / 2]) / 2) : 0; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const logoKey = (cat, lg) => cat.instanceId ? "@" + cat.instanceId + "/" + lg.instanceItemId : cat.name + "/" + lg.name;
+/* Heading text: the custom name typed in the Categories panel, or the folder name. */
+function categoryHeading(cat) { const label = S.settings.cats[cat.name]?.label?.trim(); return !label || label === cat.folder ? (cat.sourceName || cat.name) : label; }
+function catLabel(cat) { return categoryHeading(cat); }
+function setStatus(t) { $("#status").textContent = t; $("#status").title = t; }
+function stamp() { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`; }
+function loadImg(url) { return new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => rej(new Error("Could not decode image")); i.src = url; }); }
+
+/* ---------------- IndexedDB (remember folder) ---------------- */
+function idb() { return new Promise((res, rej) => { const r = indexedDB.open("logo-layout-tool", 1); r.onupgradeneeded = () => r.result.createObjectStore("kv"); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+async function idbSet(k, v) { const db = await idb(); return new Promise((res, rej) => { const tx = db.transaction("kv", "readwrite"); tx.objectStore("kv").put(v, k); tx.oncomplete = res; tx.onerror = () => rej(tx.error); }); }
+async function idbGet(k) { const db = await idb(); return new Promise((res, rej) => { const r = db.transaction("kv").objectStore("kv").get(k); r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); }); }
+
+/* ---------------- scanning ---------------- */
+async function scanDir(dir) {
+  const cats = [];
+  for await (const [name, h] of dir.entries()) {
+    if (h.kind !== "directory" || /^[_.]/.test(name)) continue;
+    const p = parseNum(name);
+    const logos = [];
+    for await (const [fn, fh] of h.entries()) {
+      if (fh.kind !== "file") continue;
+      const ext = fn.split(".").pop().toLowerCase();
+      if (!IMG_EXT.includes(ext) || fn.startsWith(".")) continue;
+      const file = await fh.getFile();
+      const q = parseNum(fn.replace(/\.[^.]+$/, ""));
+      logos.push({ file, fname: fn, ext, num: q.num, name: q.name, sig: `${name}/${fn}|${file.size}|${file.lastModified}` });
+    }
+    logos.sort(byNum);
+    cats.push({ folder: name, num: p.num, name: p.name, logos });
+  }
+  cats.sort(byNum);
+  return cats;
+}
+function scanFileList(files) {
+  const map = new Map();
+  for (const f of files) {
+    const parts = (f.webkitRelativePath || f.name).split("/");
+    if (parts.length !== 3) continue;
+    const [, folder, fn] = parts;
+    if (/^[_.]/.test(folder) || fn.startsWith(".")) continue;
+    const ext = fn.split(".").pop().toLowerCase();
+    if (!IMG_EXT.includes(ext)) continue;
+    if (!map.has(folder)) { const p = parseNum(folder); map.set(folder, { folder, num: p.num, name: p.name, logos: [] }); }
+    const q = parseNum(fn.replace(/\.[^.]+$/, ""));
+    map.get(folder).logos.push({ file: f, fname: fn, ext, num: q.num, name: q.name, sig: `${folder}/${fn}|${f.size}|${f.lastModified}` });
+  }
+  const cats = [...map.values()];
+  cats.forEach(c => c.logos.sort(byNum));
+  return cats.sort(byNum);
+}
+const signature = cats => cats.map(c => c.folder + ":" + c.logos.map(l => l.sig).join(",")).join(";");
+
+/* ---------------- trimming ---------------- */
+function findInk(d, W, H, white) {
+  const thr = 255 - white; let x0 = W, y0 = H, x1 = -1, y1 = -1;
+  for (let y = 0; y < H; y++) {
+    const row = y * W * 4;
+    for (let x = 0; x < W; x++) {
+      const i = row + x * 4;
+      if (d[i + 3] <= 10) continue;
+      if (d[i] >= thr && d[i + 1] >= thr && d[i + 2] >= thr) continue;
+      if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; y1 = y;
+    }
+  }
+  return x1 < 0 ? null : { x: x0, y: y0, w: x1 - x0 + 1, h: y1 - y0 + 1 };
+}
+async function processRaster(file, ext) {
+  const bmp = await createImageBitmap(file);
+  const W = bmp.width, H = bmp.height;
+  const s = Math.min(1, 2500 / Math.max(W, H));
+  const sw = Math.max(1, Math.round(W * s)), sh = Math.max(1, Math.round(H * s));
+  const c = document.createElement("canvas"); c.width = sw; c.height = sh;
+  const cx = c.getContext("2d", { willReadFrequently: true });
+  cx.drawImage(bmp, 0, 0, sw, sh);
+  const b = findInk(cx.getImageData(0, 0, sw, sh).data, sw, sh, S.settings.trim.white);
+  if (!b) throw new Error("Image is empty (all white or transparent)");
+  const pad = s < 1 ? 1 : 0;
+  const bx = Math.max(0, Math.floor((b.x - pad) / s)), by = Math.max(0, Math.floor((b.y - pad) / s));
+  const bx2 = Math.min(W, Math.ceil((b.x + b.w + pad) / s)), by2 = Math.min(H, Math.ceil((b.y + b.h + pad) / s));
+  const cw = bx2 - bx, ch = by2 - by;
+  const o = document.createElement("canvas"); o.width = cw; o.height = ch;
+  const ox = o.getContext("2d");
+  const jpg = ext === "jpg" || ext === "jpeg";
+  if (jpg) { ox.fillStyle = "#fff"; ox.fillRect(0, 0, cw, ch); }
+  ox.drawImage(bmp, bx, by, cw, ch, 0, 0, cw, ch);
+  if (bmp.close) bmp.close();
+  const dataUrl = o.toDataURL(jpg ? "image/jpeg" : "image/png", 0.95);
+  return { ratio: cw / ch, url: dataUrl, raster: { dataUrl, fmt: jpg ? "JPEG" : "PNG" }, svg: null, srcW: W, srcH: H, cropW: cw, cropH: ch };
+}
+async function processSvg(file) {
+  const txt = await file.text();
+  const doc = new DOMParser().parseFromString(txt, "image/svg+xml");
+  const svg = doc.documentElement;
+  if (svg.nodeName.toLowerCase() !== "svg" || doc.querySelector("parsererror")) throw new Error("Not a valid SVG");
+  let vx = 0, vy = 0, vw, vh;
+  const vb = (svg.getAttribute("viewBox") || "").trim().split(/[\s,]+/).map(Number);
+  if (vb.length === 4 && vb.every(n => isFinite(n)) && vb[2] > 0 && vb[3] > 0) [vx, vy, vw, vh] = vb;
+  else { vw = parseFloat(svg.getAttribute("width")) || 300; vh = parseFloat(svg.getAttribute("height")) || 150; }
+  const K = 2000 / Math.max(vw, vh);
+  svg.setAttribute("viewBox", `${vx} ${vy} ${vw} ${vh}`);
+  svg.setAttribute("width", vw * K); svg.setAttribute("height", vh * K);
+  svg.setAttribute("preserveAspectRatio", "none");
+  const ser = new XMLSerializer();
+  let url = URL.createObjectURL(new Blob([ser.serializeToString(svg)], { type: "image/svg+xml" }));
+  const img = await loadImg(url); URL.revokeObjectURL(url);
+  const W = Math.max(1, Math.round(vw * K)), H = Math.max(1, Math.round(vh * K));
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
+  const cx = c.getContext("2d", { willReadFrequently: true });
+  cx.drawImage(img, 0, 0, W, H);
+  const b = findInk(cx.getImageData(0, 0, W, H).data, W, H, S.settings.trim.white);
+  if (!b) throw new Error("SVG is empty (all white or transparent)");
+  const nvx = vx + b.x / K, nvy = vy + b.y / K, nvw = b.w / K, nvh = b.h / K;
+  svg.setAttribute("viewBox", `${nvx} ${nvy} ${nvw} ${nvh}`);
+  svg.setAttribute("width", nvw); svg.setAttribute("height", nvh);
+  const cropped = ser.serializeToString(svg);
+  // preview + raster fallback
+  const PW = Math.round(nvw >= nvh ? 2400 : 2400 * nvw / nvh), PH = Math.round(nvw >= nvh ? 2400 * nvh / nvw : 2400);
+  svg.setAttribute("width", PW); svg.setAttribute("height", PH);
+  url = URL.createObjectURL(new Blob([ser.serializeToString(svg)], { type: "image/svg+xml" }));
+  const img2 = await loadImg(url); URL.revokeObjectURL(url);
+  const o = document.createElement("canvas"); o.width = PW; o.height = PH;
+  o.getContext("2d").drawImage(img2, 0, 0, PW, PH);
+  const dataUrl = o.toDataURL("image/png");
+  return { ratio: nvw / nvh, url: dataUrl, raster: { dataUrl, fmt: "PNG" }, svg: cropped, srcW: Math.round(vw), srcH: Math.round(vh), cropW: +nvw.toFixed(1), cropH: +nvh.toFixed(1) };
+}
+async function processLogo(lg) {
+  const key = lg.sig + "|" + S.settings.trim.white;
+  if (cache.has(key)) { Object.assign(lg, cache.get(key)); return; }
+  try {
+    const p = lg.ext === "svg" ? await processSvg(lg.file) : await processRaster(lg.file, lg.ext);
+    cache.set(key, p); Object.assign(lg, p); lg.error = null;
+  } catch (e) { lg.error = e.message || String(e); }
+}
+async function processAll() {
+  const all = S.categories.flatMap(c => c.logos);
+  let n = 0;
+  for (const lg of all) { await processLogo(lg); n++; if (n % 3 === 0) setStatus(`Trimming logos… ${n}/${all.length}`); }
+}
+
+/* ---------------- settings ---------------- */
+function mergeSettings(saved) {
+  const d = defaultSettings();
+  const out = { ...d, ...saved };
+  for (const k of ["page", "heading", "scale", "limits", "trim", "auto", "grid", "offset", "pdf", "raster"]) out[k] = { ...d[k], ...(saved[k] || {}) };
+  if (saved.scale && !saved.scale.profile) out.scale.profile = "legacy";
+  out.cats = saved.cats || {}; out.logos = saved.logos || {}; out.order = saved.order || []; out.moves = saved.moves || {};
+  out.catOrder = saved.catOrder || []; out.hidden = saved.hidden || [];
+  delete out.removed;   // an old "removed logos" list (feature taken out) is ignored, so every logo shows
+  return out;
+}
+/* Page order. Default: folder number, then the older same-number order (settings.order), then name.
+   Once a category is moved with ▲▼ or dragged, settings.catOrder holds the full free order; a category not in it
+   (a new folder) is slotted in by its folder number. Order never changes logo size: size comes from the folder number. */
+function categoryPrefixCompare(a, b) {
+  const pa = parseNum(a.folder || "").prefix || "", pb = parseNum(b.folder || "").prefix || "";
+  const kind = p => /^\d+$/.test(p) ? 0 : /^[A-Z]+$/i.test(p) ? 1 : 2;
+  const ka = kind(pa), kb = kind(pb);
+  return ka - kb || (ka === 0 ? Number(pa) - Number(pb) : pa.localeCompare(pb, "en", {sensitivity:"base"}));
+}
+function applyOrder() {
+  const prior = S.settings.catOrder?.length ? S.settings.catOrder : (S.settings.order || []);
+  const index = new Map(prior.map((name, i) => [name, i]));
+  const current = new Map(S.categories.map((c, i) => [c.name, i]));
+  S.categories.sort((a, b) => categoryPrefixCompare(a, b) || ((index.get(a.name) ?? (prior.length + current.get(a.name))) - (index.get(b.name) ?? (prior.length + current.get(b.name)))));
+}
+/* Move a category to index `to` in the page order (any category, any number). */
+function placeCat(name, to) {
+  const names = S.categories.map(c => c.name), i = names.indexOf(name);
+  if (i < 0) return;
+  names.splice(i, 1);
+  names.splice(Math.max(0, Math.min(names.length, to)), 0, name);
+  S.settings.catOrder = names;
+  ensureCatSettings(); saveSoon(); renderCats(); render();
+}
+/* Categories listed in the panel: only those with at least one ticked logo in "Logos on this page". */
+function visibleCats() {
+  const eff = effLogos(), hid = new Set(S.settings.hidden || []);
+  return S.categories.filter(c => S.settings.cats[c.name].include && eff.get(c.name).some(l => !hid.has(l.key)));
+}
+/* ▲▼ step past the next category that is listed (hidden ones in between are skipped over) */
+function moveCat(name, d) {
+  const vis = visibleCats().map(c => c.name), i = vis.indexOf(name), nb = vis[i + d];
+  if (i < 0 || !nb) return;
+  const names = S.categories.map(c => c.name).filter(n => n !== name);
+  placeCat(name, names.indexOf(nb) + (d > 0 ? 1 : 0));
+}
+function syncCategoryInstances() {
+  const originals = S.categories.filter(c => !c.instanceId), prior = new Map(S.categories.filter(c => c.instanceId).map(c => [c.instanceId,c]));
+  const copies = [];
+  for (const meta of S.settings.categoryInstances || []) {
+    const source = originals.find(c => c.name === meta.sourceName); if (!source) continue;
+    const existing = prior.get(meta.id), logos = [];
+    for (const item of meta.items || []) {
+      const owner = originals.find(c => c.name === item.sourceCategory), logo = owner?.logos.find(l => l.name === item.sourceLogoName); if (!logo) continue;
+      const old = existing?.logos.find(l => l.instanceItemId === item.id);
+      logos.push({...logo,...(old || {}),file:logo.file,sig:logo.sig,sourceCategory:item.sourceCategory,sourceLogoName:item.sourceLogoName,instanceItemId:item.id});
+    }
+    copies.push({...source,instanceId:meta.id,sourceName:meta.sourceName,name:meta.name,logos});
+  }
+  S.categories = originals.concat(copies);
+}
+function duplicateCategory(name, options = {}) {
+  const source = S.categories.find(c => c.name === name); if (!source) return;
+  const list = effLogos().get(name) || [], id = crypto.randomUUID(); let label = name + " (copy)", suffix = 2;
+  while (S.settings.cats[label] || S.categories.some(c => c.name === label)) label = name + " (copy " + suffix++ + ")";
+  const meta = {id,name:label,sourceName:source.sourceName || source.name,items:list.map(l => ({id:crypto.randomUUID(),sourceCategory:l.sourceCategory || homeCat(l.key).name,sourceLogoName:l.sourceLogoName || l.name}))};
+  (S.settings.categoryInstances ||= []).push(meta);
+  const settings = structuredClone(S.settings.cats[name]); settings.include = options.inheritVisibility ? S.settings.cats[name].include : false; settings.ref = false;
+  const keyMap = new Map(list.map((l,i) => [l.key,"@"+id+"/"+meta.items[i].id]));
+  settings.seq = list.map(l => keyMap.get(l.key)); S.settings.cats[label] = settings;
+  S.settings.scale.categoryBaseline ||= {}; S.settings.scale.categoryBaseline[label] = categoryBaselinePercent(source);
+  const hidden = new Set(S.settings.hidden || []);
+  for (const logo of list) { const key = keyMap.get(logo.key); if (hidden.has(logo.key)) hidden.add(key); if (S.settings.logos[logo.key]) S.settings.logos[key] = structuredClone(S.settings.logos[logo.key]); }
+  S.settings.hidden = [...hidden]; ensureCatSettings(); saveSoon(); renderCats(); render(); setStatus("Created " + label + (settings.include ? "" : " (hidden)")); return label;
+}
+function categoryControlLabel(cat) { const prefix = parseNum(cat.folder || "").prefix; return cat.instanceId ? (prefix ? prefix + "-" : "") + cat.name : (cat.folder || cat.name); }
+function ensureCatSettings() {
+  syncCategoryInstances();
+  const st = S.settings;
+  for(const name of st.excludedCategories||[])if(st.cats[name])st.cats[name].include=false;
+  applyOrder();
+  // Size rank follows the folder number: same number = same size. Unnumbered folders come after, one rank each.
+  const nums = [...new Set(S.categories.filter(c => isFinite(c.num)).map(c => c.num))].sort((a, b) => a - b);
+  let extra = nums.length;
+  S.categories.forEach(c => { c.rank = isFinite(c.num) ? nums.indexOf(c.num) : extra++; });
+  S.rankCount = extra;
+  S.categories.forEach((c, i) => {
+    if (!st.cats[c.name]) st.cats[c.name] = { include: true, perRow: "auto" };
+    // numbered folders (1_Diamond Sponsors …) count towards the full-layout size by default
+    if (st.cats[c.name].ref === undefined) st.cats[c.name].ref = isFinite(c.num);
+    c.logos.forEach(l => l.key = logoKey(c, l));   // a logo keeps its home key (hand sizes) even when moved
+  });
+  // older saves: "Beside the one before" becomes "Same row as <previous category>, on the right"
+  S.categories.forEach((c, i) => {
+    const cs = st.cats[c.name];
+    if (cs.beside !== undefined) { if (cs.beside && i > 0 && !cs.rowWith) { cs.rowWith = S.categories[i - 1].name; cs.rowSide = "right"; } delete cs.beside; }
+  });
+  if (!st.moves) st.moves = {};
+  useCustomScale();
+  while (st.scale.custom.length < S.rankCount) {
+    const i = st.scale.custom.length;
+    st.scale.custom.push(+(i < APPROVED.length ? APPROVED[i] * 100 : st.scale.custom[i - 1] * 0.9).toFixed(1));
+  }
+}
+let saveT = null;
+function saveSoon() { clearTimeout(saveT); saveT = setTimeout(saveSettings, 700); }
+async function saveSettings(explicit) {
+  const json = JSON.stringify(S.settings, null, 2);
+  try { localStorage.setItem("logoLayout:" + S.rootName, json); } catch (e) { setStatus("Browser storage full or unavailable; download settings to keep changes"); return; }
+  if (S.source === "fs" && S.canWrite) {
+    try { await writeFile(S.dir, "logo-layout.json", json); setStatus("Saved to logo-layout.json"); }
+    catch (e) { setStatus("Could not save settings: " + e.message); }
+  } else setStatus("Saved in this browser ? download settings for a portable copy");
+}
+async function loadSettingsFor(name, dir) {
+  let saved = null;
+  if (dir) { try { const fh = await dir.getFileHandle("logo-layout.json"); saved = JSON.parse(await (await fh.getFile()).text()); } catch (e) {} }
+  if (!saved) { try { const t = localStorage.getItem("logoLayout:" + name); if (t) saved = JSON.parse(t); } catch (e) {} }
+  S.settings = saved ? mergeSettings(saved) : defaultSettings();
+}
+async function writeFile(dir, name, data) {
+  const fh = await dir.getFileHandle(name, { create: true });
+  const w = await fh.createWritable(); await w.write(data); await w.close();
+}
+
+/* ---------------- loading sources ---------------- */
+async function openDir(dir) {
+  S.dir = dir; S.source = "fs"; S.rootName = dir.name;
+  S.canWrite = (await dir.queryPermission({ mode: "readwrite" })) === "granted";
+  await loadSettingsFor(dir.name, dir);
+  $("#btnReconnect").hidden = true;
+  await reload(true);
+  startTimer();
+}
+async function reload(force) {
+  if (S.busy) return; S.busy = true;
+  try {
+    let cats;
+    if (S.source === "fs") cats = await scanDir(S.dir);
+    else return;
+    const sig = signature(cats);
+    const changed = sig !== S.lastSig;
+    if (!changed && !force) { setStatus(`${S.rootName} · no changes · checked ${new Date().toLocaleTimeString()}`); return; }
+    const first = !S.lastSig;
+    S.lastSig = sig; S.categories = cats;
+    await afterLoad();
+  } catch (e) { setStatus("Could not read folder: " + e.message); }
+  finally { S.busy = false; }
+}
+async function afterLoad() {
+  ensureCatSettings();
+  await processAll();
+  syncControls(); renderCats(); render();
+  const n = S.categories.reduce((a, c) => a + c.logos.length, 0);
+  const errs = S.categories.flatMap(c => c.logos).filter(l => l.error).length;
+  setStatus(`${S.rootName} · ${S.categories.length} categories · ${n} logos${errs ? ` · ${errs} failed` : ""} · updated ${new Date().toLocaleTimeString()}`);
+  ["#btnRefresh"].forEach(s => $(s).disabled = S.source !== "fs");
+  ["#btnSave", "#btnSvg"].forEach(s => $(s).disabled = false);
+}
+function startTimer() {
+  clearInterval(S.timer); S.timer = null;
+  const m = +S.settings.auto.minutes;
+  if (m > 0 && S.source === "fs") S.timer = setInterval(() => reload(false), m * 60000);
+}
+
+async function makeDemo() {
+  const spec = [
+    ["1_Diamond Sponsors", [["Wide wordmark", 6.2, "#2e6b4f"], ["Emblem + text", 3.8, "#e35a2b"], ["Long lockup", 5, "#d0202c"], ["Very long wordmark", 12.4, "#222"], ["Script logo", 3, "#666"], ["Compact mark", 1.7, "#6c5fb0"]]],
+    ["2_Platinum Sponsors", [["Stacked lockup", 2.3, "#1d6b5f"], ["Circle + text", 3, "#d6262d"], ["Bold short", 3.7, "#1b2a6b"], ["Wide bilingual", 4.9, "#c8102e"]]],
+    ["3_Gold Sponsors", [["Pair lockup", 4.4, "#2a6db0"], ["Square badge + text", 4.6, "#d32f2f"], ["Two-line bold", 3.4, "#111"], ["Block + text", 2.6, "#c41e3a"], ["Two-tone box", 2, "#f2b705"], ["Long bilingual", 7.5, "#1a7f3c"]]],
+    ["4_Silver Sponsors", [["Pill badge", 2.8, "#3c4a8a"], ["Boxed mark", 5, "#c62828"], ["Leaf mark", 1.9, "#2e9d47"]]]
+  ];
+  const cats = [];
+  for (const [folder, logos] of spec) {
+    const p = parseNum(folder), list = [];
+    for (let i = 0; i < logos.length; i++) {
+      const [name, r, col] = logos[i];
+      const h = 160, w = Math.round(h * r), mx = 40 + Math.round(Math.random() * 80), my = 30 + Math.round(Math.random() * 60);
+      const c = document.createElement("canvas"); c.width = w + 2 * mx; c.height = h + 2 * my;
+      const x = c.getContext("2d");
+      x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+      const mark = Math.min(h, w * 0.45);
+      x.fillStyle = col; x.beginPath(); x.arc(mx + mark / 2, my + h / 2, mark / 2, 0, Math.PI * 2); x.fill();
+      x.fillStyle = col; x.font = `bold ${Math.round(h * 0.34)}px Segoe UI, sans-serif`; x.textBaseline = "middle";
+      const tx = mx + mark + 14, tw = w - mark - 14;
+      if (tw > 20) { x.save(); x.beginPath(); x.rect(tx, my, tw, h); x.clip(); x.fillText(name.toUpperCase(), tx, my + h * 0.35, tw); x.font = `${Math.round(h * 0.2)}px Segoe UI, sans-serif`; x.fillText("Sample Company Ltd", tx, my + h * 0.75, tw); x.restore(); }
+      const blob = await new Promise(res => c.toBlob(res, "image/png"));
+      const fn = `${String(i + 1).padStart(2, "0")}_${name}.png`;
+      const file = new File([blob], fn, { type: "image/png", lastModified: Date.now() });
+      list.push({ file, fname: fn, ext: "png", num: i + 1, name, sig: `${folder}/${fn}|${blob.size}|demo` });
+    }
+    cats.push({ folder, num: p.num, name: p.name, logos: list });
+  }
+  S.source = "demo"; S.dir = null; S.rootName = "Demo"; S.canWrite = false; clearInterval(S.timer);
+  await loadSettingsFor("Demo", null);
+  S.categories = cats; S.lastSig = signature(cats);
+  await afterLoad();
+}
+
+/* ---------------- scale & layout ---------------- */
+window.LogoLayoutBuild = "paper-relative-group-1";
+function validPaperReference(ref) {
+  return ref && [ref.wPt, ref.hPt, ref.ldPt].every(v => Number.isFinite(v) && v > 0);
+}
+function setPaperReference(ldPt, pg = pagePt()) {
+  S.settings.scale.paperRef = { version: 1, wPt: pg.w, hPt: pg.h, ldPt };
+}
+// Legacy presets become editable percentages without changing their effective sizes.
+function useCustomScale() {
+  const sc = S.settings.scale;
+  if (sc.preset === "custom") return;
+  const n = Math.max(S.rankCount || 1, sc.custom.length, APPROVED.length);
+  sc.custom = tierFactors(n).map(v => v * 100);
+  sc.preset = "custom";
+}
+function tierFactors(n) {
+  const sc = S.settings.scale;
+  if (["logo-table", "category-table"].includes(sc.profile)) return Array.from({ length: n }, (_, i) => Math.pow(1.68, -i));
+  if (sc.profile === "golden-master") return Array.from({ length: n }, (_, i) => Math.pow(1.272, -i) * (Number.isFinite(sc.overall) && sc.overall > 0 ? sc.overall : 100) / 100);
+  if (sc.preset === "golden") return Array.from({ length: n }, (_, i) => Math.pow(1.272, -i));
+  const base = sc.preset === "custom" ? sc.custom.map(v => (+v || 0) / 100) : APPROVED;
+  const out = [];
+  for (let i = 0; i < n; i++) out.push(i < base.length ? base[i] : out[i - 1] * 0.9);
+  return out;
+}
+const rowWidth = (row, G) => row.reduce((a, it) => a + it.w, 0) + G * (row.length - 1);
+function partition(items, r, G) {
+  const n = items.length, pre = [0];
+  items.forEach(it => pre.push(pre[pre.length - 1] + it.w));
+  const width = (a, b) => pre[b] - pre[a] + G * (b - a - 1);
+  const dp = Array.from({ length: r + 1 }, () => Array(n + 1).fill(Infinity));
+  const cut = Array.from({ length: r + 1 }, () => Array(n + 1).fill(0));
+  dp[0][0] = 0;
+  for (let k = 1; k <= r; k++) for (let j = k; j <= n; j++) for (let i = k - 1; i < j; i++) {
+    const v = Math.max(dp[k - 1][i], width(i, j));
+    if (v <= dp[k][j]) { dp[k][j] = v; cut[k][j] = i; }
+  }
+  const rows = []; let j = n;
+  for (let k = r; k >= 1; k--) { const i = cut[k][j]; rows.unshift(items.slice(i, j)); j = i; }
+  return rows;
+}
+function makeRows(items, spec, cw, G) {
+  spec = String(spec || "auto").trim().toLowerCase();
+  if (spec !== "auto" && spec !== "") {
+    const pat = spec.split(/[^0-9]+/).map(Number).filter(n => n > 0);
+    if (pat.length) {
+      const rows = []; let i = 0, k = 0;
+      while (i < items.length) { const n = pat[Math.min(k, pat.length - 1)]; rows.push(items.slice(i, i + n)); i += n; k++; }
+      return rows;
+    }
+  }
+  // auto: fewest rows that fit; logo counts spread evenly (top rows get the extra one),
+  // falling back to width-balanced rows, and avoiding single-logo rows where possible
+  const fits = rows => rows.every(row => rowWidth(row, G) <= cw + 1e-6);
+  const n = items.length, maxRows = n <= 2 ? n : Math.ceil(n / 2);
+  for (let r = 1; r <= maxRows; r++) {
+    const rows = [], base = Math.floor(n / r), extra = n % r; let i = 0;
+    for (let k = 0; k < r; k++) { const c = base + (k < extra ? 1 : 0); rows.push(items.slice(i, i + c)); i += c; }
+    if (fits(rows)) return rows;
+    const bal = partition(items, r, G);
+    if (fits(bal)) return bal;
+  }
+  return partition(items, maxRows, G);   // too wide: "fit to page" will shrink until it fits
+}
+/* Logos per category after moves and hand ordering: Map(category name → [logo, …]).
+   A moved logo sits in its new category; st.cats[name].seq (logo keys) sets the order, otherwise file order. */
+function effLogos() {
+  const st = S.settings, mv = st.moves || {}, out = new Map(S.categories.map(c => [c.name, []]));
+  S.categories.forEach(c => c.logos.forEach(l => { const to = mv[l.key]; out.get(to && out.has(to) ? to : c.name).push(l); }));
+  for (const [n, arr] of out) {
+    const seq = (st.cats[n] && st.cats[n].seq) || [], pos = new Map(arr.map((l, i) => [l.key, i]));
+    const idx = l => { const i = seq.indexOf(l.key); return i < 0 ? 1e6 + pos.get(l.key) : i; };
+    arr.sort((a, b) => idx(a) - idx(b));
+  }
+  return out;
+}
+const homeCat = key => S.categories.find(c => c.logos.some(l => l.key === key));
+function curCatName(key) { for (const [n, arr] of effLogos()) if (arr.some(l => l.key === key)) return n; return null; }
+/* Put a logo into category `dest` at position `pos` (0 = first). Moving back home clears the move. */
+function placeLogo(key, dest, pos) {
+  const st = S.settings, eff = effLogos(), src = curCatName(key);
+  if (!src || !eff.has(dest)) return;
+  const srcSeq = eff.get(src).map(l => l.key).filter(k => k !== key);
+  if (src !== dest) st.cats[src].seq = srcSeq;
+  const dSeq = src === dest ? srcSeq : eff.get(dest).map(l => l.key);
+  dSeq.splice(Math.max(0, Math.min(dSeq.length, pos)), 0, key);
+  st.cats[dest].seq = dSeq;
+  if (homeCat(key).name === dest) delete st.moves[key]; else st.moves[key] = dest;
+  saveSoon(); renderCats(); render();
+}
+function logoF(key) { const v = S.settings.logos[key]; return v && v.f ? v.f : 1; }
+/* Hand edits per logo: f = optical size, dx/dy = move in page units (mm or px). Defaults are not stored. */
+function logoGet(key) { const v = S.settings.logos[key] || {}; return { f: v.f || 1, dx: v.dx || 0, dy: v.dy || 0 }; }
+function logoSet(key, patch) {
+  const v = { ...logoGet(key), ...patch }, o = {};
+  if (Math.abs(v.f - 1) > 1e-6) o.f = v.f;
+  if (v.dx) o.dx = v.dx;
+  if (v.dy) o.dy = v.dy;
+  if (Object.keys(o).length) S.settings.logos[key] = o; else delete S.settings.logos[key];
+}
+const rndU = v => +(+v).toFixed(unit() === "mm" ? 2 : 1);
+const clampF = f => Math.max(0.5, Math.min(2, +(+f).toFixed(3)));
+
+function defaultCategoryPercent(cat) { return cat && /^[A-Z]+$/.test(parseNum(cat.folder).prefix) ? 30 : 100 / Math.pow(1.68, cat ? cat.rank : 0); }
+const categoryResetSelection = new Set();
+function defaultLogoPercent(lg) {
+  const cat = homeCat(lg.key);
+  return defaultCategoryPercent(cat);
+}
+function logoBaselinePercent(lg) {
+  const sc = S.settings.scale, value = sc.baseline && sc.baseline[lg.key];
+  if (sc.profile === "category-table") return categoryBaselinePercent(homeCat(lg.key));
+  if (Number.isFinite(value) && value > 0) return value;
+  if (sc.profile === "logo-table") return defaultLogoPercent(lg);
+  const cat = homeCat(lg.key);
+  return tierFactors(S.rankCount || 1)[cat ? cat.rank : 0] * 100;
+}
+function categoryBaselinePercent(cat) {
+  if (!cat) return 100;
+  const sc = S.settings.scale, value = sc.categoryBaseline && sc.categoryBaseline[cat.name];
+  if (Number.isFinite(value) && value > 0) return value;
+  if (sc.profile === "category-table") return defaultCategoryPercent(cat);
+  return cat.logos.length ? median(cat.logos.map(logoBaselinePercent)) : defaultCategoryPercent(cat);
+}
+function migrateCategoryScale() {
+  const sc = S.settings.scale;
+  if (sc.profile === "category-table") return;
+  const before = structuredClone(sc), cats = {};
+  for (const c of S.categories) {
+    const vals = c.logos.map(logoBaselinePercent), base = vals.length ? median(vals) : defaultCategoryPercent(c);
+    cats[c.name] = base;
+    c.logos.forEach((l, i) => { const ratio = vals[i] / base; if (Math.abs(ratio - 1) > 1e-12) S.settings.logos[l.key] = { ...(S.settings.logos[l.key] || {}), f: logoGet(l.key).f * ratio }; });
+  }
+  sc.previousCategoryProfile = before; sc.categoryBaseline = cats; sc.profile = "category-table"; sc.divisor = 1.68;
+}
+function renderBaselineTable() { renderLogoList(); }
+function checkedCategoryNames() {
+  const eff = effLogos(), hidden = new Set(S.settings.hidden || []);
+  return S.categories.filter(c => S.settings.cats[c.name].include && eff.get(c.name).length && eff.get(c.name).every(l => !hidden.has(l.key))).map(c => c.name);
+}
+function layoutCategories() { const excluded=new Set(S.settings.excludedCategories||[]);return S.categories.filter(c=>!excluded.has(c.name)); }
+function checkedLayoutEntries() {
+  const eff=effLogos(),hidden=new Set(S.settings.hidden||[]);
+  return {categories:layoutCategories().filter(c=>S.settings.cats[c.name]?.include && (eff.get(c.name)||[]).some(l=>!hidden.has(l.key))),groups:selectionGroups().filter(g=>groupVisibility(g).all)};
+}
+function deleteCheckedLayout() {
+  const picked=checkedLayoutEntries();if(!picked.categories.length&&!picked.groups.length)return;
+  const names=new Set(picked.categories.map(c=>c.name)),ids=new Set(picked.categories.filter(c=>c.instanceId).map(c=>c.instanceId));
+  const copyKeys=new Set(picked.categories.filter(c=>c.instanceId).flatMap(c=>c.logos.map(l=>l.key))),allKeys=new Set(picked.categories.flatMap(c=>c.logos.map(l=>l.key))),st=S.settings;
+  const rows=categoryRowGroups().filter(row=>row.some(n=>names.has(n))),groupIds=new Set(picked.groups.map(g=>g.id));
+  st.excludedCategories=[...new Set([...(st.excludedCategories||[]),...picked.categories.filter(c=>!c.instanceId).map(c=>c.name)])];
+  st.categoryInstances=(st.categoryInstances||[]).filter(c=>!ids.has(c.id));
+  for(const c of picked.categories){categoryResetSelection.delete(c.name);lgOpen.delete(c.name);if(c.instanceId){delete st.cats[c.name];delete st.scale.categoryBaseline?.[c.name];}else{st.cats[c.name].include=false;delete st.cats[c.name].rowWith;delete st.cats[c.name].rowSide;}}
+  for(const key of copyKeys){delete st.logos[key];delete st.scale.baseline?.[key];}
+  for(const key of allKeys)S.sel.delete(key);
+  for(const [key,destination] of Object.entries(st.moves||{}))if(copyKeys.has(key)||names.has(destination))delete st.moves[key];
+  st.hidden=(st.hidden||[]).filter(k=>!copyKeys.has(k));
+  for(const field of ['catOrder','order','rowBandOrder'])if(Array.isArray(st[field]))st[field]=st[field].filter(n=>!names.has(n));
+  for(const cs of Object.values(st.cats))if(Array.isArray(cs.seq))cs.seq=cs.seq.filter(k=>!copyKeys.has(k));
+  st.selectionGroups=selectionGroups().filter(g=>!groupIds.has(g.id));
+  for(const g of selectionGroups())g.members=(g.members||[]).filter(n=>!names.has(n));
+  S.categories=S.categories.filter(c=>!ids.has(c.instanceId));
+  for(const row of rows)writeCategoryGroup(row.filter(n=>!names.has(n)));
+  if(allKeys.has(S.selected))S.selected=null;if(allKeys.has(activeArtworkKey))activeArtworkKey=null;
+  ensureCatSettings();saveSoon();renderCats();render();setStatus('Removed '+picked.categories.length+' categories and '+picked.groups.length+' groups from this layout');
+}
+
+function focusScaleCategory(name) {
+  categoryResetSelection.clear(); categoryResetSelection.add(name); selectCheckedCategories();
+}
+function selectionGroups() { return Array.isArray(S.settings.selectionGroups) ? S.settings.selectionGroups : []; }
+function renderSelectionGroups() { renderLogoList(); }
+let groupDragOpen = null;
+function groupVisibility(group) {
+  const members = (group.members || []).filter(n => S.settings.cats[n] && !(S.settings.excludedCategories||[]).includes(n));
+  const shown = members.filter(n => S.settings.cats[n].include).length;
+  return {all: members.length ? shown === members.length : !!group.enabled, partial: shown > 0 && shown < members.length, count: members.length};
+}
+function selectionGroupMarkup() {
+  return selectionGroups().map(g => { const color = /^#[0-9a-f]{6}$/i.test(g.color) ? g.color : "#3974ba", v = groupVisibility(g); return `<div class="selection-group" data-group-container="${esc(g.id)}" data-selection-drop="${esc(g.id)}" style="--group-color:${color}"><div class="group-header"><div class="row"><input type="checkbox" data-group-visible="${esc(g.id)}" ${v.all ? "checked" : ""} aria-label="Show all ${esc(g.name)} categories"><input data-group-name="${esc(g.id)}" value="${esc(g.name)}" aria-label="Group name" style="width:90px;flex:1"><input type="color" data-group-color="${esc(g.id)}" value="${color}" aria-label="Group colour" style="width:30px"><input data-group-hex="${esc(g.id)}" value="${color}" aria-label="Group HEX colour" maxlength="7" style="width:65px"></div></div><div class="selection-members"></div></div>`; }).join("");
+}
+function assignSelectionGroup(name, id) {
+  if (!S.settings.cats[name] || !selectionGroups().some(g => g.id === id)) return;
+  for (const g of selectionGroups()) g.members = (g.members || []).filter(n => n !== name);
+  selectionGroups().find(g => g.id === id).members.push(name); saveSoon(); renderSelectionGroups();
+}
+function handleCategoryDrop(name, target, side) {
+  if (name === target || !S.settings.cats[name] || !S.settings.cats[target]) return;
+  const sourceGroup = selectionGroups().find(g => (g.members || []).includes(name)), targetGroup = selectionGroups().find(g => (g.members || []).includes(target));
+  if (sourceGroup && sourceGroup === targetGroup && side !== "group") {
+    if (side === "left" || side === "right") joinCategoryRow(name, target, side);
+    else if (side === "above" || side === "below") {
+      const rows = categoryRowGroups(); const old = rows.find(g => g.includes(name)); writeCategoryGroup(old.filter(n => n !== name)); writeCategoryGroup([name]);
+      const remaining = rows.map(g => g.filter(n => n !== name)).filter(g => g.length), index = remaining.findIndex(g => g.includes(target));
+      remaining.splice(index + (side === "below" ? 1 : 0), 0, [name]); S.settings.rowBandOrder = remaining.flat(); saveSoon(); renderCats(); render();
+    }
+    return;
+  }
+  if (!targetGroup) return; // Groups are created explicitly with Add group.
+  assignSelectionGroup(name, targetGroup.id);
+}
+function selectNamedGroup(id) {
+  const group = selectionGroups().find(g => g.id === id); if (!group) return;
+  categoryResetSelection.clear(); for (const name of group.members || []) if (S.settings.cats[name]) categoryResetSelection.add(name);
+  selectCheckedCategories();
+}
+function categoryRowGroups() {
+  const names = layoutCategories().map(c => c.name), known = new Set(names), settings = S.settings.cats;
+  const root = name => { const path = []; for (let n = name; ;) { path.push(n); const w = settings[n]?.rowWith; if (!w || !known.has(w)) return n; const i = path.indexOf(w); if (i >= 0) return path.slice(i).sort()[0]; n = w; } };
+  const groups = new Map(); for (const n of names) { const r = root(n); if (!groups.has(r)) groups.set(r, []); groups.get(r).push(n); }
+  const result = [...groups].map(([r, members]) => { const seq = [r]; let rest = members.filter(n => n !== r); for (let g = 0; rest.length && g < names.length; g++) rest = rest.filter(n => { const cs = settings[n], i = seq.indexOf(cs.rowWith); if (i < 0) return true; seq.splice(i + (cs.rowSide === "left" ? 0 : 1), 0, n); return false; }); return seq.concat(rest); });
+  const order = S.settings.rowBandOrder || []; if (order.length) { const rank = group => Math.min(...group.map(n => order.includes(n) ? order.indexOf(n) : order.length + names.indexOf(n))); result.sort((a,b) => rank(a)-rank(b)); } return result;
+}
+function writeCategoryGroup(names) {
+  names.forEach((n, i) => { const cs = S.settings.cats[n]; delete cs.rowWith; delete cs.rowSide; if (i) { cs.rowWith = names[i - 1]; cs.rowSide = "right"; } });
+}
+function detachCategoryRow(name) {
+  const group = categoryRowGroups().find(g => g.includes(name)); if (!group || group.length < 2) return;
+  writeCategoryGroup(group.filter(n => n !== name)); writeCategoryGroup([name]); saveSoon(); renderCats(); render();
+}
+function joinCategoryRow(name, target, side) {
+  if (name === target || !S.settings.cats[name] || !S.settings.cats[target]) return;
+  const groups = categoryRowGroups(), source = groups.find(g => g.includes(name)), destination = groups.find(g => g.includes(target));
+  if (source !== destination) writeCategoryGroup(source.filter(n => n !== name));
+  const next = destination.filter(n => n !== name), at = next.indexOf(target) + (side === "right" ? 1 : 0);
+  next.splice(at, 0, name); writeCategoryGroup(next); saveSoon(); renderCats(); render();
+}
+function computeLayout() {
+  const st = S.settings, pg = pagePt();
+  const m = toPt(st.page.margin), G = toPt(st.gap), secGap = G * (+st.secGap || 0);
+  const HG = toPt(Number.isFinite(st.heading.gap) ? Math.max(0, st.heading.gap) : st.gap);
+  const cw = pg.w - 2 * m, ch = pg.h - 2 * m;
+  const factors = tierFactors(S.rankCount || 1);
+  const eff = effLogos(), hidden = new Set(st.hidden || []);
+  // the page leaves out logos unticked in "Logos on this page"; the full layout used for sizing keeps them,
+  // so hiding a logo does not make the others grow (same idea as a hidden category still being "Part of full layout")
+  const prep = (test, withHidden) => S.categories
+    .filter(c => st.cats[c.name] && test(st.cats[c.name]))
+    .map(c => ({ cat: c, t: factors[c.rank], perRow: st.cats[c.name].perRow, logos: eff.get(c.name).filter(l => !l.error && l.ratio && (withHidden || !hidden.has(l.key))) }))
+    .filter(c => c.logos.length);
+  const cats = prep(cs => cs.include, false);
+  const refCats = prep(cs => cs.ref, true);
+  const hs = (st.heading.show || st.heading.keepSpace) ? st.heading.size : 0;   // hidden headings can keep their space so logos do not resize
+  const hh = hs * 0.72;  // cap height used as the heading's box
+  const lim = st.limits;
+
+  let ignoreF = false;   // true while the automatic size is being solved (hand sizes and extra spacing left out)
+  // Extra space between logos / rows goes on top AFTER the size is solved, so logos keep their size and only the gaps widen.
+  const XG = toPt(Math.max(0, +st.spaceX || 0)), YG = toPt(Math.max(0, +st.spaceY || 0));
+  const gX = () => G + (ignoreF ? 0 : XG), gY = () => G + (ignoreF ? 0 : YG);
+  function fitLD(list) {
+    if (!build(0.5, list).ok) return null;
+    let lo = 0.5, hi = Math.max(cw, ch) * 2;
+    for (let i = 0; i < 50; i++) { const mid = (lo + hi) / 2; if (build(mid, list).ok) lo = mid; else hi = mid; }
+    return lo;
+  }
+
+  // "Same row as": a category joins the row of the category it names (if that one is on the page), to its
+  // left or right. The row sits where its first member would be in page order.
+  function groupLines(cats) {
+    const on = new Map(cats.map(c => [c.cat.name, c]));
+    return categoryRowGroups().map(group => group.filter(n => on.has(n)).map(n => on.get(n))).filter(group => group.length);
+  }
+  // Categories that share a line: the line is split into equal columns,
+  // each with its own heading (and lines) and its logos centred under it.
+  function build(LD, cats) {
+    const lines = groupLines(cats);
+    let total = 0, ok = true;
+    const blocks = [], lineList = [];
+    lines.forEach((line, li) => {
+      const n = line.length, colGap = n > 1 ? Math.max(G, secGap) : 0;
+      const colW = (cw - colGap * (n - 1)) / n;
+      let body = 0;
+      const bl = line.map((c, k) => {
+        const b = buildBlock(LD, c, colW);
+        if (b.rows.some(r => rowWidth(r, b.gx) > colW + 1e-6)) ok = false;
+        Object.assign(b, { colX: m + k * (colW + colGap), colW, nInLine: n });
+        body = Math.max(body, b.body);
+        return b;
+      });
+      const lh = (hh ? hh + HG : 0) + body;
+      bl.forEach(b => { b.h = lh; b.lineBody = body; });
+      total += lh + (li > 0 ? secGap : 0);
+      blocks.push(...bl); lineList.push(bl);
+    });
+    if (total > ch + 1e-6) ok = false;
+    return { ok, blocks, lines: lineList, total, LD };
+  }
+
+  function buildBlock(LD, c, colW) {
+    {
+      // Height caps use the complete category, including hidden logos. Otherwise
+      // hiding a differently shaped logo changes the remaining logos' cap/size.
+      const shapeRef = (eff.get(c.cat.name) || []).filter(l => !l.error && l.ratio);
+      const typH = median(shapeRef.map(l => LD * c.t / Math.sqrt(l.ratio)));
+      const items = c.logos.map(l => {
+        const key = l.key, f = logoF(key);
+        const L = LD * c.t;
+        let w = L * Math.sqrt(l.ratio), h = L / Math.sqrt(l.ratio), flag = "";
+        if (lim.on) {
+          const mn = typH * lim.min / 100, mx = typH * lim.max / 100;
+          if (h < mn) { const k = mn / h; w *= k; h *= k; flag = "min"; }
+          else if (h > mx) { const k = mx / h; w *= k; h *= k; flag = "max"; }
+        }
+        if (["logo-table", "category-table"].includes(st.scale.profile)) { const baseline = logoBaselinePercent(l) / 100 / c.t; w *= baseline; h *= baseline; }
+        if (!ignoreF) { w *= f; h *= f; }   // hand size goes on top of the automatic size and its limits
+        return { logo: l, cat: c.cat, key, w, h, f, flag };
+      });
+      const rows = makeRows(items, c.perRow, colW, G);
+      const rowHs = rows.map(r => Math.max(...r.map(i => i.h)));
+      const gx = gX(), gy = gY();   // rows are split with the base gap G, so extra spacing never re-wraps them
+      const body = rowHs.reduce((a, b) => a + b, 0) + gy * (rows.length - 1);
+      return { cat: c.cat, label: catLabel(c.cat), t: c.t, rows, rowHs, body, gx, gy };
+    }
+  }
+
+  const warnings = [];
+  let res, sizeNote = "", handOver = false;
+  if (!cats.length) return { pg, m, G, blocks: [], LD: 0, warnings: ["No categories with logos are selected."], hh, hs, sizeNote };
+  const paperRef = st.scale.paperRef;
+  if (validPaperReference(paperRef)) {
+    const paperScale = Math.min(pg.w / paperRef.wPt, pg.h / paperRef.hPt);
+    res = build(paperRef.ldPt * paperScale, cats);
+    sizeNote = "same logo sizes for this paper";
+    if (!res.ok) warnings.push("This layout exceeds the page margins. Logo sizes are kept fixed for this paper; use fewer rows/categories, smaller gaps, or larger paper.");
+    handOver = !res.ok;
+  } else if (st.scale.mode === "fixed") {
+    res = build(toPt(+st.scale.fixedLD || 10), cats);
+    sizeNote = "fixed size";
+    if (!res.ok) warnings.push("At this fixed size the logos do not fit the page. Lower the top-tier size or switch to Fit to page.");
+  } else {
+    // Auto size is worked out WITHOUT hand sizes, so resizing one logo by hand leaves the others alone.
+    // Only if the hand-sized layout no longer fits does everything shrink (with a warning).
+    ignoreF = true;
+    const own = fitLD(cats);
+    if (own == null) { warnings.push("Even at a tiny size the content does not fit: reduce heading size, gaps or margins."); res = build(0.5, cats); }
+    else {
+      // Sizes come from the full layout (all "size reference" categories on one page of this size),
+      // so a category moved to its own page keeps the same size. It only shrinks if it would not fit.
+      const sameSet = refCats.length === cats.length && refCats.every((c, i) => c.cat === cats[i].cat && c.logos.length === cats[i].logos.length);
+      const ref = (st.scale.lock && refCats.length && !sameSet) ? fitLD(refCats) : null;
+      if (ref != null && ref < own) {
+        res = build(ref, cats);
+        sizeNote = `same sizes as the full layout (${refCats.map(c => c.cat.name).join(", ")})`;
+      } else {
+        res = build(own, cats);
+        if (ref != null && ref > own) { sizeNote = "shrunk to fit this page"; warnings.push("This page is too full to use the full-layout sizes, so logos are smaller than on the full layout."); }
+        else sizeNote = "fitted to this page";
+      }
+    }
+    ignoreF = false;
+    res = build(res.LD, cats);   // now with the hand sizes applied
+    // hand sizes always win: the other logos keep their size, even if a hand-sized logo runs into the margin
+    if (!res.ok && own != null) { handOver = true; warnings.push("Hand sizes or extra spacing now reach into the page margin. Make them a little smaller, or give the page more room."); }
+  }
+  // Migrate an older layout once, preserving its current computed size. From
+  // this point selection, rows, margins and headings cannot refit the logos.
+  if (!validPaperReference(st.scale.paperRef) && Number.isFinite(res.LD) && res.LD > 0) setPaperReference(res.LD, pg);
+  // positions
+  // centred; when hand sizes overflow, spread the overflow evenly into the top and bottom margins
+  let y = m + (handOver ? (ch - res.total) / 2 : Math.max(0, (ch - res.total) / 2));   // always vertically centred
+  res.lines.forEach((line, li) => {
+    if (li > 0) y += secGap;
+    let top = y;
+    if (hh) { line.forEach(b => { b.headTop = y; b.headBase = y + hh; }); top = y + hh + HG; }
+    line.forEach(b => {
+      let yy = top + (b.lineBody - b.body) / 2;   // shorter columns sit centred beside taller ones
+      const cx = b.colX + b.colW / 2;
+      b.rowYs = [];
+      b.rows.forEach((r, ri) => {
+        const rh = b.rowHs[ri], rw = rowWidth(r, b.gx);
+        let x = cx - rw / 2;
+        b.rowYs.push(yy);
+        r.forEach(it => {
+          const o = logoGet(it.key);
+          it.dx = o.dx; it.dy = o.dy;
+          it.x = x + toPt(o.dx); it.y = yy + (rh - it.h) / 2 + toPt(o.dy);
+          x += it.w + b.gx;
+        });
+        yy += rh + b.gy;
+      });
+    });
+    y = top + line[0].lineBody;
+  });
+  // Move the whole layout as one block (sizes unchanged), e.g. to sit in an empty area of the reference image.
+  const ox = 0, oy = toPt(+st.offset?.y || 0);   // Move all is up/down only; logos stay horizontally centred
+  if (ox || oy) res.blocks.forEach(b => {
+    b.colX += ox; if (b.headTop != null) { b.headTop += oy; b.headBase += oy; }
+    b.rowYs = (b.rowYs || []).map(v => v + oy); b.rows.flat().forEach(it => { it.x += ox; it.y += oy; });
+  });
+  res.blocks.forEach(b => b.rows.flat().forEach(it => {
+    if (it.x < m - 1e-6 || it.y < m - 1e-6 || it.x + it.w > pg.w - m + 1e-6 || it.y + it.h > pg.h - m + 1e-6) {
+      if (!warnings.some(w => w.includes("exceeds the page margins"))) warnings.push("This layout exceeds the page margins. Logo sizes are kept fixed for this paper; adjust spacing or use larger paper.");
+    }
+    if (it.flag === "min") warnings.push(`“${it.logo.name}” is very long: raised to the minimum height so it stays readable.`);
+    if (it.flag === "max") warnings.push(`“${it.logo.name}” is tall/compact: capped at the maximum height.`);
+  }));
+  S.categories.flatMap(c => c.logos.filter(l => l.error).map(l => `“${c.folder}/${l.fname}” could not be read: ${l.error}`)).forEach(w => warnings.push(w));
+  return { pg, m, G, blocks: res.blocks, LD: res.LD, warnings, hh, hs, cw, ch, sizeNote };
+}
+
+/* ---------------- render ---------------- */
+function headingFontStack() {
+  return S.settings.heading.fontFamily ? JSON.stringify(S.settings.heading.fontFamily) + ", sans-serif" : '"Century Gothic", "Futura", "Avenir", "Segoe UI", sans-serif';
+}
+function headingStyle() { return S.settings.heading.fontStyle || "normal"; }
+function headingFontCss(size) { return `${headingStyle()} ${size}px ${headingFontStack()}`; }
+function headingFontAttrs() { return `font-family="${esc(headingFontStack())}" font-weight="${headingStyle().includes("bold") ? "bold" : "normal"}" font-style="${headingStyle().includes("italic") ? "italic" : "normal"}"`; }
+let measureCtx = null;
+function textWidth(t, size) {
+  measureCtx = measureCtx || document.createElement("canvas").getContext("2d");
+  measureCtx.font = headingFontCss(size);
+  return measureCtx.measureText(t).width;
+}
+function headingGeom(L, b, widthFn) {
+  const st = S.settings, cx = b.colX + b.colW / 2, tw = widthFn(b.label, L.hs);
+  const ruleGap = L.hs * 0.9, ry = b.headTop + L.hh / 2;
+  // beside other categories the lines stop short of the column edge, so neighbouring headings never touch
+  const ruleLen = b.nInLine > 1 ? Math.max(0, Math.min(L.pg.w * 0.15, (b.colW - tw) / 2 - ruleGap - L.hs * 0.5)) : L.pg.w * 0.15;
+  return { cx, base: b.headBase, ry, tw, l1: cx - tw / 2 - ruleGap - ruleLen, l2: cx - tw / 2 - ruleGap, r1: cx + tw / 2 + ruleGap, r2: cx + tw / 2 + ruleGap + ruleLen, rw: Math.max(0.5, L.hs * 0.08), show: st.heading.rules };
+}
+function render() {
+  const L = S.layout = computeLayout(), st = S.settings, svg = $("#page");
+  const has = S.categories.length > 0;
+  $("#emptyMsg").hidden = has; svg.hidden = !has; $("#reportBox").hidden = !has;
+  if (!has) return;
+  svg.setAttribute("viewBox", `0 0 ${L.pg.w} ${L.pg.h}`);
+  sizePage();
+  let h = `<rect width="${L.pg.w}" height="${L.pg.h}" fill="#fff"/>`;
+  if (!L.blocks.length) { svg.innerHTML = h; $("#reportBox").hidden = true; renderSelected(); return; }
+  h += refSvg(L);   // reference image: screen only, behind everything else
+  if (st.grid.on && st.grid.units) {
+    const step = toPt(unit() === "mm" ? 10 : 50); let g = "";
+    for (let x = step; x < L.pg.w; x += step) g += `<line x1="${x}" y1="0" x2="${x}" y2="${L.pg.h}"/>`;
+    for (let y = step; y < L.pg.h; y += step) g += `<line x1="0" y1="${y}" x2="${L.pg.w}" y2="${y}"/>`;
+    h += `<g stroke="#000" stroke-opacity=".07" stroke-width="${L.pg.w / 1500}">${g}</g>`;
+  }
+  L.blocks.forEach(b => {
+    if (L.hh && st.heading.show) {
+      const g = headingGeom(L, b, textWidth);
+      h += `<text x="${g.cx}" y="${g.base}" text-anchor="middle" ${headingFontAttrs()} font-size="${L.hs}" fill="${esc(st.heading.color)}">${esc(b.label)}</text>`;
+      if (g.show) h += `<g stroke="${esc(st.heading.ruleColor)}" stroke-width="${g.rw}"><line x1="${g.l1}" y1="${g.ry}" x2="${g.l2}" y2="${g.ry}"/><line x1="${g.r1}" y1="${g.ry}" x2="${g.r2}" y2="${g.ry}"/></g>`;
+    }
+    b.rows.flat().forEach(it => {
+      h += `<image href="${it.logo.url}" x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" preserveAspectRatio="none" data-key="${esc(it.key)}"/>`;
+      if (S.sel.has(it.key)) h += `<rect data-selk="${esc(it.key)}" x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="none" stroke="#9a6f3c" stroke-width="${L.pg.w / 400}" stroke-dasharray="${L.pg.w / 150}" pointer-events="none"/>`;
+      if (it.key === S.selected) {   // corner handle to resize by hand + size badge (screen only, never exported)
+        const hs = L.pg.w / 70, fs = L.pg.w / 75;
+        h += `<rect data-handle="${esc(it.key)}" data-selk="${esc(it.key)}" x="${it.x + it.w - hs / 2}" y="${it.y + it.h - hs / 2}" width="${hs}" height="${hs}" fill="#9a6f3c" stroke="#fff" stroke-width="${hs / 8}" style="cursor:nwse-resize"/>`;
+        h += `<text data-selk="${esc(it.key)}" x="${it.x + it.w / 2}" y="${it.y - fs * 0.4}" text-anchor="middle" font-family="Segoe UI, sans-serif" font-size="${fs}" fill="#9a6f3c" pointer-events="none">${Math.round(it.f * 100)}%</text>`;
+      }
+    });
+  });
+  if (st.grid.on) {
+    const sw = L.pg.w / 900; let g = "";
+    g += `<rect x="${L.m}" y="${L.m}" width="${L.pg.w - 2 * L.m}" height="${L.pg.h - 2 * L.m}" fill="none" stroke-dasharray="${sw * 6}"/>`;
+    g += `<line x1="${L.pg.w / 2}" y1="0" x2="${L.pg.w / 2}" y2="${L.pg.h}" stroke-dasharray="${sw * 3}"/>`;
+    L.blocks.forEach(b => {
+      if (b.nInLine > 1) g += `<line x1="${b.colX + b.colW / 2}" y1="${b.headTop}" x2="${b.colX + b.colW / 2}" y2="${b.headTop + b.h}" stroke-dasharray="${sw * 3}"/>`;
+      if (L.hh) g += `<rect x="${b.colX}" y="${b.headTop}" width="${b.colW}" height="${L.hh}" fill="${"#00a6d6"}" fill-opacity=".06" stroke="none"/>`;
+      b.rows.forEach((r, ri) => {
+        const y = b.rowYs[ri], rh = b.rowHs[ri];
+        g += `<rect x="${b.colX}" y="${y}" width="${b.colW}" height="${rh}" fill="#00a6d6" fill-opacity=".05" stroke="none"/>`;
+        g += `<line x1="${b.colX}" y1="${y + rh / 2}" x2="${b.colX + b.colW}" y2="${y + rh / 2}" stroke-opacity=".5" stroke-dasharray="${sw * 2}"/>`;
+        r.forEach(it => { g += `<rect x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" fill="none" stroke="#e0218a"/>`; });
+      });
+    });
+    h += `<g stroke="#00a6d6" stroke-width="${sw}" pointer-events="none">${g}</g>`;
+  }
+  svg.innerHTML = h;
+  renderReport(L);
+  renderSelected();
+}
+function renderReport(L) {
+  const u = unit();
+  let h = `<h3>Sizes · top-tier L = ${fmtU(L.LD)} ${u} · gap G = ${fmtU(L.G)} ${u}${L.sizeNote ? " · " + esc(L.sizeNote) : ""}</h3>`;
+  h += `<table><tr><th>Category</th><th>Logo</th><th class="num">Width</th><th class="num">Height</th><th class="num">L</th><th class="num">Area</th><th class="num">% of top</th><th class="num">Hand size</th><th>Note</th></tr>`;
+  L.blocks.forEach(b => b.rows.forEach((r, ri) => r.forEach(it => {
+    const L2 = Math.sqrt(it.w * it.h);
+    const area = unit() === "mm" ? (fromPt(it.w) * fromPt(it.h)).toFixed(0) + " mm²" : Math.round(fromPt(it.w) * fromPt(it.h)).toLocaleString() + " px²";
+    const note = [it.flag === "min" ? "min height" : it.flag === "max" ? "max height" : "", (it.dx || it.dy) ? `moved ${it.dx}, ${it.dy} ${u}` : ""].filter(Boolean).join(" · ");
+    h += `<tr data-key="${esc(it.key)}" class="${S.sel.has(it.key) ? "sel" : ""}"><td>${esc(b.label)} · row ${ri + 1}</td><td>${esc(it.logo.name)}</td><td class="num">${fmtU(it.w)}</td><td class="num">${fmtU(it.h)}</td><td class="num">${fmtU(L2)}</td><td class="num">${area}</td><td class="num">${(L2 / L.LD * 100).toFixed(1)}%</td><td class="num">${it.f !== 1 ? Math.round(it.f * 100) + "%" : "–"}</td><td class="warn">${esc(note)}</td></tr>`;
+  })));
+  h += `</table>`;
+  if (L.warnings.length) h += `<h3 class="warn">Check</h3><ul class="warnings">${L.warnings.map(w => `<li>${esc(w)}</li>`).join("")}</ul>`;
+  else h += `<p class="okc">Everything fits. No warnings.</p>`;
+  $("#report").innerHTML = h;
+}
+function findItem(key) { return S.layout ? S.layout.blocks.flatMap(b => b.rows.flat()).find(i => i.key === key) : null; }
+function selKeys() { return [...S.sel].filter(k => findItem(k)); }
+function renderSelected() {
+  S.sel = new Set(selKeys());   // hidden logos never remain in an active group
+  $("#selectionCount").textContent = `${S.selectionMode === "category" ? categoryResetSelection.size + " categories ? " : ""}${S.sel.size} selected`;
+  $("#btnClearSelection").disabled = !S.sel.size;
+  $("#btnClearEdits").disabled = !S.sel.size;
+  $("#btnSelectAll").disabled = !S.layout || !S.layout.blocks.some(b => b.rows.flat().length);
+  if (S.selected && !S.sel.has(S.selected)) S.selected = null;
+  if (!S.selected) S.selected = selKeys()[0] || null;
+  const it = S.selected && findItem(S.selected);
+  $("#selSection").hidden = true; // Direct canvas editing replaces the inspector UI.
+  if (!it) return;
+  const l = it.logo, more = selKeys().length - 1;
+  $("#selName").textContent = `${catLabel(it.cat)} · ${l.name}${more > 0 ? ` (+${more} more selected)` : ""}`;
+  $("#selInfo").textContent = `${l.fname} · original ${l.srcW}×${l.srcH} → trimmed ${l.cropW}×${l.cropH} (ratio ${l.ratio.toFixed(2)})`;
+  $("#selF").value = Math.round(it.f * 100); $("#selFNum").value = Math.round(it.f * 100);
+  $("#selSizeReadout").textContent = Math.round(it.f * 100) + "%";
+  $("#selDx").value = it.dx; $("#selDy").value = it.dy;
+  // category + order (for the main selected logo)
+  const eff = effLogos(), cur = curCatName(it.key), list = eff.get(cur) || [], home = homeCat(it.key);
+  $("#selCat").innerHTML = S.categories.map(c => `<option value="${esc(c.name)}" ${c.name === cur ? "selected" : ""}>${esc(catLabel(c))}${S.settings.cats[c.name].include ? "" : " (not shown)"}</option>`).join("");
+  const p = list.findIndex(l => l.key === it.key);
+  $("#selPos").value = p + 1; $("#selPos").max = list.length; $("#selPosOf").textContent = `of ${list.length}`;
+  $("#selEarlier").disabled = p <= 0; $("#selLater").disabled = p >= list.length - 1;
+  $("#selHomeRow").hidden = !home || home.name === cur;
+  $("#selHomeInfo").textContent = home ? `file is in ${home.folder}` : "";
+}
+/* fn(current {f,dx,dy}) → patch, applied to every selected logo */
+function editSel(fn, keys) {
+  keys = keys || selKeys();
+  if (!keys.length) return;
+  keys.forEach(k => logoSet(k, fn(logoGet(k))));
+  saveSoon(); render();
+}
+// Clamp ONE multiplier for the whole group. Per-logo rounding/clamping would
+// change optical and tier ratios when the first member reaches a size limit.
+function scaleLogoGroup(keys, multiplier, start) {
+  keys = keys.filter(k => findItem(k));
+  if (!Number.isFinite(multiplier) || multiplier <= 0) return 1;
+  if (S.selectionMode === "category" && categoryResetSelection.size) {
+    migrateCategoryScale();
+    for (const cat of S.categories.filter(c => categoryResetSelection.has(c.name))) {
+      const base = start?.categoryBaselines?.[cat.name] ?? categoryBaselinePercent(cat);
+      S.settings.scale.categoryBaseline[cat.name] = base * multiplier;
+    }
+    refreshCategoryScaleInputs(); return multiplier;
+  }
+  if (!keys.length) return 1;
+  const visible = S.layout ? S.layout.blocks.flatMap(b => b.rows.flat().map(i => i.key)) : [];
+  if (S.selectionMode === "all-visible" && keys.length === visible.length && visible.every(k => keys.includes(k))) {
+    migrateCategoryScale();
+    for (const cat of S.categories.filter(c => keys.some(k => homeCat(k).name === c.name))) {
+      const base = start && start.categoryBaselines ? start.categoryBaselines[cat.name] : categoryBaselinePercent(cat);
+      S.settings.scale.categoryBaseline[cat.name] = base * multiplier;
+    }
+    refreshCategoryScaleInputs(); return multiplier;
+  }
+  const factors = keys.map(k => start ? start[k] : logoGet(k).f);
+  const lo = Math.min(1, Math.max(...factors.map(f => 0.5 / f)));
+  const hi = Math.max(1, Math.min(...factors.map(f => 2 / f)));
+  const applied = Math.max(lo, Math.min(hi, multiplier));
+  keys.forEach((k, i) => logoSet(k, { f: factors[i] * applied }));
+  return applied;
+}
+function scaleSelected(multiplier) {
+  const applied = scaleLogoGroup(selKeys(), multiplier);
+  if (applied === 1) { setStatus("Selection is at its size limit"); return; }
+  saveSoon(); render();
+}
+function setSelF(f) {
+  const key = S.selected || selKeys()[0];
+  if (key && Number.isFinite(f) && f > 0) { S.selectionMode = "optical"; scaleSelected(f / logoGet(key).f); }
+}
+function selectCheckedCategories() {
+  S.selectionMode = categoryResetSelection.size ? "category" : "optical";
+  const keys = S.layout ? S.layout.blocks.flatMap(b => b.rows.flat()).filter(i => categoryResetSelection.has(homeCat(i.key).name)).map(i => i.key) : [];
+  S.sel = new Set(keys); S.selected = keys[0] || null; render();
+}
+function selectAllVisible() {
+  const keys = S.layout ? S.layout.blocks.flatMap(b => b.rows.flat().map(i => i.key)) : [];
+  S.selectionMode = "all-visible"; S.sel = new Set(keys); S.selected = keys[0] || null; render();
+}
+let activeWheelBox = null, wheelScaling = false, activeArtworkKey = null;
+function artworkWheelInside(x,y) {
+  if (!activeArtworkKey || S.selected !== activeArtworkKey || !S.sel.has(activeArtworkKey)) return false;
+  const image = [...document.querySelectorAll('#page image[data-key]')].find(e => e.dataset.key === activeArtworkKey);
+  if (!image) return false;
+  const r=image.getBoundingClientRect(); return x>=r.left && x<=r.right && y>=r.top && y<=r.bottom;
+}
+const isScaleBox = el => el?.matches?.('[data-category-scale],#selF,#selFNum');
+function selectionWheel(e) {
+  if (activeArtworkKey && !e.ctrlKey && !e.metaKey && e.deltaY) {
+    if (artworkWheelInside(e.clientX,e.clientY) && e.target.closest?.('#page')) {
+      e.preventDefault(); S.selectionMode="optical"; S.sel=new Set([activeArtworkKey]); S.selected=activeArtworkKey; scaleSelected(e.deltaY<0 ? 1.02 : 1/1.02); return;
+    }
+    activeArtworkKey=null;
+  }
+  const target = e.target, box = activeWheelBox;
+  if (!box || !box.isConnected || target !== box || e.ctrlKey || e.metaKey || !e.deltaY) { if (isScaleBox(target) && document.activeElement === target && target !== box) target.blur(); return; }
+  const rect = box.getBoundingClientRect(); if (e.clientX < rect.left || e.clientX > rect.right || e.clientY < rect.top || e.clientY > rect.bottom) { activeWheelBox = null; return; }
+  e.preventDefault(); wheelScaling = true;
+  try { if (box.dataset.categoryScale) { categoryResetSelection.clear(); categoryResetSelection.add(box.dataset.categoryScale); S.selectionMode = "category"; } else S.selectionMode = "optical"; scaleSelected(e.deltaY < 0 ? 1.02 : 1 / 1.02); }
+  finally { wheelScaling = false; }
+}
+function refreshCategoryScaleInputs() {
+  if (!wheelScaling) { renderBaselineTable(); return; }
+  document.querySelectorAll('[data-category-scale]').forEach(input => { const cat = S.categories.find(c => c.name === input.dataset.categoryScale); if (cat) input.value = Math.round(categoryBaselinePercent(cat)); });
+}
+function selectOnly(k) { S.selectionMode = "optical"; S.sel = new Set(k ? [k] : []); S.selected = k || null; }
+function toggleSel(k) {
+  S.selectionMode = "optical";
+  if (S.sel.has(k)) { S.sel.delete(k); if (S.selected === k) S.selected = null; }
+  else { S.sel.add(k); S.selected = k; }
+}
+
+function renderCats() { afSync(); renderLogoList(); }
+
+/* "Logos on this page" checklist: show/hide single logos (settings.hidden). Never deletes or touches files. */
+const lgOpen = new Set();   // categories expanded in the list (this session only)
+function renderLogoList() {
+  const st = S.settings, box = $("#lgList"), active=layoutCategories();
+  if (!S.categories.length) { box.innerHTML = `<div class="hint">Load a folder to see logos.</div>`; $("#lgCount").textContent = ""; return; }
+  const eff = effLogos(), hid = new Set(st.hidden || []);
+  let shown = 0, total = active.reduce((n, c) => n + (eff.get(c.name) || []).length, 0);
+  const shownCats = active.filter(c => st.cats[c.name].include && (eff.get(c.name) || []).some(l => !hid.has(l.key)));
+  const restore = $("#restoreCategory"); if (restore) restore.innerHTML = S.categories.filter(c => !shownCats.includes(c)).map(c => `<option value="${esc(c.name)}">${esc(catLabel(c))}</option>`).join("");
+  if ($("#restoreCategoryBtn")) $("#restoreCategoryBtn").disabled = !restore.options.length;
+  box.innerHTML = active.map(c => {
+    const list = eff.get(c.name), on = st.cats[c.name].include ? list.filter(l => !hid.has(l.key)).length : 0;
+    shown += st.cats[c.name].include ? on : 0;
+    const rows = list.map(l => `<div class="lgrow ${hid.has(l.key) ? "off" : ""}" data-search="${esc((l.name + " " + catLabel(c)).toLowerCase())}">
+        <input type="checkbox" data-lg="${esc(l.key)}" ${!hid.has(l.key) && st.cats[c.name].include ? "checked" : ""} title="Show on this page">
+        ${l.url ? `<img src="${l.url}" alt="">` : `<span style="width:44px"></span>`}
+        <span class="nm" data-lgsel="${esc(l.key)}" title="${esc(l.fname)}">${esc(l.name)}${l.error ? ' <span class="warn">(unreadable)</span>' : ""}</span></div>`).join("");
+    const custom = st.scale.categoryBaseline?.[c.name], group = categoryRowGroups().find(g => g.includes(c.name)) || [c.name];
+    return `<details class="lgcat" data-lgcat="${esc(c.name)}" ${lgOpen.has(c.name) ? "open" : ""}>
+      <summary><span class="row-drop" data-row-target="${esc(c.name)}" data-row-side="above">Above</span><span class="row-drop" data-row-target="${esc(c.name)}" data-row-side="below">Below</span><span class="row-drop group-drop" data-row-target="${esc(c.name)}" data-row-side="group">Group</span><span draggable="true" data-row-grip="${esc(c.name)}" title="Drag beside another category" style="cursor:grab">&#x283F;</span><span class="row-drop" data-row-target="${esc(c.name)}" data-row-side="left">Left</span><input type="checkbox" data-category-visible="${esc(c.name)}" ${on === list.length && on ? "checked" : ""} aria-label="Show all ${esc(c.name)} logos"><span class="nm" data-category-focus="${esc(c.name)}">${esc(categoryControlLabel(c))}</span><span class="hint" style="margin:0">${on}/${list.length}</span><input type="number" data-category-scale="${esc(c.name)}" value="${Number.isFinite(custom) && custom > 0 ? Math.round(custom) : ''}" placeholder="${Math.round(defaultCategoryPercent(c))}" min="1" step="1" style="width:66px" aria-label="${esc(c.name)} scale percentage"><span>%</span><label class="category-per-row">Per row <input type="text" data-row="${esc(c.name)}" value="${esc(st.cats[c.name].perRow)}" aria-label="${esc(c.name)} logos per row" style="width:65px;min-width:0"></label>${group.length > 1 ? `<span title="${esc(group.join(' / '))}">${group.indexOf(c.name) + 1}/${group.length}</span>` : ""}<span class="row-drop" data-row-target="${esc(c.name)}" data-row-side="right">Right</span></summary>
+      <div class="lgrows"><button type="button" data-duplicate-category="${esc(c.name)}">Duplicate category</button><label class="row">Heading <input type="text" data-category-heading="${esc(c.name)}" value="${esc(st.cats[c.name].label ? categoryHeading(c) : "")}" placeholder="${esc(c.sourceName || c.name)}" style="flex:1;min-width:0"></label>${rows || '<div class="hint">No logos.</div>'}</div></details>`;
+  }).join("");
+  const cards = new Map([...box.querySelectorAll('[data-lgcat]')].map(el => [el.dataset.lgcat, el]));
+  const holder = document.createElement("div"); holder.innerHTML = selectionGroupMarkup();
+  for (const container of [...holder.children]) {
+    const group = selectionGroups().find(g => g.id === container.dataset.groupContainer), members = (group.members || []).filter(n => cards.has(n));
+    container.querySelector('.selection-members').remove();
+    const header = container.querySelector('.row'); header.dataset.groupHeader = group.id;
+    if (members.length) {
+      const first = [...box.querySelectorAll('[data-lgcat]')].find(el => members.includes(el.dataset.lgcat)); if (first) first.before(container); else box.append(container);
+      const rows = categoryRowGroups().map(row => row.filter(n => members.includes(n))).filter(row => row.length);
+      rows.forEach((row, i) => { const band = document.createElement('div'); band.className = 'selection-row'; const title = document.createElement('div'); title.className = 'hint'; title.textContent = 'Row ' + (i + 1); band.append(title); container.append(band);
+        for (const name of row) { const card = cards.get(name); band.append(card); }
+      });
+    }
+    else { box.prepend(container); const hint = document.createElement('div'); hint.className = 'hint'; hint.textContent = 'Drop categories here'; container.append(hint); }
+  }
+  const outside = document.createElement('div'); outside.className = 'outside-group'; outside.dataset.selectionOutside = 'true'; outside.textContent = 'Outside group'; box.prepend(outside);
+  const picked=checkedLayoutEntries(), count=picked.categories.length+picked.groups.length;$("#deleteCheckedLayout").disabled=!count;$("#deleteCheckedLayout").title=picked.categories.length+" categories, "+picked.groups.length+" groups";
+  box.querySelectorAll('[data-group-visible]').forEach(input => { const g = selectionGroups().find(g => g.id === input.dataset.groupVisible); input.indeterminate = groupVisibility(g).partial; });
+  const orderedGroups = [...selectionGroups()].sort((a,b) => a.name.localeCompare(b.name, "en", {numeric:true,sensitivity:"base"}));
+  for (const group of orderedGroups.reverse()) { const node = [...box.children].find(el => el.dataset.groupContainer === group.id); if (node) box.prepend(node); }
+  box.querySelectorAll('[data-category-visible]').forEach(input => { const name = input.dataset.categoryVisible, list = eff.get(name), on = st.cats[name].include ? list.filter(l => !hid.has(l.key)).length : 0; input.indeterminate = on > 0 && on < list.length; });
+  $("#resetSelected").disabled = !checkedCategoryNames().length;
+  $("#lgCount").textContent = `· ${shown} shown of ${total}`;
+  filterLogoList();
+}
+function filterLogoList() {
+  const q = $("#lgSearch").value.trim().toLowerCase();
+  document.querySelectorAll("#lgList .lgcat").forEach(d => {
+    let any = false;
+    d.querySelectorAll(".lgrow").forEach(r => { const m = !q || r.dataset.search.includes(q); r.hidden = !m; any = any || m; });
+    d.hidden = !!q && !any;
+    if (q && any) d.open = true; else d.open = lgOpen.has(d.dataset.lgcat);
+  });
+}
+function setHidden(keys, hide) {
+  S.selectionMode = "optical";
+  const st = S.settings, h = new Set(st.hidden || []);
+  if (!hide) { const selected = new Set(keys), eff = effLogos(); for (const c of S.categories) if (!st.cats[c.name].include && eff.get(c.name).some(l => selected.has(l.key))) eff.get(c.name).forEach(l => h.add(l.key)); }
+  keys.forEach(k => hide ? h.add(k) : h.delete(k));
+  st.hidden = [...h];
+  if (!hide) { const selected = new Set(keys), eff = effLogos(); for (const c of S.categories) if (eff.get(c.name).some(l => selected.has(l.key))) st.cats[c.name].include = true; }
+  if (hide) keys.forEach(k => S.sel.delete(k));
+  saveSoon(); renderCats(); render();
+}
+
+/* ---------------- controls ---------------- */
+function syncControls() {
+  useCustomScale();
+  const st = S.settings, p = st.page;
+  $("#pagePreset").value = p.preset;
+  $("#pageW").value = p.w; $("#pageH").value = p.h; $("#margin").value = p.margin;
+  $("#gap").value = st.gap; $("#secGap").value = st.secGap; $("#spaceX").value = st.spaceX || 0; $("#spaceY").value = st.spaceY || 0;
+  $("#scalePreset").value = "custom"; $("#sizeMode").value = st.scale.mode; $("#fixedLD").value = st.scale.fixedLD;
+  $("#fixedRow").hidden = st.scale.mode !== "fixed";
+  $("#lockOn").checked = true; $("#lockRow").hidden = true;
+  $("#limOn").checked = st.limits.on; $("#limMin").value = st.limits.min; $("#limMax").value = st.limits.max; $("#limRow").hidden = !st.limits.on;
+  $("#headingGap").value = Number.isFinite(st.heading.gap) ? st.heading.gap : st.gap;
+  $("#headFont").value = st.heading.fontFamily || "Century Gothic"; $("#headStyle").value = headingStyle();
+  $("#headShow").checked = st.heading.show; $("#headSize").value = st.heading.size; $("#headColor").value = st.heading.color;
+  $("#headColorHex").value = st.heading.color; $("#ruleColorHex").value = st.heading.ruleColor; $("#headColorHex").setCustomValidity(""); $("#ruleColorHex").setCustomValidity("");
+  $("#headRules").checked = st.heading.rules; $("#ruleColor").value = st.heading.ruleColor;
+  $("#headExport").checked = !!st.heading.export;
+  $("#headKeep").checked = st.heading.keepSpace !== false; $("#keepSpaceRow").hidden = st.heading.show;
+  $("#trimWhite").value = st.trim.white; $("#trimWhiteVal").textContent = st.trim.white;
+  $("#btnGrid").classList.toggle("on", st.grid.on); $("#btnGridMm").classList.toggle("on", st.grid.units);
+  $("#btnGridMm").textContent = unit() === "mm" ? "10 mm grid" : "50 px grid";
+  $("#btnPortrait").classList.toggle("on", p.h >= p.w); $("#btnLandscape").classList.toggle("on", p.w > p.h);
+  document.querySelectorAll(".u").forEach(e => e.textContent = unit());
+}
+function changed(fn, opts = {}) {
+  return e => { fn(e); saveSoon(); syncControls(); if (opts.cats) renderCats(); render(); };
+}
+function bind() {
+  const sel = $("#pagePreset");
+  sel.innerHTML = Object.keys(PRESETS).map(k => `<option>${k}</option>`).join("");
+  sel.onchange = changed(() => {
+    const p = S.settings.page, pr = PRESETS[sel.value], oldU = p.unit;
+    p.preset = sel.value;
+    if (pr) { const land = p.w > p.h; [p.w, p.h, p.unit] = pr; if (land && p.unit === "mm" && p.h > p.w) [p.w, p.h] = [p.h, p.w]; }
+    else p.unit = sel.value.includes("px") ? "px" : "mm";
+    if (p.unit !== oldU) {
+      const k = p.unit === "px" ? 96 / 25.4 : 25.4 / 96;
+      if (!pr) { p.w = Math.round(p.w * k); p.h = Math.round(p.h * k); }
+      p.margin = +(p.margin * k).toFixed(1); S.settings.gap = +(S.settings.gap * k).toFixed(1);
+      S.settings.spaceX = +((S.settings.spaceX || 0) * k).toFixed(1); S.settings.spaceY = +((S.settings.spaceY || 0) * k).toFixed(1);
+      S.settings.scale.fixedLD = +(S.settings.scale.fixedLD * k).toFixed(1);
+      S.settings.heading.size = p.unit === "px" ? 18 : 14;
+      for (const v of Object.values(S.settings.logos)) { if (v.dx) v.dx = +(v.dx * k).toFixed(2); if (v.dy) v.dy = +(v.dy * k).toFixed(2); }
+      const o = S.settings.offset; if (o) { o.x = +((+o.x || 0) * k).toFixed(2); o.y = +((+o.y || 0) * k).toFixed(2); }
+    }
+  });
+  $("#btnPortrait").onclick = changed(() => { const p = S.settings.page; if (p.w > p.h) [p.w, p.h] = [p.h, p.w]; });
+  $("#btnLandscape").onclick = changed(() => { const p = S.settings.page; if (p.h > p.w) [p.w, p.h] = [p.h, p.w]; });
+  const num = (id, set, opts = {}) => $(id).addEventListener("change", changed(e => { const v = parseFloat(e.target.value); if (isFinite(v)) set(v); }, opts));
+  num("#pageW", v => { S.settings.page.w = Math.max(1, v); S.settings.page.preset = unit() === "mm" ? "Custom (mm)" : "Custom (px)"; });
+  num("#pageH", v => { S.settings.page.h = Math.max(1, v); S.settings.page.preset = unit() === "mm" ? "Custom (mm)" : "Custom (px)"; });
+  num("#margin", v => S.settings.page.margin = Math.max(0, v));
+  num("#gap", v => S.settings.gap = Math.max(0, v));
+  num("#secGap", v => S.settings.secGap = Math.max(0, v));
+  num("#spaceX", v => S.settings.spaceX = Math.max(0, v));
+  num("#spaceY", v => S.settings.spaceY = Math.max(0, v));
+  num("#fixedLD", v => { S.settings.scale.fixedLD = Math.max(0.1, v); setPaperReference(toPt(S.settings.scale.fixedLD)); });
+  num("#limMin", v => S.settings.limits.min = Math.max(0, Math.min(100, v)));
+  num("#limMax", v => S.settings.limits.max = Math.max(100, v));
+  num("#headingGap", v => S.settings.heading.gap = Math.max(0, v));
+  num("#headSize", v => S.settings.heading.size = Math.max(1, v));
+  $("#showRowSharing").onchange = () => renderCats();
+  $("#scalePreset").onchange = changed(e => S.settings.scale.preset = e.target.value, { cats: true });
+  $("#sizeMode").onchange = changed(e => { S.settings.scale.mode = e.target.value; if (e.target.value === "fixed") setPaperReference(toPt(+S.settings.scale.fixedLD || 10)); });
+  $("#lockOn").onchange = changed(e => S.settings.scale.lock = e.target.checked);
+  $("#limOn").onchange = changed(e => S.settings.limits.on = e.target.checked);
+  $("#headShow").onchange = changed(e => S.settings.heading.show = e.target.checked);
+  $("#headKeep").onchange = changed(e => S.settings.heading.keepSpace = e.target.checked);
+  $("#headRules").onchange = changed(e => S.settings.heading.rules = e.target.checked);
+  $("#headExport").onchange = changed(e => S.settings.heading.export = e.target.checked);
+  for (const [id, prop] of [["headColor", "color"], ["ruleColor", "ruleColor"]]) {
+    const hex = $("#" + id + "Hex");
+    const validate = () => { const ok = /^#[0-9a-fA-F]{6}$/.test(hex.value.trim()); hex.setCustomValidity(ok ? "" : "Enter a HEX colour such as #A57A45 (six digits)."); return ok; };
+    hex.oninput = validate;
+    hex.onchange = e => {
+      if (!validate()) { hex.reportValidity(); return; }
+      changed(() => S.settings.heading[prop] = hex.value.trim().toLowerCase())(e);
+    };
+  }
+  $("#headFont").onchange = changed(e => S.settings.heading.fontFamily = e.target.value.trim() || "Century Gothic");
+  $("#headStyle").onchange = changed(e => S.settings.heading.fontStyle = e.target.value);
+  $("#headColor").oninput = changed(e => S.settings.heading.color = e.target.value);
+  $("#ruleColor").oninput = changed(e => S.settings.heading.ruleColor = e.target.value);
+  $("#btnGrid").onclick = changed(() => S.settings.grid.on = !S.settings.grid.on);
+  $("#btnGridMm").onclick = changed(() => { S.settings.grid.units = !S.settings.grid.units; if (S.settings.grid.units) S.settings.grid.on = true; });
+  $("#trimWhite").oninput = e => { $("#trimWhiteVal").textContent = e.target.value; };
+  $("#trimWhite").onchange = async e => { S.settings.trim.white = +e.target.value; saveSoon(); setStatus("Re-trimming…"); await processAll(); render(); setStatus("Re-trimmed with tolerance " + S.settings.trim.white); };
+
+  $("#cats").addEventListener("click", e => {
+    const b = e.target.closest("button.mv"); if (!b) return;
+    if (b.dataset.up != null) moveCat(b.dataset.up, -1); else moveCat(b.dataset.down, 1);
+  });
+  /* drag category cards by their ⠿ handle */
+  let dragCat = null;
+  const clearDrop = () => document.querySelectorAll("#cats .cat").forEach(el => el.classList.remove("drop-before", "drop-after", "dragging"));
+  $("#cats").addEventListener("dragstart", e => {
+    const g = e.target.closest && e.target.closest("[data-grip]"); if (!g) return;
+    dragCat = g.dataset.grip;
+    const card = g.closest(".cat"); card.classList.add("dragging");
+    e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", dragCat);
+    try { e.dataTransfer.setDragImage(card, 20, 14); } catch (err) {}
+  });
+  $("#cats").addEventListener("dragover", e => {
+    if (!dragCat) return;
+    const card = e.target.closest(".cat"); if (!card) return;
+    e.preventDefault();
+    const r = card.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+    document.querySelectorAll("#cats .cat").forEach(el => el.classList.remove("drop-before", "drop-after"));
+    if (card.dataset.cat !== dragCat) card.classList.add(after ? "drop-after" : "drop-before");
+  });
+  $("#cats").addEventListener("drop", e => {
+    if (!dragCat) return;
+    e.preventDefault();
+    const card = e.target.closest(".cat"), name = dragCat; dragCat = null; clearDrop();
+    if (!card || card.dataset.cat === name) return;
+    const r = card.getBoundingClientRect(), after = e.clientY > r.top + r.height / 2;
+    const names = S.categories.map(c => c.name).filter(n => n !== name);
+    placeCat(name, names.indexOf(card.dataset.cat) + (after ? 1 : 0));
+  });
+  $("#cats").addEventListener("dragend", () => { dragCat = null; clearDrop(); });
+  let groupingDrag = null, groupingCopy = false;
+  const groupList = $("#lgList"), clearGroupingDrag = () => { stopDragScroll(); groupingDrag = null; groupingCopy = false; groupDragOpen = null; groupList.classList.remove("copy-drag"); groupList.classList.remove("grouping-drag"); groupList.querySelectorAll(".same-group-drop").forEach(el => el.classList.remove("same-group-drop")); $("#logoPick").querySelectorAll(".drag-over").forEach(e => e.classList.remove("drag-over")); };
+  let dragScrollFrame=0,dragPointer=null,dragScrollTime=0;
+  const stopDragScroll=()=>{cancelAnimationFrame(dragScrollFrame);dragScrollFrame=0;dragPointer=null;dragScrollTime=0;};
+  const dragScrollTick=time=>{
+    dragScrollFrame=0;if(!groupingDrag||!dragPointer)return;
+    const panel=document.querySelector('aside'),r=panel.getBoundingClientRect(),p=dragPointer;
+    if(p.x<r.left||p.x>r.right||p.y<r.top||p.y>r.bottom){stopDragScroll();return;}
+    const edge=64,top=Math.max(0,(r.top+edge-p.y)/edge),bottom=Math.max(0,(p.y-(r.bottom-edge))/edge),delta=(bottom-top)*14*Math.min(2,(time-(dragScrollTime||time-16))/16);dragScrollTime=time;
+    if(delta){panel.scrollTop+=delta;const hit=document.elementFromPoint(p.x,p.y)?.closest('[data-selection-outside],[data-row-target],[data-selection-drop]');$('#logoPick').querySelectorAll('.drag-over').forEach(e=>e.classList.remove('drag-over'));if(hit)hit.classList.add('drag-over');}
+    dragScrollFrame=requestAnimationFrame(dragScrollTick);
+  };
+  document.addEventListener('dragover',e=>{if(!groupingDrag)return;const r=document.querySelector('aside').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom){stopDragScroll();return;}e.preventDefault();dragPointer={x:e.clientX,y:e.clientY};if(!dragScrollFrame)dragScrollFrame=requestAnimationFrame(dragScrollTick);},true);
+  document.addEventListener('drop',stopDragScroll,true);document.addEventListener('dragend',stopDragScroll,true);window.addEventListener('blur',stopDragScroll);document.addEventListener('keydown',e=>{if(e.key==='Escape')stopDragScroll();});
+
+  groupList.addEventListener("dragstart", e => { const handle = e.target.closest?.("[data-row-grip]"); if (!handle) return; groupingDrag = handle.dataset.rowGrip; groupingCopy = !!e.ctrlKey; groupList.classList.toggle("copy-drag", groupingCopy); groupDragOpen = new Map([...groupList.querySelectorAll("[data-group-container]")].map(el => [el.dataset.groupContainer, el.open])); e.dataTransfer.effectAllowed = "copyMove"; e.dataTransfer.setData("text/plain", groupingDrag); groupList.classList.add("grouping-drag"); const sourceGroup = selectionGroups().find(g => (g.members || []).includes(groupingDrag)); groupList.querySelectorAll("[data-lgcat]").forEach(card => { card.classList.toggle("no-group-target", !selectionGroups().some(g => (g.members || []).includes(card.dataset.lgcat))); }); if (sourceGroup) groupList.querySelectorAll('[data-lgcat]').forEach(card => { if (sourceGroup.members.includes(card.dataset.lgcat)) card.classList.add('same-group-drop'); }); });
+  const acceptCategoryDrop = e => { const zone = e.target.closest?.("[data-selection-outside],[data-row-target],[data-selection-drop]"); if (!groupingDrag || !zone || zone.dataset.rowTarget === groupingDrag && !(e.ctrlKey || groupingCopy)) return; e.preventDefault(); const copy = e.ctrlKey || groupingCopy; groupList.classList.toggle("copy-drag", copy); e.dataTransfer.dropEffect = copy ? "copy" : "move"; $("#logoPick").querySelectorAll(".drag-over").forEach(el => el.classList.remove("drag-over")); zone.classList.add("drag-over"); };
+  $("#logoPick").addEventListener("dragenter", acceptCategoryDrop);
+  $("#logoPick").addEventListener("dragover", acceptCategoryDrop);
+  $("#logoPick").addEventListener("drop", e => {
+    const zone = e.target.closest?.("[data-selection-outside],[data-row-target],[data-selection-drop]"), source = groupingDrag; if (!source || !zone) return;
+    const target = zone.dataset.rowTarget, side = zone.dataset.rowSide, group = zone.dataset.selectionDrop, outside = !!zone.dataset.selectionOutside, copy = e.ctrlKey || groupingCopy;
+    const destination = target ? selectionGroups().find(g => (g.members || []).includes(target)) : selectionGroups().find(g => g.id === group);
+    if (!outside && !destination) { clearGroupingDrag(); return; }
+    e.preventDefault(); clearGroupingDrag();
+    const name = copy ? duplicateCategory(source, {inheritVisibility:true}) : source; if (!name) return;
+    if (outside) { for (const g of selectionGroups()) g.members = (g.members || []).filter(n => n !== name); saveSoon(); renderSelectionGroups(); }
+    else if (copy) { assignSelectionGroup(name,destination.id); if (target && side !== "group") handleCategoryDrop(name,target,side); }
+    else if (target) handleCategoryDrop(name,target,side); else assignSelectionGroup(name,group);
+  });
+  groupList.addEventListener("dragend", clearGroupingDrag);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") clearGroupingDrag(); });
+  $("#lgList").addEventListener("change", e => {
+    const id = e.target.dataset.groupVisible; if (!id) return;
+    const group = selectionGroups().find(g => g.id === id); if (!group) return;
+    const members = (group.members || []).filter(n => S.settings.cats[n]), checked = e.target.checked;
+    group.enabled=checked;
+    // Group visibility gates the retained logo subset; hidden keys remain individual choices.
+    members.forEach(n => S.settings.cats[n].include = checked);
+    if (!checked) { const keys = new Set(members.flatMap(n => (effLogos().get(n) || []).map(l => l.key))); for (const key of keys) S.sel.delete(key); if (keys.has(S.selected)) S.selected = null; }
+    saveSoon(); renderCats(); render();
+  });
+  $("#deleteCheckedLayout").onclick = deleteCheckedLayout;
+  $("#addSelectionGroup").onclick = () => { const groups = selectionGroups(); S.settings.selectionGroups = groups; groups.push({id:crypto.randomUUID(),name:"Group " + (groups.length + 1),color:["#3974ba","#a455b3","#27816b","#bd7334"][groups.length % 4],members:[]}); saveSoon(); renderSelectionGroups(); };
+  $("#lgList").addEventListener("change", e => { const t = e.target, id = t.dataset.groupName || t.dataset.groupColor || t.dataset.groupHex, g = selectionGroups().find(g => g.id === id); if (!g) return; if (t.dataset.groupName) g.name = t.value.trim() || "Group"; else { if (!/^#[0-9a-f]{6}$/i.test(t.value)) { t.setCustomValidity("Use #RRGGBB"); t.reportValidity(); return; } t.setCustomValidity(""); g.color = t.value; } saveSoon(); renderSelectionGroups(); });
+  $("#lgList").addEventListener("click", e => { const t = e.target; if (t.dataset.groupHeader || t.dataset.groupContainer) { e.preventDefault(); selectNamedGroup(t.dataset.groupHeader || t.dataset.groupContainer); } else if (t.dataset.groupSelect) { e.preventDefault(); selectNamedGroup(t.dataset.groupSelect); } else if (t.dataset.groupDelete) { e.preventDefault(); S.settings.selectionGroups = selectionGroups().filter(g => g.id !== t.dataset.groupDelete); saveSoon(); renderSelectionGroups(); } else if (t.dataset.groupRemove) { e.preventDefault(); e.stopPropagation(); const g = selectionGroups().find(g => g.id === t.dataset.groupRemove); g.members = g.members.filter(n => n !== t.dataset.member); saveSoon(); renderSelectionGroups(); } });
+  // logo checklist
+  $("#lgList").addEventListener("change", e => { const t = e.target;
+    if (t.dataset.categoryVisible != null) { const name = t.dataset.categoryVisible; S.settings.cats[name].include = t.checked; setHidden((effLogos().get(name) || []).map(l => l.key), !t.checked); }
+    else if (t.dataset.categoryHeading != null) { const value = t.value.trim(); if (value) S.settings.cats[t.dataset.categoryHeading].label = value; else delete S.settings.cats[t.dataset.categoryHeading].label; saveSoon(); render(); }
+    else if (t.dataset.row != null) { S.settings.cats[t.dataset.row].perRow = t.value.trim() || "auto"; saveSoon(); renderCats(); render(); }
+    else if (t.dataset.lg != null) setHidden([t.dataset.lg], !t.checked);
+  });
+  $("#lgList").addEventListener("focusin", e => { if (e.target.dataset.categoryScale) focusScaleCategory(e.target.dataset.categoryScale); });
+  $("#lgList").addEventListener("click", e => {
+    if (e.target.dataset.duplicateCategory) { e.preventDefault(); duplicateCategory(e.target.dataset.duplicateCategory); return; }
+    if (e.target.dataset.rowDetach) { e.preventDefault(); e.stopPropagation(); detachCategoryRow(e.target.dataset.rowDetach); return; }
+    if (e.target.closest?.("[data-row-grip],[data-row-target]")) { e.preventDefault(); return; }
+    if (e.target.dataset.groupRemove) return;
+    if (e.target.dataset.categoryFocus) { e.preventDefault(); focusScaleCategory(e.target.dataset.categoryFocus); return; }
+    if (e.target.matches('input')) { e.stopPropagation(); return; }
+    const all = e.target.closest("[data-lgall]");
+    if (all) {
+      e.preventDefault(); e.stopPropagation();   // don't open/close the category
+      const keys = effLogos().get(all.dataset.lgall).map(l => l.key);
+      setHidden(keys, all.dataset.v === "0");
+      return;
+    }
+    const nm = e.target.closest("[data-lgsel]");
+    if (nm) {
+      const k = nm.dataset.lgsel;
+      if ((S.settings.hidden || []).includes(k)) { setStatus("That logo is hidden: tick it to show it on the page first"); return; }
+      if (e.shiftKey) toggleSel(k); else selectOnly(k);
+      render();
+      const el = document.querySelector(`#page image[data-key="${CSS.escape(k)}"]`);
+      if (el) el.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  });
+  $("#lgList").addEventListener("toggle", e => {
+    const d = e.target; if (!d.dataset || d.dataset.lgcat == null || $("#lgSearch").value.trim()) return;
+    if (d.open) lgOpen.add(d.dataset.lgcat); else lgOpen.delete(d.dataset.lgcat);
+  }, true);
+  $("#lgSearch").oninput = filterLogoList;
+  $("#lgAllOn").onclick = () => { layoutCategories().forEach(c => S.settings.cats[c.name].include = true); setHidden(layoutCategories().flatMap(c => (effLogos().get(c.name) || []).map(l => l.key)), false); };
+  $("#lgList").addEventListener("change", e => {
+    if (e.target.dataset.resetSelect) { const k = e.target.dataset.resetSelect; e.target.checked ? categoryResetSelection.add(k) : categoryResetSelection.delete(k); $("#resetSelected").disabled = !categoryResetSelection.size; selectCheckedCategories(); return; }
+    const key = e.target.dataset.categoryScale; if (!key) return;
+    const raw = e.target.value.trim(), value = Math.round(Number(raw));
+    const cat = S.categories.find(c => c.name === key); if (!cat) return;
+    if (raw === "") { migrateCategoryScale(); S.settings.scale.categoryBaseline[key] = null; e.target.setCustomValidity(""); saveSoon(); renderBaselineTable(); render(); return; }
+    const stored = S.settings.scale.categoryBaseline && S.settings.scale.categoryBaseline[key];
+    if (Number.isFinite(stored) && raw === String(Math.round(stored))) return;
+    if (!Number.isFinite(value) || value <= 0) { e.target.setCustomValidity("Enter a percentage greater than zero."); e.target.reportValidity(); return; }
+    e.target.setCustomValidity(""); migrateCategoryScale(); S.settings.scale.categoryBaseline[key] = value;
+    e.target.value = String(value); saveSoon(); render();
+  });
+  $("#resetSelected").onclick = () => {
+    const checked = checkedCategoryNames(); if (!checked.length) return;
+    migrateCategoryScale(); for (const name of checked) S.settings.scale.categoryBaseline[name] = null;
+    categoryResetSelection.clear(); S.selectionMode = "optical"; saveSoon(); renderBaselineTable(); render();
+  };
+  $("#cats").addEventListener("change", e => {
+    const t = e.target, st = S.settings;
+    if (t.dataset.inc != null) {
+      st.cats[t.dataset.inc].include = t.checked;
+      if (!t.checked) { setHidden((effLogos().get(t.dataset.inc) || []).map(l => l.key), true); return; }
+    }
+    else if (t.dataset.ref != null) st.cats[t.dataset.ref].ref = t.checked;
+    else if (t.dataset.row != null) st.cats[t.dataset.row].perRow = t.value.trim() || "auto";
+    else if (t.dataset.label != null) { const v = t.value.trim(); if (v) st.cats[t.dataset.label].label = v; else delete st.cats[t.dataset.label].label; }
+    else if (t.dataset.rowwith != null) { const cs = st.cats[t.dataset.rowwith]; if (t.value) { cs.rowWith = t.value; cs.rowSide = cs.rowSide || "right"; } else { delete cs.rowWith; delete cs.rowSide; } }
+    else if (t.dataset.rowside != null) st.cats[t.dataset.rowside].rowSide = t.value;
+    else if (t.dataset.custom != null) { const v = parseFloat(t.value); if (isFinite(v) && v > 0) st.scale.custom[+t.dataset.custom] = v; }
+    else return;
+    saveSoon(); renderCats(); render();
+  });
+  $("#report").addEventListener("click", e => {
+    const k = e.target.closest("[data-key]"); if (!k) return;
+    if (e.shiftKey) toggleSel(k.dataset.key); else selectOnly(k.dataset.key);
+    render();
+  });
+
+  /* drag logos on the page; Shift+click adds/removes from the selection */
+  let drag = null, resize = null;
+  const page = $("#page");
+  $("#btnSelectAll").onclick = selectAllVisible;
+  $("#btnClearSelection").onclick = () => { selectOnly(null); render(); };
+  document.addEventListener("wheel", selectionWheel, { passive: false });
+  document.addEventListener("pointerdown", e => { activeWheelBox = e.button === 0 && isScaleBox(e.target) ? e.target : null; activeArtworkKey = e.button === 0 && e.target.matches?.("#page image[data-key]") ? e.target.dataset.key : null; }, true);
+  document.addEventListener("pointerout", e => { if (e.target === activeWheelBox && e.relatedTarget !== activeWheelBox) activeWheelBox = null; }, true);
+  document.addEventListener("focusout", e => { if (e.target === activeWheelBox) activeWheelBox = null; }, true);
+  document.addEventListener("pointermove", e => { if (activeArtworkKey && !artworkWheelInside(e.clientX,e.clientY)) activeArtworkKey=null; }, true);
+  page.addEventListener("pointerleave", () => { activeArtworkKey=null; });
+  page.addEventListener("pointerdown", e => {
+    if (e.button !== 0) return;
+    const hk = e.target.dataset && e.target.dataset.handle;
+    if (hk) {   // resize by dragging the corner: size follows the distance from the logo's centre
+      e.preventDefault();
+      const it = findItem(hk), r = page.getBoundingClientRect(), ptPerPx = S.layout.pg.w / r.width;
+      const cx = r.left + (it.x + it.w / 2) / ptPerPx, cy = r.top + (it.y + it.h / 2) / ptPerPx;
+      const keys = selKeys(), start = {};
+      keys.forEach(kk => start[kk] = logoGet(kk).f);
+      if (S.selectionMode === "all-visible" || S.selectionMode === "category") start.categoryBaselines = Object.fromEntries(S.categories.map(c => [c.name, categoryBaselinePercent(c)]));
+      resize = { cx, cy, d0: Math.max(4, Math.hypot(e.clientX - cx, e.clientY - cy)), keys, start };
+      page.setPointerCapture(e.pointerId);
+      return;
+    }
+    const k = e.target.dataset && e.target.dataset.key;
+    if (!k) { if (!e.shiftKey) { selectOnly(null); render(); } return; }
+    e.preventDefault();
+    if (e.shiftKey) { toggleSel(k); render(); return; }
+    if (!S.sel.has(k) || S.selectionMode !== "optical") selectOnly(k); else S.selected = k;
+    const keys = selKeys(), start = {};
+    keys.forEach(kk => start[kk] = logoGet(kk));
+    drag = { x0: e.clientX, y0: e.clientY, ptPerPx: S.layout.pg.w / page.getBoundingClientRect().width, keys, start, moved: false, ddx: 0, ddy: 0 };
+    page.setPointerCapture(e.pointerId);
+    render();
+  });
+  page.addEventListener("pointermove", e => {
+    if (resize) {
+      const k = Math.hypot(e.clientX - resize.cx, e.clientY - resize.cy) / resize.d0;
+      scaleLogoGroup(resize.keys, k, resize.start);
+      render();
+      return;
+    }
+    if (!drag) return;
+    if (!drag.moved && Math.hypot(e.clientX - drag.x0, e.clientY - drag.y0) < 3) return;
+    drag.moved = true;
+    let ddx = (e.clientX - drag.x0) * drag.ptPerPx, ddy = (e.clientY - drag.y0) * drag.ptPerPx;
+    if (drag.keys.length === 1 && !e.altKey) {   // snap back to the automatic position (hold Alt to stop snapping)
+      const s0 = drag.start[drag.keys[0]], snap = 6 * drag.ptPerPx;
+      if (Math.abs(toPt(s0.dx) + ddx) < snap) ddx = -toPt(s0.dx);
+      if (Math.abs(toPt(s0.dy) + ddy) < snap) ddy = -toPt(s0.dy);
+    }
+    drag.ddx = ddx; drag.ddy = ddy;
+    page.querySelectorAll("[data-key],[data-selk]").forEach(el => {
+      if (drag.start[el.dataset.key || el.dataset.selk]) el.setAttribute("transform", `translate(${ddx} ${ddy})`);
+    });
+  });
+  const endDrag = () => {
+    if (resize) { resize = null; saveSoon(); render(); return; }
+    if (!drag) return;
+    const d = drag; drag = null;
+    if (d.moved) d.keys.forEach(k => logoSet(k, { dx: rndU(d.start[k].dx + fromPt(d.ddx)), dy: rndU(d.start[k].dy + fromPt(d.ddy)) }));
+    if (d.moved) saveSoon();
+    render();
+  };
+  page.addEventListener("pointerup", endDrag);
+  page.addEventListener("pointercancel", endDrag);
+
+  document.addEventListener("keydown", e => {
+    if (!S.sel.size || /^(INPUT|SELECT|TEXTAREA|BUTTON)$/.test(e.target.tagName)) return;
+    const step = (unit() === "mm" ? 0.5 : 1) * (e.shiftKey ? 10 : 1);
+    const mv = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+    if (mv) { e.preventDefault(); editSel(v => ({ dx: rndU(v.dx + mv[0] * step), dy: rndU(v.dy + mv[1] * step) })); }
+    else if (e.key === "+" || e.key === "=") { e.preventDefault(); scaleSelected(1.01); }
+    else if (e.key === "-" || e.key === "_") { e.preventDefault(); scaleSelected(1 / 1.01); }
+    else if (e.key === "0") editSel(() => ({ f: 1, dx: 0, dy: 0 }));
+    else if (e.key === "Escape") { selectOnly(null); render(); }  });
+
+  $("#selF").oninput = e => setSelF(e.target.value / 100);
+  $("#selFNum").onchange = e => { const v = parseFloat(e.target.value); if (isFinite(v)) setSelF(v / 100); };
+  $("#selResetSize").onclick = () => editSel(() => ({ f: 1 }));
+  const curPos = k => effLogos().get(curCatName(k)).findIndex(l => l.key === k);
+  $("#selCat").onchange = e => { const k = S.selected; if (k) placeLogo(k, e.target.value, 1e6); };   // goes to the end; use ◀ ▶ or the number to place it
+  $("#selPos").onchange = e => { const k = S.selected, v = parseInt(e.target.value, 10); if (k && v > 0) placeLogo(k, curCatName(k), v - 1); };
+  $("#selEarlier").onclick = () => { const k = S.selected; if (k) placeLogo(k, curCatName(k), curPos(k) - 1); };
+  $("#selLater").onclick = () => { const k = S.selected; if (k) placeLogo(k, curCatName(k), curPos(k) + 1); };
+  $("#selHome").onclick = () => {
+    const k = S.selected; if (!k) return;
+    const h = homeCat(k), fileIdx = h.logos.findIndex(l => l.key === k);
+    placeLogo(k, h.name, fileIdx);
+  };  $("#selDx").onchange = e => { const v = parseFloat(e.target.value); if (isFinite(v)) editSel(() => ({ dx: rndU(v) }), [S.selected]); };
+  $("#selDy").onchange = e => { const v = parseFloat(e.target.value); if (isFinite(v)) editSel(() => ({ dy: rndU(v) }), [S.selected]); };
+  $("#selReset").onclick = () => editSel(() => ({ f: 1, dx: 0, dy: 0 }));
+  $("#btnClearEdits").onclick = () => {
+    const keys = selKeys(); if (!keys.length) return;
+    keys.forEach(k => { delete S.settings.logos[k]; });
+    saveSoon(); render(); setStatus(`Reset size and position hand edits on ${keys.length} selected logo(s)`);
+  };
+
+  $("#btnFolder").onclick = async () => {
+    if (!window.showDirectoryPicker) { $("#dirInput").click(); return; }
+    try { const dir = await showDirectoryPicker({ id: "logo-layout", mode: "readwrite" }); await idbSet("dir", dir).catch(() => {}); await openDir(dir); }
+    catch (e) { if (e.name !== "AbortError") setStatus("Could not open folder: " + e.message); }
+  };
+  $("#btnReconnect").onclick = async () => {
+    const dir = await idbGet("dir").catch(() => null); if (!dir) return;
+    if ((await dir.requestPermission({ mode: "readwrite" })) === "granted") await openDir(dir);
+  };
+  $("#dirInput").onchange = async e => {
+    const files = [...e.target.files]; if (!files.length) return;
+    S.source = "input"; S.dir = null; S.canWrite = false; clearInterval(S.timer);
+    S.rootName = (files[0].webkitRelativePath || "").split("/")[0] || "Folder";
+    await loadSettingsFor(S.rootName, null);
+    const settingsFile=files.find(f => f.webkitRelativePath === S.rootName + "/logo-layout.json");
+    if(settingsFile) { try { S.settings=mergeSettings(JSON.parse(await settingsFile.text())); } catch(error) { setStatus("Could not read folder settings: "+error.message); return; } }
+    S.categories = scanFileList(files); S.lastSig = signature(S.categories);
+    await afterLoad();
+    setStatus($("#status").textContent + " · this browser can't watch folders: use Chrome or Edge for auto-refresh");
+  };
+  /* New category: in a writable folder it becomes a real subfolder (e.g. "3_Wine Partner") holding copies of the
+     chosen logos; otherwise (demo, one-off folder, nothing loaded) it lives in this page until it is reloaded. */
+  $("#btnNewCat").onclick = () => {
+    const box = $("#newCatBox"); box.hidden = !box.hidden; if (box.hidden) return;
+    const nums = S.categories.map(c => c.num).filter(isFinite);
+    $("#ncNum").value = nums.length ? Math.max(...nums) : 1;
+    $("#ncRowWith").innerHTML = `<option value="">— its own row —</option>` + S.categories.map(c => `<option value="${esc(c.name)}">${esc(catLabel(c))}</option>`).join("");
+    $("#ncHint").textContent = S.source === "fs" && S.canWrite
+      ? `Creates the subfolder in “${S.rootName}” and copies the logos into it.`
+      : "Kept in this page only (no writable folder loaded): it is gone after a reload.";
+    $("#ncName").focus();
+  };
+  $("#ncCancel").onclick = () => { $("#newCatBox").hidden = true; };
+  $("#ncAdd").onclick = async () => {
+    const name = $("#ncName").value.trim().replace(/[\\/:*?"<>|]/g, "-"), num = Math.max(1, Math.round(+$("#ncNum").value || 1));
+    const files = [...$("#ncFiles").files].filter(f => IMG_EXT.includes(f.name.split(".").pop().toLowerCase()));
+    if (!name) { $("#ncHint").textContent = "Type a name first."; return; }
+    if (!files.length) { $("#ncHint").textContent = "Choose at least one PNG, JPG or SVG logo."; return; }
+    if (S.categories.some(c => c.name.toLowerCase() === name.toLowerCase())) { $("#ncHint").textContent = `There is already a category called “${name}”.`; return; }
+    const st = S.settings;
+    st.cats[name] = { include: true, perRow: "auto" };
+    if ($("#ncRowWith").value) { st.cats[name].rowWith = $("#ncRowWith").value; st.cats[name].rowSide = $("#ncRowSide").value; }
+    const folder = `${num}_${name}`;
+    try {
+      if (S.source === "fs" && S.canWrite) {
+        const sub = await S.dir.getDirectoryHandle(folder, { create: true });
+        for (const f of files) await writeFile(sub, f.name, f);
+        await reload(true);
+      } else {
+        if (S.source === "none") { S.source = "manual"; S.rootName = "Untitled layout"; }
+        const logos = files.map(f => { const ext = f.name.split(".").pop().toLowerCase(), q = parseNum(f.name.replace(/\.[^.]+$/, "")); return { file: f, fname: f.name, ext, num: q.num, name: q.name, sig: `${folder}/${f.name}|${f.size}|${f.lastModified}` }; }).sort(byNum);
+        S.categories.push({ folder, num, name, logos });
+        S.lastSig = signature(S.categories);
+        await afterLoad();
+      }
+      saveSoon();
+      $("#newCatBox").hidden = true; $("#ncName").value = ""; $("#ncFiles").value = "";
+      setStatus(`Added category “${name}” with ${files.length} logo(s)`);
+    } catch (e) { $("#ncHint").textContent = "Could not add the category: " + e.message; }
+  };
+  $("#btnRefresh").onclick = () => reload(true);
+  $("#btnSave").onclick = () => saveSettings(true);
+  $("#btnSvg").onclick = exportSvg;
+}
+
+/* ---------------- export ---------------- */
+async function saveOutput(blob, name) {
+  if (S.source === "fs" && S.canWrite) {
+    try { const out = await S.dir.getDirectoryHandle("_exports", { create: true }); await writeFile(out, name, blob); return `_exports/${name}`; }
+    catch (e) { /* fall through to download */ }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  return name + " (downloaded)";
+}
+function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
+async function exportPdf(auto) {
+  if (!window.jspdf) { setStatus("PDF library did not load (needs internet the first time)."); return; }
+  const L = computeLayout(), st = S.settings;
+  setStatus("Building PDF…");
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF({ unit: "pt", format: [L.pg.w, L.pg.h], orientation: L.pg.w > L.pg.h ? "landscape" : "portrait", compress: true });
+  doc.setFont("helvetica", "normal");
+  const hidden = document.createElement("div"); hidden.style.cssText = "position:absolute;left:-9999px;top:0;width:10px;height:10px;overflow:hidden"; document.body.appendChild(hidden);
+  let fallbacks = 0;
+  try {
+    for (const b of L.blocks) {
+      if (L.hh && st.heading.show && st.heading.export) {
+        doc.setFontSize(L.hs);
+        const g = headingGeom(L, b, t => doc.getTextWidth(t));
+        doc.setTextColor(...hexRgb(st.heading.color));
+        doc.text(b.label, g.cx, g.base, { align: "center", baseline: "alphabetic" });
+        if (g.show) { doc.setDrawColor(...hexRgb(st.heading.ruleColor)); doc.setLineWidth(g.rw); doc.line(g.l1, g.ry, g.l2, g.ry); doc.line(g.r1, g.ry, g.r2, g.ry); }
+      }
+      for (const it of b.rows.flat()) {
+        const l = it.logo;
+        let done = false;
+        // SVGs that only wrap an embedded photo gain nothing as vectors, and svg2pdf can fail on them.
+        // If svg2pdf fails halfway it leaves the page's transform/graphics state open, which shrinks or
+        // pushes every later logo off the page. So each SVG is first tried on a scratch PDF, and only
+        // drawn on the real page if that works; otherwise it is placed as a high-res image.
+        if (l.svg && st.pdf.svgVector && typeof doc.svg === "function" && !/<image[\s>]/i.test(l.svg)) {
+          if (l.vecOk === undefined) {
+            try {
+              const test = new jsPDF({ unit: "pt", format: [L.pg.w, L.pg.h], compress: true });
+              hidden.innerHTML = l.svg;
+              await test.svg(hidden.firstElementChild, { x: it.x, y: it.y, width: it.w, height: it.h });
+              l.vecOk = true;
+            } catch (e) { l.vecOk = false; }
+          }
+          if (l.vecOk) {
+            hidden.innerHTML = l.svg;
+            doc.saveGraphicsState();
+            try { await doc.svg(hidden.firstElementChild, { x: it.x, y: it.y, width: it.w, height: it.h }); done = true; }
+            catch (e) { l.vecOk = false; }
+            doc.restoreGraphicsState();
+          }
+        }
+        if (l.svg && st.pdf.svgVector && !done) fallbacks++;
+        if (!done) doc.addImage(l.raster.dataUrl, l.raster.fmt, it.x, it.y, it.w, it.h, undefined, "FAST");
+      }
+    }
+  } finally { hidden.remove(); }
+  const name = `${S.rootName || "logos"}_layout_${stamp()}.pdf`;
+  const where = await saveOutput(doc.output("blob"), name);
+  setStatus(`${auto ? "Auto-exported" : "Exported"} ${where}${fallbacks ? ` · ${fallbacks} SVG logo(s) placed as high-res images` : ""}`);
+}
+function prefixIds(str, p) {
+  return str
+    .replace(/\bid="([^"]+)"/g, (m, id) => `id="${p}${id}"`)
+    .replace(/url\(\s*['"]?#([^'")\s]+)['"]?\s*\)/g, (m, id) => `url(#${p}${id})`)
+    .replace(/((?:xlink:)?href)="#([^"]+)"/g, (m, a, id) => `${a}="#${p}${id}"`)
+    .replace(/\bclass="([^"]+)"/g, (m, c) => `class="${c.trim().split(/\s+/).map(x => p + x).join(" ")}"`)
+    .replace(/(<style[^>]*>)([\s\S]*?)(<\/style>)/g, (m, a, css, z) => a + css.replace(/\.([A-Za-z_][\w-]*)/g, (mm, c) => `.${p}${c}`) + z);
+}
+async function exportSvg() {
+  const L = computeLayout(), st = S.settings, u = unit();
+  let h = `<?xml version="1.0" encoding="UTF-8"?>\n<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="${st.page.w}${u}" height="${st.page.h}${u}" viewBox="0 0 ${L.pg.w} ${L.pg.h}">\n`;   // transparent unless the reference image is exported as background
+  h += await refExportSvg(L);
+  let n = 0;
+  L.blocks.forEach((b, bi) => {
+    h += `<g id="category-${bi + 1}">\n`;
+    if (L.hh && st.heading.show && st.heading.export) {
+      const g = headingGeom(L, b, textWidth);
+      h += `<text x="${g.cx}" y="${g.base}" text-anchor="middle" ${headingFontAttrs()} font-size="${L.hs}" fill="${st.heading.color}">${esc(b.label)}</text>\n`;
+      if (g.show) h += `<g stroke="${st.heading.ruleColor}" stroke-width="${g.rw}"><line x1="${g.l1}" y1="${g.ry}" x2="${g.l2}" y2="${g.ry}"/><line x1="${g.r1}" y1="${g.ry}" x2="${g.r2}" y2="${g.ry}"/></g>\n`;
+    }
+    b.rows.flat().forEach(it => {
+      n++;
+      const id = "logo-" + n;
+      if (it.logo.svg) {
+        const el = new DOMParser().parseFromString(it.logo.svg, "image/svg+xml").documentElement;
+        el.setAttribute("x", it.x); el.setAttribute("y", it.y); el.setAttribute("width", it.w); el.setAttribute("height", it.h);
+        el.setAttribute("preserveAspectRatio", "none"); el.setAttribute("id", "L" + n);
+        h += `<g id="${id}">` + prefixIds(new XMLSerializer().serializeToString(el), `l${n}_`) + `</g>\n`;
+      } else {
+        h += `<image id="${id}" x="${it.x}" y="${it.y}" width="${it.w}" height="${it.h}" preserveAspectRatio="none" xlink:href="${it.logo.raster.dataUrl}"/>\n`;
+      }
+    });
+    h += `</g>\n`;
+  });
+  h += `</svg>`;
+  const where = await saveOutput(new Blob([h], { type: "image/svg+xml" }), `${S.rootName || "logos"}_layout_${stamp()}.svg`);
+  setStatus("Exported " + where);
+}
+
+/* ---------------- PNG & layered PSD (transparent background) ---------------- */
+const mkCanvas = (w, h) => { const c = document.createElement("canvas"); c.width = Math.max(1, w); c.height = Math.max(1, h); return c; };
+// pixels per pt: px pages export at their own pixel size; mm pages at the chosen dpi
+const rasterScale = mult => (unit() === "mm" ? (+S.settings.raster.dpi || 300) / 72 : 1 / 0.75) * mult;
+async function logoImage(l, wpx, hpx) {
+  if (l.svg) {   // re-render SVG logos at the export size so they stay sharp
+    const el = new DOMParser().parseFromString(l.svg, "image/svg+xml").documentElement;
+    el.setAttribute("width", wpx); el.setAttribute("height", hpx); el.setAttribute("preserveAspectRatio", "none");
+    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(el)], { type: "image/svg+xml" }));
+    try { return await loadImg(url); } catch (e) { /* fall back to the raster copy */ } finally { URL.revokeObjectURL(url); }
+  }
+  return loadImg(l.raster.dataUrl);
+}
+/* Draws every heading and logo on its own transparent canvas, plus a composite of them all. */
+async function drawLayers(mult) {
+  const L = computeLayout(), st = S.settings, s = rasterScale(mult);
+  const W = Math.round(L.pg.w * s), H = Math.round(L.pg.h * s);
+  if (W * H > 150e6) throw new Error(`${W}×${H} px is too large for the browser: choose a lower resolution`);
+  if (document.fonts && document.fonts.ready) await document.fonts.ready;
+  const groups = [];
+  for (const b of L.blocks) {
+    const grp = { name: b.label, items: [] };
+    if (L.hh && st.heading.show && st.heading.export) {
+      const g = headingGeom(L, b, textWidth), pad = L.hs * 0.6;
+      const x0 = Math.floor(((g.show ? g.l1 : g.cx - g.tw / 2) - pad) * s), x1 = Math.ceil(((g.show ? g.r2 : g.cx + g.tw / 2) + pad) * s);
+      const y0 = Math.floor((b.headTop - pad) * s), y1 = Math.ceil((b.headBase + pad) * s);
+      const c = mkCanvas(x1 - x0, y1 - y0), x = c.getContext("2d");
+      x.translate(-x0, -y0); x.scale(s, s);
+      x.font = headingFontCss(L.hs);
+      x.textAlign = "center"; x.textBaseline = "alphabetic"; x.fillStyle = st.heading.color;
+      x.fillText(b.label, g.cx, g.base);
+      if (g.show) {
+        x.strokeStyle = st.heading.ruleColor; x.lineWidth = g.rw; x.beginPath();
+        x.moveTo(g.l1, g.ry); x.lineTo(g.l2, g.ry); x.moveTo(g.r1, g.ry); x.lineTo(g.r2, g.ry); x.stroke();
+      }
+      grp.items.push({ name: b.label + " (heading)", canvas: c, left: x0, top: y0 });
+    }
+    for (const it of b.rows.flat()) {
+      const x0 = Math.floor(it.x * s), y0 = Math.floor(it.y * s), x1 = Math.ceil((it.x + it.w) * s), y1 = Math.ceil((it.y + it.h) * s);
+      const c = mkCanvas(x1 - x0, y1 - y0);
+      const img = await logoImage(it.logo, Math.max(1, Math.round(it.w * s)), Math.max(1, Math.round(it.h * s)));
+      c.getContext("2d").drawImage(img, it.x * s - x0, it.y * s - y0, it.w * s, it.h * s);
+      grp.items.push({ name: it.logo.name, canvas: c, left: x0, top: y0 });
+    }
+    groups.push(grp);
+  }
+  const comp = mkCanvas(W, H), cx = comp.getContext("2d");   // never filled: transparent
+  groups.forEach(g => g.items.forEach(i => cx.drawImage(i.canvas, i.left, i.top)));
+  return { W, H, dpi: s * 72, groups, comp };
+}
+let CRC_T = null;
+function crc32(a) {
+  if (!CRC_T) { CRC_T = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; CRC_T[n] = c >>> 0; } }
+  let c = ~0; for (let i = 0; i < a.length; i++) c = CRC_T[(c ^ a[i]) & 255] ^ (c >>> 8); return (~c) >>> 0;
+}
+async function pngWithDpi(blob, dpi) {   // adds a pHYs chunk so Affinity places the PNG at the right size
+  const b = new Uint8Array(await blob.arrayBuffer());
+  if (new TextDecoder("latin1").decode(b.subarray(0, 200)).includes("pHYs")) return blob;
+  const ch = new Uint8Array(21), dv = new DataView(ch.buffer), ppm = Math.round(dpi / 0.0254);
+  dv.setUint32(0, 9); ch.set([0x70, 0x48, 0x59, 0x73], 4); dv.setUint32(8, ppm); dv.setUint32(12, ppm); ch[16] = 1;
+  dv.setUint32(17, crc32(ch.subarray(4, 17)));
+  return new Blob([b.subarray(0, 33), ch, b.subarray(33)], { type: "image/png" });   // after signature + IHDR
+}
+async function exportPng(mult) {
+  setStatus("Rendering PNG…");
+  try {
+    const r = await drawLayers(mult);
+    const blob = await pngWithDpi(await new Promise(res => r.comp.toBlob(res, "image/png")), r.dpi);
+    const where = await saveOutput(blob, `${S.rootName || "logos"}_layout_${stamp()}${mult > 1 ? "@2x" : ""}.png`);
+    setStatus(`Exported ${where} · ${r.W}×${r.H} px · transparent background`);
+  } catch (e) { setStatus("PNG export failed: " + e.message); }
+}
+
+/* minimal PSD writer: RGB + alpha, RLE-compressed pixel layers, layer groups */
+class BW {
+  constructor() { this.buf = new Uint8Array(1 << 20); this.n = 0; }
+  ensure(k) { if (this.n + k > this.buf.length) { let m = this.buf.length * 2; while (m < this.n + k) m *= 2; const b = new Uint8Array(m); b.set(this.buf.subarray(0, this.n)); this.buf = b; } }
+  u8(v) { this.ensure(1); this.buf[this.n++] = v & 255; }
+  u16(v) { this.u8(v >>> 8); this.u8(v); }
+  u32(v) { this.u16((v >>> 16) & 0xffff); this.u16(v & 0xffff); }
+  i32(v) { this.u32(v >>> 0); }
+  str(t) { for (let i = 0; i < t.length; i++) this.u8(t.charCodeAt(i)); }
+  bytes(a) { this.ensure(a.length); this.buf.set(a, this.n); this.n += a.length; }
+  pad(m, from) { while ((this.n - from) % m) this.u8(0); }
+  mark() { const p = this.n; this.u32(0); return p; }
+  fill(p) { const len = this.n - p - 4; this.buf[p] = len >>> 24; this.buf[p + 1] = (len >>> 16) & 255; this.buf[p + 2] = (len >>> 8) & 255; this.buf[p + 3] = len & 255; }
+  out() { return this.buf.slice(0, this.n); }
+}
+function packBits(src, out) {
+  const n = src.length; let i = 0;
+  while (i < n) {
+    let j = i; while (j + 1 < n && src[j + 1] === src[i] && j - i < 127) j++;
+    const run = j - i + 1;
+    if (run >= 2) { out.u8(257 - run); out.u8(src[i]); i += run; }
+    else {
+      let k = i + 1;
+      while (k < n && k - i < 128 && !(k + 1 < n && src[k] === src[k + 1])) k++;
+      out.u8(k - i - 1); out.bytes(src.subarray(i, k)); i = k;
+    }
+  }
+}
+function encChannel(d, w, h, ch) {
+  const rows = new BW(), row = new Uint8Array(w), lens = new Array(h);
+  for (let y = 0; y < h; y++) {
+    for (let x = 0, p = y * w * 4 + ch; x < w; x++, p += 4) row[x] = d[p];
+    const st = rows.n; packBits(row, rows); lens[y] = rows.n - st;
+  }
+  return { lens, data: rows.out() };
+}
+function buildPsd(r) {
+  // records go bottom → top: [divider, layers…, group header] per category, first category on top
+  const recs = [];
+  [...r.groups].reverse().forEach(g => {
+    recs.push({ name: "</Layer group>", sect: 3 });
+    [...g.items].reverse().forEach(it => {
+      const c = it.canvas, d = c.getContext("2d").getImageData(0, 0, c.width, c.height).data;
+      const chans = [3, 0, 1, 2].map(ch => encChannel(d, c.width, c.height, ch));   // alpha, R, G, B
+      recs.push({ name: it.name, left: it.left, top: it.top, w: c.width, h: c.height, chans });
+    });
+    recs.push({ name: g.name, sect: 1 });
+  });
+  const w = new BW();
+  w.str("8BPS"); w.u16(1); for (let i = 0; i < 6; i++) w.u8(0);
+  w.u16(4); w.u32(r.H); w.u32(r.W); w.u16(8); w.u16(3);
+  w.u32(0);                                                         // colour mode data
+  const ir = w.mark();                                              // image resources: resolution
+  w.str("8BIM"); w.u16(1005); w.u16(0); w.u32(16);
+  const fx = Math.round(r.dpi * 65536);
+  w.u32(fx); w.u16(1); w.u16(1); w.u32(fx); w.u16(1); w.u16(1);
+  w.fill(ir);
+  const lmi = w.mark(), li = w.mark();
+  w.u16((-recs.length) & 0xffff);                                   // negative: merged image has transparency
+  recs.forEach(rc => {
+    const ch = rc.chans;
+    w.i32(ch ? rc.top : 0); w.i32(ch ? rc.left : 0); w.i32(ch ? rc.top + rc.h : 0); w.i32(ch ? rc.left + rc.w : 0);
+    w.u16(4);
+    [-1, 0, 1, 2].forEach((id, i) => { w.u16(id & 0xffff); w.u32(ch ? 2 + 2 * rc.h + ch[i].data.length : 2); });
+    w.str("8BIM"); w.str(rc.sect === 1 ? "pass" : "norm");
+    w.u8(255); w.u8(0); w.u8(rc.sect ? 0x18 : 0x08); w.u8(0);
+    const ex = w.mark();
+    w.u32(0); w.u32(0);                                             // no mask, no blending ranges
+    const ascii = rc.name.replace(/[^\x20-\x7e]/g, "_").slice(0, 255), ps = w.n;
+    w.u8(ascii.length); w.str(ascii); w.pad(4, ps);
+    if (rc.sect === 1) { w.str("8BIMlsct"); w.u32(12); w.u32(1); w.str("8BIMpass"); }
+    if (rc.sect === 3) { w.str("8BIMlsct"); w.u32(4); w.u32(3); }
+    w.str("8BIMluni"); const lu = w.mark();
+    w.u32(rc.name.length); for (let i = 0; i < rc.name.length; i++) w.u16(rc.name.charCodeAt(i));
+    w.pad(4, lu + 4); w.fill(lu);
+    w.fill(ex);
+  });
+  recs.forEach(rc => {
+    if (!rc.chans) { for (let i = 0; i < 4; i++) w.u16(0); return; }
+    rc.chans.forEach(c => { w.u16(1); c.lens.forEach(n => w.u16(n)); w.bytes(c.data); });
+  });
+  w.pad(4, li + 4); w.fill(li);
+  w.u32(0);                                                         // global layer mask
+  w.fill(lmi);
+  const d = r.comp.getContext("2d").getImageData(0, 0, r.W, r.H).data;
+  const merged = [0, 1, 2, 3].map(ch => encChannel(d, r.W, r.H, ch)); // R, G, B, A
+  w.u16(1); merged.forEach(c => c.lens.forEach(n => w.u16(n))); merged.forEach(c => w.bytes(c.data));
+  return w.out();
+}
+async function exportPsd() {
+  setStatus("Building layered PSD…");
+  try {
+    const r = await drawLayers(1);
+    const bytes = buildPsd(r), n = r.groups.reduce((a, g) => a + g.items.length, 0);
+    const where = await saveOutput(new Blob([bytes], { type: "image/vnd.adobe.photoshop" }), `${S.rootName || "logos"}_layout_${stamp()}.psd`);
+    setStatus(`Exported ${where} · ${r.W}×${r.H} px · ${n} layers in ${r.groups.length} groups · transparent background`);
+  } catch (e) { setStatus("PSD export failed: " + e.message); }
+}
+
+/* ---------------- add single logo files (no folder needed) ---------------- */
+const AF_NEW = "Added logos";
+let afLast = null;   // category last chosen in "Into"
+function afSync() {
+  const sel = $("#afCat"), cur = sel.value || afLast;
+  const opts = S.categories.map(c => `<option value="${esc(c.name)}">${esc(catLabel(c))}</option>`);
+  if (!S.categories.some(c => c.name === AF_NEW)) opts.push(`<option value="">+ New category “${AF_NEW}”</option>`);
+  sel.innerHTML = opts.join("");
+  if ([...sel.options].some(o => o.value === cur)) sel.value = cur;
+}
+/* Same pipeline as folder logos: in a writable folder the files are copied into the category's subfolder and the
+   folder is re-read; otherwise they are added to the category in this page (gone after a reload, like New category). */
+async function addLogoFiles(list) {
+  const files = [...list].filter(f => IMG_EXT.includes(f.name.split(".").pop().toLowerCase()) && !f.name.startsWith("."));
+  const skipped = list.length - files.length;
+  if (!files.length) { setStatus(list.length ? "Only PNG, JPG or SVG logo files can be added" : ""); return; }
+  const name = $("#afCat").value || AF_NEW;
+  afLast = name;
+  let cat = S.categories.find(c => c.name === name);
+  try {
+    if (S.source === "fs" && S.canWrite) {
+      const sub = await S.dir.getDirectoryHandle(cat ? cat.folder : name, { create: true });
+      for (const f of files) await writeFile(sub, f.name, f);
+      await reload(true);
+    } else {
+      if (S.source === "none") { S.source = "manual"; S.rootName = "Untitled layout"; }
+      if (!cat) { cat = { folder: name, num: Infinity, name, logos: [] }; S.categories.push(cat); }
+      for (const f of files) {
+        const ext = f.name.split(".").pop().toLowerCase(), q = parseNum(f.name.replace(/\.[^.]+$/, ""));
+        const lg = { file: f, fname: f.name, ext, num: q.num, name: q.name, sig: `${cat.folder}/${f.name}|${f.size}|${f.lastModified}` };
+        const i = cat.logos.findIndex(l => l.fname === f.name);
+        if (i >= 0) cat.logos[i] = lg; else cat.logos.push(lg);
+      }
+      cat.logos.sort(byNum);
+      S.lastSig = signature(S.categories);
+      await afterLoad();
+    }
+    saveSoon();
+    setStatus(`Added ${files.length} logo(s) to “${catLabel(cat || { name })}”${skipped ? ` · ${skipped} file(s) skipped (not PNG, JPG or SVG)` : ""}`);
+  } catch (e) { setStatus("Could not add the logos: " + e.message); }
+}
+afSync();
+$("#afCat").onchange = e => { afLast = e.target.value; };
+$("#afPick").onclick = () => $("#afFiles").click();
+$("#afFiles").onchange = e => { const f = [...e.target.files]; e.target.value = ""; if (f.length) addLogoFiles(f); };
+{
+  const stage = $("#stage"), hasFiles = e => e.dataTransfer && [...e.dataTransfer.types].includes("Files");
+  stage.addEventListener("dragover", e => { if (!hasFiles(e)) return; e.preventDefault(); e.dataTransfer.dropEffect = "copy"; stage.classList.add("filedrop"); });
+  stage.addEventListener("dragleave", e => { if (!stage.contains(e.relatedTarget)) stage.classList.remove("filedrop"); });
+  stage.addEventListener("drop", e => { if (!hasFiles(e)) return; e.preventDefault(); stage.classList.remove("filedrop"); addLogoFiles([...e.dataTransfer.files]); });
+}
+
+/* ---------------- reference image (screen only; exported as background only when chosen) ---------------- */
+const REF = { url: null, blob: null, name: "", opacity: 50, fit: "xMidYMid meet", show: true, exp: false };
+try { Object.assign(REF, JSON.parse(localStorage.getItem("logoLayout:ref") || "{}"), { url: null, blob: null }); } catch (e) {}
+function refSaveOpts() { try { localStorage.setItem("logoLayout:ref", JSON.stringify({ name: REF.name, opacity: REF.opacity, fit: REF.fit, show: REF.show, exp: REF.exp })); } catch (e) {} }
+// The image always fills the page box (scaled by Fit). Unit-independent, so page-unit changes keep it in place.
+function refRect(L) {
+  return { x: 0, y: 0, w: L.pg.w, h: L.pg.h };
+}
+function refSvg(L) {
+  if (!REF.url || !REF.show) return "";
+  const r = refRect(L);
+  return `<image id="refImg" href="${REF.url}" x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" preserveAspectRatio="${REF.fit}" opacity="${REF.opacity / 100}" pointer-events="none"/>`;
+}
+// Background layer for SVG export: the same placement at full opacity, embedded so the file stands alone.
+async function refExportSvg(L) {
+  if (!REF.exp || !REF.blob) return "";
+  const data = await new Promise((ok, fail) => { const fr = new FileReader(); fr.onload = () => ok(fr.result); fr.onerror = () => fail(fr.error); fr.readAsDataURL(REF.blob); });
+  const r = refRect(L);
+  return `<g id="background"><image x="${r.x}" y="${r.y}" width="${r.w}" height="${r.h}" preserveAspectRatio="${REF.fit}" xlink:href="${data}"/></g>\n`;
+}
+function refSync() {
+  $("#refOpacity").value = REF.opacity; $("#refOpacityVal").textContent = REF.opacity + "%";
+  $("#refFit").value = REF.fit; $("#refShow").checked = REF.show;
+  $("#refExport").checked = !!REF.exp;
+  $("#refRemove").disabled = !REF.url;
+  refreshPageImageOption();
+  $("#refLoad").textContent = REF.url ? "Replace image…" : "Load image…";
+  $("#refName").textContent = REF.url ? REF.name : "No reference image";
+}
+function refSetFile(blob, name) {
+  if (REF.url) URL.revokeObjectURL(REF.url);
+  REF.url = blob ? URL.createObjectURL(blob) : null; REF.blob = blob || null; REF.name = blob ? name : "";
+  refSync(); refSaveOpts(); render();
+}
+$("#refExport").onchange = e => { REF.exp = e.target.checked; refSaveOpts(); };
+// Page setup → Size offers "Reference image size" once an image is loaded: the page becomes the image's pixel size.
+const PAGE_FROM_IMAGE = "Reference image size";
+function refreshPageImageOption() {
+  const sel = $("#pagePreset"); let opt = [...sel.options].find(o => o.value === PAGE_FROM_IMAGE);
+  if (!opt) { opt = document.createElement("option"); opt.value = opt.textContent = PAGE_FROM_IMAGE; sel.prepend(opt); }
+  const current = S.settings.page.preset === PAGE_FROM_IMAGE;
+  opt.hidden = !REF.url && !current; opt.disabled = !REF.url;   // kept visible (greyed) if this page size came from an image no longer loaded
+  sel.value = S.settings.page.preset;
+}
+async function pageFromImage() {
+  let w = 0, h = 0; try { const img = await loadImg(REF.url); w = img.naturalWidth; h = img.naturalHeight; } catch (e) {}
+  if (!w || !h) { setStatus("Could not read this image's pixel size"); syncControls(); return; }
+  const preset = $("#pagePreset");
+  if (unit() !== "px") { preset.value = "Custom (px)"; preset.dispatchEvent(new Event("change")); }   // existing path converts margins, gaps and moves
+  S.settings.page.preset = PAGE_FROM_IMAGE; S.settings.page.w = w; S.settings.page.h = h;
+  saveSoon(); syncControls(); render();
+  setStatus(`Page set to ${w} × ${h} px to match the reference image`);
+}
+$("#pagePreset").addEventListener("change", e => {
+  if (e.target.value !== PAGE_FROM_IMAGE) return;
+  e.stopImmediatePropagation(); if (REF.url) pageFromImage(); else syncControls();
+}, true);
+$("#refLoad").onclick = () => $("#refFile").click();
+$("#refFile").onchange = e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if (!f) return;
+  refSetFile(f, f.name);
+  idbSet("refImg", f).catch(() => {});   // remembered for next time
+  pageFromImage();   // a newly loaded image sets the page to its pixel size (not when a remembered image is restored)
+};
+$("#refRemove").onclick = () => { refSetFile(null); idbSet("refImg", null).catch(() => {}); };
+$("#refOpacity").oninput = e => {   // live, without rebuilding the page
+  REF.opacity = +e.target.value; $("#refOpacityVal").textContent = REF.opacity + "%";
+  const el = document.getElementById("refImg"); if (el) el.setAttribute("opacity", REF.opacity / 100);
+  refSaveOpts();
+};
+$("#refFit").onchange = e => { REF.fit = e.target.value; refSaveOpts(); render(); };
+$("#refShow").onchange = e => { REF.show = e.target.checked; refSaveOpts(); render(); };
+refSync();
+idbGet("refImg").then(b => { if (b && !REF.url) refSetFile(b, REF.name || b.name || "Reference image"); }).catch(() => {});
+
+/* ---------------- start ---------------- */
+function sizePage() {
+  const L = S.layout, svg = $("#page"), stage = $("#stage");
+  if (!L || svg.hidden) return;
+  const z = $("#zoom").value;
+  const s = z === "fit"
+    ? Math.min((stage.clientWidth - 40) / L.pg.w, (stage.clientHeight - 40) / L.pg.h)
+    : (+z) * 96 / 72;   // 100% = real size on screen
+  svg.style.width = Math.max(60, L.pg.w * s) + "px";
+  svg.style.height = Math.max(60, L.pg.h * s) + "px";
+}
+window.addEventListener("resize", sizePage);
+$("#zoom").onchange = sizePage;
+$("#reportBox").addEventListener("toggle", () => {
+  try { localStorage.setItem("logoLayout:reportOpen", $("#reportBox").open ? "1" : "0"); } catch (e) {}
+  sizePage();
+});
+try { $("#reportBox").open = localStorage.getItem("logoLayout:reportOpen") === "1"; } catch (e) {}
+// Reorganize existing controls without replacing their nodes or event bindings.
+// Menus start collapsed; existing settings and the shared layout engine are unchanged.
+function simplifyToolControls() {
+  const aside = document.querySelector("aside");
+  const menu = (id, label) => {
+    const node = document.createElement("details");
+    node.id = id; node.className = "tool-menu";
+    const summary = document.createElement("summary"); summary.textContent = label;
+    node.append(summary); return node;
+  };
+  const quickAdd = $("#afPick").closest("section");
+  const add = menu("addMenu", "Add");
+  quickAdd.before(add);
+  quickAdd.querySelector("h2").textContent = "Add a logo";
+  add.append(quickAdd);
+  const categoryAdd = document.createElement("section");
+  categoryAdd.append($("#btnNewCat").closest(".row"), $("#newCatBox"));
+  const oldCategories = $("#cats").closest("section"), legacyCategories = document.createElement("div"); legacyCategories.hidden = true;
+  legacyCategories.append($("#cats"), $("#showRowSharing")); aside.append(legacyCategories); $("#cats").replaceChildren(); oldCategories.remove();
+  add.append(categoryAdd);
+
+  const scale = $("#scalePreset").closest("section");
+  scale.querySelector("h2").textContent = "Logo size scale";
+  const detailedSizing = document.createElement("section");
+  const title = document.createElement("h2"); title.textContent = "Detailed sizing";
+  detailedSizing.append(title);
+  let row = $("#sizeMode").closest(".row");
+  while (row) { const next = row.nextSibling; detailedSizing.append(row); row = next; }
+  const advanced = menu("advancedMenu", "Advanced");
+  advanced.append(detailedSizing, $("#refLoad").closest("section"), $("#trimWhite").closest("section"));
+  aside.append(advanced);
+  const restore = document.createElement("section");
+  restore.innerHTML = '<div class="row"><label>Category</label><select id="restoreCategory"></select><button id="restoreCategoryBtn">Add</button></div>';
+  add.prepend(restore); add.prepend(add.querySelector("summary"));
+  $("#restoreCategoryBtn").onclick = () => { const name = $("#restoreCategory").value; if (!name) return; S.settings.excludedCategories=(S.settings.excludedCategories||[]).filter(n=>n!==name); S.settings.cats[name].include = true; setHidden((effLogos().get(name) || []).map(l => l.key), false); };
+  const hand = $("#btnSelectAll").closest("section");
+  scale.hidden = true;
+  const pick = $("#logoPick"); pick.querySelector("h2").firstChild.textContent = "Logos on this page / Scale ";
+  const reset = $("#resetSelected"); reset.textContent = "Reset checked defaults"; pick.append(reset);
+  aside.prepend(pick); aside.prepend(hand); aside.prepend(add);
+  add.open = false;
+
+}
+simplifyToolControls();
+bind(); syncControls();
+(async () => {
+  if (!window.showDirectoryPicker) { $("#btnFolder").textContent = "Choose folder (one-off)…"; return; }
+  try {
+    // Start empty: the last folder is never opened by itself, only offered as a button (open it, or start a new project)
+    const dir = await idbGet("dir");
+    if (!dir) return;
+    $("#btnReconnect").hidden = false; $("#btnReconnect").textContent = `Reopen “${dir.name}”`;
+  } catch (e) {}
+})();
+// Presentation uses existing controls and renderer; no project settings are changed.
+function websiteWorkspace() {
+  const header = document.querySelector('header');
+  header.querySelector('h1').innerHTML = '<span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>Logo Layout';
+  $('#btnFolder').textContent = 'Open folder';
+  $('#btnFolder').classList.remove('primary');
+  $('#btnSvg').classList.add('primary');
+  $('#status').setAttribute('role','status'); $('#status').setAttribute('aria-live','polite');
+  const toolbar=document.createElement('div'); toolbar.className='canvas-toolbar'; toolbar.setAttribute('aria-label','Canvas view');
+  toolbar.innerHTML='<strong>Canvas</strong>';
+  for(const id of ['zoom','btnGrid','btnGridMm','btnRefresh']) toolbar.append(document.getElementById(id));
+  $('.workspace').prepend(toolbar);
+  const menu=document.createElement('details');menu.className='file-menu';
+  menu.innerHTML='<summary>Settings</summary><div class="file-actions"><button id="downloadSettings">Download settings</button><button id="importSettings">Load settings</button></div><input id="settingsInput" type="file" accept=".json,application/json" hidden>';
+  header.insertBefore(menu,$('#btnSvg'));menu.querySelector('.file-actions').prepend($('#btnSave'));
+  const download=(blob,name)=>{const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
+  $('#downloadSettings').onclick=()=>{if(!S.categories.length){setStatus('Open a logo folder first');return;}download(new Blob([JSON.stringify(S.settings,null,2)],{type:'application/json'}),'logo-layout.json');menu.open=false;setStatus('Settings downloaded');};
+  $('#importSettings').onclick=()=>{if(!S.categories.length){setStatus('Open the matching logo folder first');return;}$('#settingsInput').click();};
+  $('#settingsInput').onchange=async e=>{const file=e.target.files[0];e.target.value='';if(!file)return;try{
+    const settings=JSON.parse(await file.text());
+    if(!settings || typeof settings!=='object' || !settings.page || !settings.cats || !settings.scale)throw Error('Choose a Logo Layout settings JSON file');
+    const before=structuredClone(S.settings);
+    try { S.settings=mergeSettings(settings);ensureCatSettings();await processAll();syncControls();renderCats();render(); }
+    catch(error){S.settings=before;ensureCatSettings();syncControls();renderCats();render();throw error;}
+    saveSoon();menu.open=false;setStatus('Settings loaded');
+  }catch(error){setStatus('Could not load settings: '+error.message);}};
+  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.open=false;});
+  const aside=document.querySelector('aside');
+  for(const [id,label] of [['pagePreset','Page setup'],['gap','Spacing'],['headShow','Headings']]){
+    const section=$('#'+id).closest('section'),details=document.createElement('details');details.className='tool-menu';
+    const summary=document.createElement('summary');summary.textContent=label;details.append(summary);section.before(details);details.append(section);section.querySelector('h2')?.remove();
+  }
+  $('#emptyMsg').innerHTML='<div class="empty-icon" aria-hidden="true">&#9638;</div><h2>A place for every logo.</h2><p>Open your logo folder to start arranging.</p><div class="row"><button id="emptyOpen" class="primary">Open folder</button><button id="emptySample">Try sample</button></div>';
+  $('#emptyOpen').onclick=()=>$('#btnFolder').click();
+  $('#emptySample').onclick=async()=>{if(S.source==='service'||S.categories.length){setStatus('Show a category to continue your current layout');return;}await makeDemo();};
+  const originalRender=render;
+  render=function(){originalRender();const has=S.categories.length>0;$('#emptySample').hidden=has||S.source==='service';$('#emptyOpen').hidden=has;$('#emptyMsg h2').textContent=has?'Your canvas is clear.':'A place for every logo.';$('#emptyMsg p').textContent=has?'Check a category to show its chosen logos.':'Open your logo folder to start arranging.';};
+  render();
+  window.LogoLayoutBuild='website-workspace-20261204';
+}
+websiteWorkspace();
+// Studio layout (4 Dec 2026): moves existing nodes only. Ids, event bindings, settings and the layout engine are unchanged.
+function studioWorkspace() {
+  const aside = document.querySelector('aside'), main = document.querySelector('main'), header = document.querySelector('header');
+  // Header: brand + status on the left; file, history and export actions on the right.
+  const spacer = header.querySelector('.spacer');
+  header.querySelector('h1').after($('#status'), spacer);
+  // Properties panel on the right. Not an <aside>: drag edge-scrolling targets the first aside.
+  const inspector = document.createElement('div'); inspector.className = 'inspector'; inspector.setAttribute('aria-label', 'Properties');
+  inspector.innerHTML = '<div class="panel-title">Properties</div>';
+  for (const menu of [...aside.querySelectorAll(':scope > details.tool-menu')]) if (menu.id !== 'addMenu') inspector.append(menu);
+  main.append(inspector);
+  // Logos panel: title, search, one action bar, collapsed Add, then the list.
+  const pick = $('#logoPick');
+  pick.querySelector('h2').firstChild.textContent = 'Logos on this page ';
+  $('#lgSearch').closest('.row').classList.add('search-row');
+  const emptyRows = [$('#addSelectionGroup').parentElement, $('#deleteCheckedLayout').parentElement];
+  const actions = document.createElement('div'); actions.className = 'list-actions';
+  const reset = $('#resetSelected'); reset.textContent = 'Reset defaults'; reset.title = 'Reset checked categories to their default scale';
+  actions.append($('#addSelectionGroup'), reset, $('#deleteCheckedLayout'));
+  $('.search-row').after(actions); emptyRows.forEach(r => r.remove());
+  actions.after($('#addMenu'));
+  // Canvas toolbar: view controls left, hand-editing selection right.
+  const toolbar = $('.canvas-toolbar'), group = (...nodes) => { const g = document.createElement('div'); g.className = 'toolbar-group'; g.append(...nodes); return g; };
+  const sep = () => { const s = document.createElement('span'); s.className = 'toolbar-sep'; return s; };
+  const gap = document.createElement('span'); gap.className = 'spacer';
+  const hand = $('#btnSelectAll').closest('section'); hand.classList.add('toolbar-group', 'hand-tools'); hand.setAttribute('aria-label', 'Hand editing'); hand.querySelector('h2')?.remove();
+  toolbar.replaceChildren(group($('#zoom'), $('#btnGrid'), $('#btnGridMm')), sep(), group($('#btnRefresh')), gap, hand);
+  // Status tone: green dot when saved/connected, amber when something needs attention.
+  const status = $('#status'), tone = () => { const t = status.textContent; status.classList.toggle('is-warn', /fail|conflict|interrupt|could not|error|unavailable/i.test(t)); status.classList.toggle('is-ok', !status.classList.contains('is-warn') && /^(saved|connected|settings (loaded|downloaded))/i.test(t)); };
+  new MutationObserver(tone).observe(status, { childList: true, characterData: true, subtree: true }); tone();
+  // Properties: Reference image first, then Page setup, Position (move the whole layout), Spacing, Headings, Advanced.
+  const accordion = (label, ...nodes) => { const d = document.createElement('details'); d.className = 'tool-menu'; const s = document.createElement('summary'); s.textContent = label; d.append(s, ...nodes); return d; };
+  const menuNamed = label => [...inspector.querySelectorAll(':scope > details.tool-menu')].find(d => d.querySelector('summary').textContent === label);
+  const pos = document.createElement('section');
+  pos.innerHTML = '<div class="row"><label>Move all up / down</label><input type="number" id="offY" step="any" aria-label="Move all logos up or down"> <span class="u"></span></div><div class="row"><label></label><button type="button" id="offReset">Re-centre</button></div><div class="hint">Or turn on <b>Move all</b> above the canvas and drag up or down. Logos stay centred left to right.</div>';
+  menuNamed('Page setup').after(accordion('Position', pos));
+  const refSection = $('#refLoad').closest('section'); refSection.querySelector('h2')?.remove();
+  inspector.querySelector('.panel-title').after(accordion('Reference image', refSection));
+  const setOffset = y => { S.settings.offset = { x: 0, y: rndU(y) }; saveSoon(); syncControls(); render(); };
+  $('#offY').onchange = e => { const v = parseFloat(e.target.value); setOffset(isFinite(v) ? v : 0); };
+  $('#offReset').onclick = () => setOffset(0);
+  const baseSync = syncControls;
+  syncControls = function () { baseSync(); refreshPageImageOption(); const y = +(S.settings.offset || {}).y || 0; $('#offY').value = y; $('#offReset').disabled = !y; };
+  syncControls();
+  // Move all: while on, dragging on the page moves the whole layout up or down only (one undo step per drag).
+  const moveAll = document.createElement('button'); moveAll.type = 'button'; moveAll.id = 'btnMoveAll'; moveAll.textContent = 'Move all'; moveAll.title = 'Drag on the page to move all logos up or down together';
+  $('#btnGridMm').after(moveAll);
+  moveAll.onclick = () => { const on = !moveAll.classList.contains('on'); moveAll.classList.toggle('on', on); document.body.classList.toggle('move-all', on); moveAll.setAttribute('aria-pressed', on); };
+  const pageEl = $('#page'); let shift = null;
+  const movable = () => [...pageEl.children].filter((el, i) => i > 0 && el.id !== 'refImg' && el.id !== 'moveGuide' && el.getAttribute('stroke') !== '#000');
+  // Line hint while dragging: a full-length dashed vertical line through the page centre.
+  const dropGuide = () => { const g = pageEl.querySelector('#moveGuide'); if (g) g.remove(); };
+  const drawGuide = () => {
+    if (pageEl.querySelector('#moveGuide')) return;
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'moveGuide'; g.setAttribute('pointer-events', 'none'); g.dataset.axis = 'y';
+    const pg = S.layout.pg, k = shift.ptPerPx;
+    g.innerHTML = `<line x1="${pg.w / 2}" y1="0" x2="${pg.w / 2}" y2="${pg.h}" stroke="#0f766e" stroke-width="${1.5 * k}" stroke-dasharray="${8 * k} ${5 * k}"/>`;
+    pageEl.appendChild(g);
+  };
+  pageEl.addEventListener('pointerdown', e => {
+    if (!document.body.classList.contains('move-all') || e.button !== 0 || !S.layout) return;
+    e.preventDefault(); e.stopImmediatePropagation();
+    shift = { y0: e.clientY, ptPerPx: S.layout.pg.w / pageEl.getBoundingClientRect().width, dy: 0 };
+    pageEl.setPointerCapture(e.pointerId); drawGuide();
+  }, true);
+  pageEl.addEventListener('pointermove', e => {
+    if (!shift) return; e.stopImmediatePropagation();
+    shift.dy = (e.clientY - shift.y0) * shift.ptPerPx;
+    movable().forEach(el => el.setAttribute('transform', `translate(0 ${shift.dy})`));
+  }, true);
+  const endShift = e => {
+    if (!shift) return; e.stopImmediatePropagation();
+    const s = shift; shift = null; dropGuide();
+    if (s.dy) setOffset((+(S.settings.offset || {}).y || 0) + fromPt(s.dy)); else render();
+  };
+  pageEl.addEventListener('pointerup', endShift, true); pageEl.addEventListener('pointercancel', endShift, true);
+  // Help: a plain-language guide for first-time users, opened from the top bar or the empty canvas.
+  const help = document.createElement('dialog'); help.id = 'helpDialog'; help.setAttribute('aria-labelledby', 'helpTitle');
+  help.innerHTML = `<div class="help-head"><h2 id="helpTitle">How to use Logo Layout</h2><button type="button" data-help-close aria-label="Close help">&times;</button></div>
+<div class="help-tabs" role="tablist"><button type="button" role="tab" data-help-tab="start">Get started</button><button type="button" role="tab" data-help-tab="arrange">Arrange</button><button type="button" role="tab" data-help-tab="save">Save &amp; export</button><button type="button" role="tab" data-help-tab="keys">Shortcuts</button></div>
+<div class="help-body">
+<section data-help-panel="start"><p>Arrange sponsor or partner logos on one page and export the result as an SVG file.</p><ol>
+<li><b>Prepare a logo folder</b><span>Make one subfolder per category and put the logo files (PNG, JPG or SVG) inside. Start each folder name with a number or a letter:</span><ul>
+<li><b>Number (1, 2, 3…)</b> – a size tier in ascending order. 1 is the largest; each higher number is smaller.</li>
+<li><b>Letter (A, B, C…)</b> – no size tier yet. These come after the numbered folders and start at a placeholder size for you to set later.</li>
+</ul><pre>My logos/
+  1-Diamond Sponsors/      largest
+  2-Gold Sponsors/         smaller
+  3-Silver Sponsors/       smaller again
+  A-Supporting Partners/   size set later</pre></li>
+<li><b>Open it</b><span>Click <b>Open folder</b> at the top and choose that folder. Chrome or Edge works best. To look around first, click <b>Try sample</b> on the empty canvas.</span></li>
+<li><b>Choose what appears</b><span>In <b>Logos on this page</b> on the left, tick a category to show it. Click its name to open the list and untick single logos.</span></li>
+<li><b>Set the page</b><span>In <b>Properties</b> on the right, open <b>Page setup</b> to pick a size such as A4 or an Instagram post.</span></li>
+<li><b>Export</b><span>Click <b>Export SVG</b> at the top right when the layout looks right.</span></li>
+</ol><p class="help-note">Your logos stay on your computer. Nothing is uploaded.</p></section>
+<section data-help-panel="arrange" hidden><ul>
+<li><b>Category size:</b> type a percentage in the box beside each category. A grey number is the suggested size; leave it empty to keep it.</li>
+<li><b>Logos per row:</b> type a number in <b>Per row</b>, or a pattern such as <b>3,3,1</b>.</li>
+<li><b>One logo bigger or smaller:</b> click the logo on the page, then scroll the mouse wheel while the pointer is inside it.</li>
+<li><b>Move a logo:</b> drag it on the page. <b>Reset selected hand edits</b> above the page puts selected logos back.</li>
+<li><b>Move all logos together:</b> turn on <b>Move all</b> above the page and drag up or down (a dashed line marks the page centre; logos stay centred left to right), or type an exact value in Properties &rarr; <b>Position</b>. <b>Re-centre</b> puts them back.</li>
+<li><b>Fit into a background:</b> load your artwork in Properties &rarr; <b>Reference image</b>. The page changes to the image's exact size, and the image fills it (use <b>Fit</b> to choose how). To use another page size, pick it in Page setup &rarr; Size; <b>Reference image size</b> there switches back. Then move all logos into its empty area.</li>
+<li><b>Groups and rows:</b> click <b>Add group</b>, then drag a category by its &#x283F; handle into the group. Drop on the left or right of another category to share its row; drop above or below to start a new row.</li>
+<li><b>Copy a category:</b> hold <kbd>Ctrl</kbd> while dragging it. The copy uses the same logo files but can show different logos.</li>
+<li><b>Remove from the layout:</b> tick categories or groups and click <b>Delete</b>. Your logo files are never deleted; bring a category back with <b>Add</b>.</li>
+</ul></section>
+<section data-help-panel="save" hidden><ul>
+<li><b>Saving is automatic.</b> The pill at the top left shows a green dot when your work is saved, and amber if something needs attention.</li>
+<li>When the browser is allowed to write to your folder, settings save there as <b>logo-layout.json</b>. Otherwise they save in this browser only.</li>
+<li><b>Settings &rarr; Download settings</b> keeps a backup copy. Use <b>Settings &rarr; Load settings</b> to restore it after opening the same folder.</li>
+<li><b>Export SVG</b> saves the finished artwork. Headings stay editable text when <b>Include headings in exports</b> is on (Properties &rarr; Headings).</li>
+<li>To export the background too, tick <b>Include in SVG export</b> in Properties &rarr; Reference image. It is placed exactly as on screen, at full strength, behind the logos.</li>
+</ul></section>
+<section data-help-panel="keys" hidden><dl class="help-keys">
+<dt><kbd>Ctrl</kbd> + <kbd>Z</kbd></dt><dd>Undo</dd>
+<dt><kbd>Ctrl</kbd> + <kbd>Y</kbd></dt><dd>Redo (or <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>Z</kbd>)</dd>
+<dt><kbd>Ctrl</kbd> + drag</dt><dd>Copy a category</dd>
+<dt>Wheel on a logo</dt><dd>Resize the clicked logo</dd>
+<dt><kbd>Esc</kbd></dt><dd>Close this guide</dd>
+</dl></section>
+</div>`;
+  document.body.append(help);
+  const showHelpTab = name => { help.querySelectorAll('[data-help-tab]').forEach(b => b.setAttribute('aria-selected', b.dataset.helpTab === name)); help.querySelectorAll('[data-help-panel]').forEach(p => p.hidden = p.dataset.helpPanel !== name); };
+  const openHelp = () => { showHelpTab('start'); help.showModal(); };
+  help.addEventListener('click', e => { const tab = e.target.closest('[data-help-tab]'); if (tab) showHelpTab(tab.dataset.helpTab); if (e.target.closest('[data-help-close]') || e.target === help) help.close(); });
+  const helpBtn = document.createElement('button'); helpBtn.type = 'button'; helpBtn.id = 'btnHelp'; helpBtn.title = 'How to use Logo Layout';
+  helpBtn.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6.25"/><path d="M6.3 6.2a1.8 1.8 0 1 1 2.4 1.7c-.45.2-.7.55-.7 1v.4"/><circle cx="8" cy="11.4" r=".4" fill="currentColor"/></svg><span>Help</span>';
+  helpBtn.onclick = openHelp; $('#btnSvg').before(helpBtn);
+  const emptyHelp = document.createElement('button'); emptyHelp.type = 'button'; emptyHelp.id = 'emptyHelp'; emptyHelp.className = 'link-button'; emptyHelp.textContent = 'New here? See how it works';
+  emptyHelp.onclick = openHelp; $('#emptyMsg').append(emptyHelp);
+  window.LogoLayoutBuild = 'studio-workspace-20261204';
+}
+studioWorkspace();
+
+</script>
+<script src="logo-bridge.js"></script>
+<script>
+// One history for manual controls and the shared layout engine. Never captures assets.
+(()=>{
+  const past=[],future=[];let current=null,source='',pending=false,restoring=false,eventId=0,lastRecorded=-1,burst='',burstTime=0;
+  const snapshot=()=>JSON.stringify(S.settings),sourceKey=()=>S.source+'|'+S.rootName+'|'+S.categories.filter(c=>!c.instanceId).flatMap(c=>c.logos.map(l=>l.sig)).join('|');
+  const buttons=document.createElement('span');buttons.className='row';buttons.innerHTML='<button id="undoLayout" disabled title="Ctrl+Z">Undo</button><button id="redoLayout" disabled title="Ctrl+Shift+Z or Ctrl+Y">Redo</button>';$('#btnClearEdits').closest('section').append(buttons);
+  const update=()=>{$('#undoLayout').disabled=!past.length;$('#redoLayout').disabled=!future.length;};
+  const reset=()=>{current=snapshot();source=sourceKey();past.length=0;future.length=0;lastRecorded=-1;update();};
+  const record=()=>{pending=false;if(restoring)return;if(!current||source!==sourceKey()){reset();return;}const next=snapshot();if(next===current)return;if(lastRecorded!==eventId){past.push(current);if(past.length>60)past.shift();}current=next;lastRecorded=eventId;future.length=0;update();};
+  const priorSave=saveSoon;saveSoon=function(){if(!restoring&&!pending){pending=true;queueMicrotask(record);}return priorSave();};
+  const priorRender=render;render=function(){priorRender();queueMicrotask(()=>{if(restoring||pending)return;if(!current||source!==sourceKey()||snapshot()!==current)reset();});};
+  const restore=direction=>{
+    if(pending)record();const from=direction==='undo'?past:future,to=direction==='undo'?future:past;if(!from.length)return;
+    restoring=true;to.push(current);current=from.pop();S.settings=mergeSettings(JSON.parse(current));ensureCatSettings();S.sel.clear();S.selected=null;activeArtworkKey=null;categoryResetSelection.clear();syncControls();renderCats();render();current=snapshot();lastRecorded=-1;priorSave();restoring=false;update();setStatus(direction==='undo'?'Undid previous step':'Redid step');
+  };
+  for(const type of ['pointerdown','click','change','drop'])document.addEventListener(type,()=>{eventId++;burst='';},true);
+  for(const type of ['wheel','input'])document.addEventListener(type,e=>{const key=type+':'+(e.target.id||e.target.dataset?.categoryScale||e.target.dataset?.key||'canvas'),now=performance.now();if(burst!==key||now-burstTime>450)eventId++;burst=key;burstTime=now;},true);
+  document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey)return;const target=e.target;if(target.matches?.('input,textarea,select,[contenteditable="true"]'))return;const key=e.key.toLowerCase();if(key==='z'||key==='y'){e.preventDefault();restore(key==='y'||e.shiftKey?'redo':'undo');}});
+  $('#undoLayout').onclick=()=>restore('undo');$('#redoLayout').onclick=()=>restore('redo');
+  window.LayoutHistory={undo:()=>restore('undo'),redo:()=>restore('redo'),reset,counts:()=>({undo:past.length,redo:future.length})};reset();
+})();
+
+</script>
+<script>
+// Studio layout: undo/redo sit in the header. Runs after the history script; buttons keep their ids and handlers.
+(()=>{
+  const undo=$('#undoLayout'),redo=$('#redoLayout'),wrap=undo.parentElement,bar=document.createElement('div');bar.className='history-group';
+  const icon=d=>'<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+d+'"/></svg>';
+  undo.innerHTML=icon('M6 4 3 7l3 3M3.5 7H10a3 3 0 0 1 0 6H8');undo.setAttribute('aria-label','Undo');undo.title='Undo (Ctrl+Z)';
+  redo.innerHTML=icon('M10 4l3 3-3 3M12.5 7H6a3 3 0 0 0 0 6h2');redo.setAttribute('aria-label','Redo');redo.title='Redo (Ctrl+Shift+Z or Ctrl+Y)';
+  bar.append(undo,redo);if(!wrap.children.length)wrap.remove();document.querySelector('header .file-menu').before(bar);
+})();
+</script>
+</body>
+</html>

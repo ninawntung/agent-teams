@@ -1,0 +1,14 @@
+model = "gpt-6-astra"
+model_reasoning_effort = "medium"
+
+[role_defaults.affinity_designer]
+model = "gpt-6-astra"
+
+[role_defaults.svg_designer]
+model = "gpt-6-astra"
+
+[role_defaults.image_generator]
+model = "gpt-6-astra"
+
+[mcp_servers.omnibridge]
+command = 'C:\Users\YOUR-NAME\.local\bin\omnibridge.EXE'

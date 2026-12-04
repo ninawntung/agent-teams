@@ -1,0 +1,367 @@
+{
+ "structure_id": "M1 wrap frame",
+ "title": "Design-moves test: wrap frame",
+ "status": "structure",
+ "idea": "Wrap frame with leaning leg and overhang, stacked slats at the meeting zone, stepped fascia, floor-to-wall stripe.",
+ "units": "mm",
+ "footprint": {
+  "width": 6000,
+  "depth": 6000,
+  "open_sides": [
+   "front"
+  ]
+ },
+ "venue": {
+  "max_height": 4490
+ },
+ "checklist": [
+  {
+   "id": "R01",
+   "item": "reception counter",
+   "qty": 1
+  },
+  {
+   "id": "R02",
+   "item": "meeting sets",
+   "qty": 2
+  },
+  {
+   "id": "R03",
+   "item": "project panels",
+   "qty": 5
+  },
+  {
+   "id": "R04",
+   "item": "storage room 2x2 m",
+   "qty": 1
+  },
+  {
+   "id": "R05",
+   "item": "logo",
+   "qty": 1
+  }
+ ],
+ "render": {
+  "hero_side": "left",
+  "aspect": "4:3",
+  "sketch_pullback": 0.95
+ },
+ "elements": [
+  {
+   "id": "FL",
+   "type": "floor",
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "w": 6000,
+   "d": 6000,
+   "h": 20
+  },
+  {
+   "id": "WL",
+   "type": "wall",
+   "x": 0,
+   "y": 900,
+   "z": 0,
+   "w": 100,
+   "d": 5100,
+   "h": 3000
+  },
+  {
+   "id": "WR",
+   "type": "wall",
+   "x": 5900,
+   "y": 900,
+   "z": 0,
+   "w": 100,
+   "d": 5100,
+   "h": 3000
+  },
+  {
+   "id": "WB",
+   "type": "wall",
+   "x": 0,
+   "y": 5900,
+   "z": 0,
+   "w": 6000,
+   "d": 100,
+   "h": 3000
+  },
+  {
+   "id": "FR",
+   "type": "portal",
+   "x": 0,
+   "y": 0,
+   "z": 0,
+   "w": 6000,
+   "d": 900,
+   "h": 3800,
+   "role": "feature",
+   "label": "wrap frame with overhang",
+   "shape": {
+    "kind": "wrap_frame",
+    "band": 450,
+    "corner_radius": 700,
+    "slant_right_mm": 450,
+    "overhang": 300
+   }
+  },
+  {
+   "id": "LG",
+   "type": "other",
+   "x": 2200,
+   "y": -10,
+   "z": 3380,
+   "w": 1800,
+   "d": 20,
+   "h": 380,
+   "label": "LOGO",
+   "must_have": "R05"
+  },
+  {
+   "id": "LEG",
+   "type": "portal",
+   "x": 2050,
+   "y": 950,
+   "z": 0,
+   "w": 900,
+   "d": 350,
+   "h": 3350,
+   "role": "feature",
+   "label": "leaning divider leg",
+   "shape": {
+    "kind": "slanted_panel",
+    "lean_mm": 450
+   }
+  },
+  {
+   "id": "SL1",
+   "type": "other",
+   "x": 100,
+   "y": 1000,
+   "z": 950,
+   "w": 2100,
+   "d": 320,
+   "h": 820,
+   "role": "feature",
+   "label": "stacked slats",
+   "shape": {
+    "kind": "slats",
+    "count": 4,
+    "thickness": 90,
+    "round_ends": true
+   }
+  },
+  {
+   "id": "SF",
+   "type": "fascia",
+   "x": 3700,
+   "y": 920,
+   "z": 2950,
+   "w": 2150,
+   "d": 380,
+   "h": 520,
+   "role": "feature",
+   "label": "stepped fascia",
+   "shape": {
+    "kind": "stepped_fascia",
+    "count": 3,
+    "thickness": 110,
+    "step_x": 160
+   }
+  },
+  {
+   "id": "ST",
+   "type": "other",
+   "x": 3000,
+   "y": 900,
+   "z": 0,
+   "w": 700,
+   "d": 5000,
+   "h": 3000,
+   "role": "feature",
+   "label": "floor-to-wall stripe",
+   "shape": {
+    "kind": "stripe_l"
+   }
+  },
+  {
+   "id": "SRW",
+   "type": "storage",
+   "x": 2100,
+   "y": 3900,
+   "z": 0,
+   "w": 100,
+   "d": 2000,
+   "h": 3000
+  },
+  {
+   "id": "SRF",
+   "type": "storage",
+   "x": 100,
+   "y": 3900,
+   "z": 0,
+   "w": 2000,
+   "d": 100,
+   "h": 3000,
+   "label": "storage room 2x2 m",
+   "label_at_mm": [
+    1100,
+    3895,
+    2300
+   ],
+   "must_have": "R04",
+   "cutouts": [
+    {
+     "face": "front",
+     "kind": "rect",
+     "u": 1000,
+     "v": 0,
+     "w": 900,
+     "h": 2100
+    }
+   ]
+  },
+  {
+   "id": "CT",
+   "type": "counter",
+   "x": 4300,
+   "y": 1600,
+   "z": 0,
+   "w": 1300,
+   "d": 600,
+   "h": 1050,
+   "label": "reception",
+   "must_have": "R01"
+  },
+  {
+   "id": "MS1",
+   "type": "furniture",
+   "x": 300,
+   "y": 1500,
+   "z": 0,
+   "w": 1800,
+   "d": 1800,
+   "h": 820,
+   "kit": "meeting_round_3",
+   "must_have": "R02",
+   "label": "meeting x2"
+  },
+  {
+   "id": "MS2",
+   "type": "furniture",
+   "x": 4000,
+   "y": 3000,
+   "z": 0,
+   "w": 1800,
+   "d": 1800,
+   "h": 820,
+   "kit": "meeting_round_3",
+   "must_have": "R02"
+  },
+  {
+   "id": "PN0",
+   "type": "other",
+   "x": 2250,
+   "y": 5870,
+   "z": 650,
+   "w": 600,
+   "d": 30,
+   "h": 1600,
+   "must_have": "R03"
+  },
+  {
+   "id": "PN1",
+   "type": "other",
+   "x": 3750,
+   "y": 5870,
+   "z": 650,
+   "w": 460,
+   "d": 30,
+   "h": 1600,
+   "must_have": "R03"
+  },
+  {
+   "id": "PN2",
+   "type": "other",
+   "x": 4270,
+   "y": 5870,
+   "z": 650,
+   "w": 460,
+   "d": 30,
+   "h": 1600,
+   "must_have": "R03",
+   "label": "project panels x5"
+  },
+  {
+   "id": "PN3",
+   "type": "other",
+   "x": 4790,
+   "y": 5870,
+   "z": 650,
+   "w": 460,
+   "d": 30,
+   "h": 1600,
+   "must_have": "R03"
+  },
+  {
+   "id": "PN4",
+   "type": "other",
+   "x": 5310,
+   "y": 5870,
+   "z": 650,
+   "w": 460,
+   "d": 30,
+   "h": 1600,
+   "must_have": "R03"
+  },
+  {
+   "id": "LT0",
+   "type": "light",
+   "x": 800,
+   "y": 500,
+   "z": 3330,
+   "w": 80,
+   "d": 80,
+   "h": 80
+  },
+  {
+   "id": "LT1",
+   "type": "light",
+   "x": 2200,
+   "y": 500,
+   "z": 3330,
+   "w": 80,
+   "d": 80,
+   "h": 80
+  },
+  {
+   "id": "LT2",
+   "type": "light",
+   "x": 3600,
+   "y": 500,
+   "z": 3330,
+   "w": 80,
+   "d": 80,
+   "h": 80
+  },
+  {
+   "id": "LT3",
+   "type": "light",
+   "x": 5000,
+   "y": 500,
+   "z": 3330,
+   "w": 80,
+   "d": 80,
+   "h": 80
+  }
+ ],
+ "origin": "free",
+ "form_sources": [
+  "wrap_frame",
+  "slanted_panel",
+  "slats",
+  "stepped_fascia",
+  "stripe_l"
+ ]
+}

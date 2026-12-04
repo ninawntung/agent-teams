@@ -1,0 +1,46 @@
+ASTRA TEAM FOLDER GUIDE
+Updated 2026-11-20 by Agent Upgrade
+
+START HERE.md              How to use the team and dashboard.
+Open Dashboard.cmd         Dashboard launcher; keep at the team root.
+AGENTS.md / CLAUDE.md       Host instructions; keep at the team root.
+Dashboard/                 Live dashboard code, templates, tests and maintenance utilities,
+                           including token_usage.py and consult_digest.py (Consultant).
+.codex/                    Role profiles, role policy and Codex configuration.
+.agents/                   Locally installed team skills.
+.agent-sessions/           Session identity, inboxes and delivery history; keep in place.
+Requests/                  Saved requests, uploaded inputs, outputs and per-run evidence,
+                           including each run's log.jsonl, handoff.md and usage.json.
+Memory/                    Team memory: MEMORY.md index + one file per fact. Agent Upgrade
+                           is the only writer. No client facts here.
+Logs/                      Run logs for chats without a request folder, by month
+                           (created when first used). Archive months older than 60 days
+                           to Archive/Logs/. usage.csv = token usage per run, rebuilt
+                           from Codex/Claude session files on each refresh (safe to delete).
+Archive/Backups/            Historical team snapshots; not live dashboard files.
+  before-claude/           Former _backup-before-claude snapshot, preserved intact.
+  20261120-retired-project-memory/  Prior project records; inactive history only.
+
+WORKING CONVENTIONS
+Keep client artwork and workbooks in their established client folders. The dashboard's
+Project field points there; Save in chooses the output destination. Neither field changes
+an active checklist binding. Keep checklist.json, decisions.md and project-log.md in your
+supplied client Project folder when needed (see the Log and memory protocol in AGENTS.md). Do not recreate a team-local projects/ folder. Archived
+project records are inactive history, not the source for selecting an active checklist.
+
+Keep Requests paths stable: request JSON, delivered prompts and prior conversations may
+refer to them. Do not merge identical uploads from separate requests automatically.
+Keep .agent-sessions in place even when a console closes; age alone is not redundancy.
+
+Put future team rollback snapshots under Archive/Backups/<date>-<purpose>/.
+Keep backups attached to older requests where they already are; their evidence stays together.
+Use Archive/Quarantine/<date>/ only for verified redundant copies, with a path/hash manifest.
+Python __pycache__ folders are disposable generated caches; Python may recreate them.
+No automatic cleanup or maintenance schedule is configured.
+
+THIS MAINTENANCE RUN
+Nina requested removal of the local projects folder in favor of her supplied Project path.
+The folder was removed from the team root; its two records were archived intact as
+inactive history. No files were permanently deleted. Client files, dashboard code,
+requests and session state were preserved. Instructions now use the supplied Project path.
+Evidence: Requests/20261120-121154-7c0f1754/inventory-before.json and move-manifest.json.

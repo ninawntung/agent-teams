@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2D and 3D Agent Teams: User Guide</title>
+<style>
+  :root { --ink:#1f2430; --muted:#5b6475; --line:#e3e6ec; --bg:#f7f8fa; --accent:#2f5d8a; --tip:#eef5ec; --warn:#fdf3e4; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:16px/1.6 "Segoe UI", system-ui, sans-serif; color:var(--ink); background:#fff; }
+  header { background:var(--accent); color:#fff; padding:28px 24px; }
+  header h1 { margin:0 0 4px; font-size:26px; }
+  header p { margin:0; opacity:.9; }
+  nav { position:sticky; top:0; background:#fff; border-bottom:1px solid var(--line); padding:8px 24px; display:flex; flex-wrap:wrap; gap:6px 16px; font-size:14px; z-index:2; }
+  nav a { color:var(--accent); text-decoration:none; }
+  nav a:hover { text-decoration:underline; }
+  main { max-width:920px; margin:0 auto; padding:8px 24px 60px; }
+  h2 { margin-top:44px; padding-bottom:6px; border-bottom:2px solid var(--line); }
+  h3 { margin-top:28px; }
+  table { width:100%; border-collapse:collapse; margin:12px 0; font-size:15px; }
+  th, td { text-align:left; vertical-align:top; padding:8px 10px; border-bottom:1px solid var(--line); }
+  th { background:var(--bg); }
+  .box { padding:12px 16px; border-radius:8px; margin:14px 0; }
+  .tip { background:var(--tip); }
+  .warn { background:var(--warn); }
+  .say { background:var(--bg); border-left:4px solid var(--accent); padding:10px 14px; margin:10px 0; font-style:italic; }
+  ol li, ul li { margin:4px 0; }
+  code { background:var(--bg); padding:1px 5px; border-radius:4px; font-size:14px; }
+  .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; background:var(--bg); color:var(--muted); margin-left:6px; }
+  details { border:1px solid var(--line); border-radius:8px; padding:8px 14px; margin:8px 0; }
+  summary { cursor:pointer; font-weight:600; }
+  footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>2D and 3D Agent Teams: User Guide</h1>
+  <p>How the teams work and how to use them, in plain words.</p>
+</header>
+<nav>
+  <a href="#idea">The idea</a><a href="#team2d">2D team</a><a href="#team3d">3D team</a><a href="#run">Starting a run</a><a href="#files">Where files go</a><a href="#examples">Examples</a>
+  <a href="#yourjob">Your role</a>
+</nav>
+<main>
+
+<h2 id="idea">1. The idea in one minute</h2>
+<p>Each team is a group of <b>AI assistants ("agents")</b>. Each agent has one job, like a person in a small studio. You give instructions in plain words. The agent does the work on your computer and saves the result in your project folder.</p>
+<ul>
+  <li><b>2D team</b>: graphic design work. Affinity artwork, editable SVGs, sponsor logos, logo checklists in Excel, logo layouts, concept images.</li>
+  <li><b>3D team</b>: exhibition booths. From a brief and reference images to mood pictures, a SketchUp model ready for V-Ray, and AutoCAD drawings.</li>
+</ul>
+<p>You control everything from a <b>dashboard</b>, a web page on your own computer. There you choose an agent (or the whole team), type your request and press Send.</p>
+<div class="box tip"><b>Two ways to work.</b> Choose <b>one agent</b> for a single job ("Excel Records, update this checklist"). Choose the <b>Team Coordinator</b> when several agents must work one after another. The Coordinator runs them in order and stops when it needs your decision.</div>
+<div class="box tip"><b>"Nina" in the rules means you.</b> Nina built these teams, so the agents' rule files say things like "Nina approves". Read that as "the person running the team". The agents will ask <i>you</i> those questions.</div>
+<div class="box tip"><b>Before your first run:</b> do the one-time setup in <code>README.md</code> (install the apps, then double-click <code>Setup.cmd</code>).</div>
+<div class="box warn"><b>You are the art director.</b> Agents never decide what looks right, and they never send anything to a client. You check every result and you release it. See <a href="#yourjob">section 7</a>.</div>
+
+<h2 id="team2d">2. The 2D team: who does what</h2>
+<table>
+<tr><th>Agent</th><th>What it does for you</th><th>Ask it things like</th></tr>
+<tr><td><b>Team Coordinator</b></td><td>Runs several agents in order on one task. Does no design work itself. Each Coordinator window has a number (01, 02…), so you can run several tasks at once.</td><td>"Run the logo update for this project."</td></tr>
+<tr><td><b>Affinity Designer</b></td><td>Builds and revises artwork in Affinity. Splits a flat image into layers and keeps text editable. Exports print PDFs and review PDFs.</td><td>"Move the date below the title and save a small review PDF."</td></tr>
+<tr><td><b>SVG Designer</b></td><td>Rebuilds a design as an editable SVG file (shapes and text you can change).</td><td>"Rebuild this concept as an editable SVG; keep the photo."</td></tr>
+<tr><td><b>Image Generator</b></td><td>Makes concept images in the project's approved style. By default, three different options.</td><td>"Make three key visual concepts for the opening event."</td></tr>
+<tr><td><b>Info Provider</b></td><td>Keeps each project's <b>standards</b>: official logos, fonts, text sizes, wording, colours. It is the only agent that writes the project's <code>Information</code> folder.</td><td>"The event title is now 'Harbour Week 2027'. Here is the brand guide."</td></tr>
+<tr><td><b>Excel Records</b></td><td>The only agent that changes workbooks. Keeps the logo checklist up to date.</td><td>"Use this workbook as my checklist and update the rows from these notes."</td></tr>
+<tr><td><b>Logo Filing</b></td><td>Takes the sponsor logo files you receive and files them in the right category folders in checklist order. Records proof. It never edits Excel.</td><td>"File these logos for Project Harbour."</td></tr>
+<tr><td><b>Logo Agent</b></td><td>Operates the <b>Logo Layout Tool</b>. Opens the page so you can watch the logos move into place live. Saves or exports SVG only when you ask.</td><td>"Two rows of Gold logos, five per row, total width 3000 mm."</td></tr>
+<tr><td><b>Consultant</b></td><td>Answers questions about past work: what an agent did, what is still open, time and token use. Read-only.</td><td>"What is still open on Project Harbour?"</td></tr>
+<tr><td><b>Agent Upgrade</b></td><td>Maintains the team itself: agent roles, rules, memory, the dashboard, folder tidy-ups. Use it to change how the team works.</td><td>"Make Image Generator always produce four options."</td></tr>
+</table>
+<h3>The two ready-made 2D workflows</h3>
+<p>The Coordinator box on the dashboard has two tick boxes:</p>
+<ul>
+  <li><b>Image separation task</b>: Image Generator makes 3 options → you pick one (or ask for more) → you choose Affinity Designer (layered file) or SVG Designer → Info Provider lists the real logos, fonts and wording → the designer separates the image with editable text → you review.</li>
+  <li><b>Logo update task</b>: Excel Records reads the checklist (and any new sheet you supply) → Logo Filing files the SVG logos in order → Excel Records updates the statuses → you are asked whether you want a new logo layout. If yes, give the total size, the categories, and logos per row → Logo Agent lays them out live → you do the final check.</li>
+</ul>
+
+<h2 id="team3d">3. The 3D team: who does what</h2>
+<p>You describe a booth in words: size, open sides, theme, budget class, venue, must-haves. You also attach your reference images. The team takes it from there in five stages, and stops at each <b>gate</b> (G) for your choice.</p>
+<table>
+<tr><th>Stage</th><th>What happens</th><th>Your gate</th></tr>
+<tr><td>1</td><td>Brief, your references and mood pictures.</td><td><b>G1</b> pick references · <b>G2</b> pick a mood</td></tr>
+<tr><td>2</td><td>SketchUp floor-plan layout. You can ask for changes, or edit it yourself.</td><td><b>GL</b> approve layout</td></tr>
+<tr><td>3</td><td>Design fit, construction check, SketchUp 3D model made ready for V-Ray. <b>You</b> render.</td><td><b>G3</b> approve render</td></tr>
+<tr><td>4</td><td>Planned spec, AutoCAD drawings, automatic size check.</td><td><b>G4</b> approve drawings</td></tr>
+<tr><td>5</td><td>Release.</td><td><b>G5</b> release</td></tr>
+</table>
+<table>
+<tr><th>Agent</th><th>What it does</th></tr>
+<tr><td><b>Coordinator</b></td><td>Runs the whole booth through the stages and stops at each gate.</td></tr>
+<tr><td><b>Planner</b></td><td>Turns your brief into a must-have list, the concept spec and the build script.</td></tr>
+<tr><td><b>Design Consultant</b></td><td>Records your references, fits the chosen mood to the real booth size, chooses palette, materials and lighting.</td></tr>
+<tr><td><b>Mood Image Generator</b></td><td>Makes the mood pictures from your references. These pictures are not to scale. <span class="tag">needs Codex</span></td></tr>
+<tr><td><b>SketchUp Drafter</b></td><td>Draws the floor plan and revises it with you until you approve.</td></tr>
+<tr><td><b>Construction Consultant</b></td><td>One short check: can this be built? For every "no" it suggests a buildable alternative that keeps the look.</td></tr>
+<tr><td><b>SketchUp Builder</b></td><td>Builds the to-scale SketchUp model automatically (SketchUp doesn't even need to be open).</td></tr>
+<tr><td><b>SketchUp V-Ray</b></td><td>Adds V-Ray materials, studio lights and camera scene tabs, so you only press Render.</td></tr>
+<tr><td><b>AutoCAD Drafter</b></td><td>Draws the 2D plan and elevations in AutoCAD and fixes every size-check item.</td></tr>
+<tr><td><b>Reference Agent</b></td><td>Keeps the reference library and its tags in order.</td></tr>
+<tr><td><b>Rendering Consultant</b></td><td>Scores a render for client quality, only when you ask.</td></tr>
+<tr><td><b>Consultant</b> / <b>Agent Upgrade</b></td><td>Same as the 2D team: questions about past work / changes to the team.</td></tr>
+</table>
+<p style="color:var(--muted);font-size:14px">Paused or retired (hidden on the dashboard): FreeCAD Modeler, Revit BIM, Blender Render, Three.js Preview.</p>
+
+<h2 id="run">4. Starting a run from the dashboard</h2>
+<ol>
+  <li>Double-click <b>Open Dashboard.cmd</b> in the team folder. A browser page opens (2D: <code>http://127.0.0.1:8742</code>, 3D: <code>http://127.0.0.1:8743</code>). Both can be open at the same time.</li>
+  <li><b>Choose who works:</b> one agent, or <b>Team Coordinator</b>. (2D: tick a workflow box if it fits.)</li>
+  <li><b>Choose the engine:</b> Claude or Codex. Use Codex for picture-making agents.</li>
+  <li><b>Project</b>: paste the client's project folder, e.g. <code>D:\Clients\Harbour</code>. This tells the agent which client it is working on. It must already exist.</li>
+  <li><b>Save in</b> (optional): the folder where finished files should go. Leave it blank to use the project's usual place.</li>
+  <li>Type your request in plain words. Attach files if needed.</li>
+  <li>Tick <b>New Agent</b> to open a fresh window, or leave it unticked to continue in the current one. Press <b>Send</b>.</li>
+  <li>Watch the <b>Live team board</b>: green = working, amber = waiting for you, red = blocked, blue = done.</li>
+</ol>
+<div class="box tip"><b>Good habits:</b> one client per window. Start a new window for another client. When the board turns amber, the agent is waiting for <b>your</b> answer in its window.</div>
+
+<h2 id="files">5. Where project files and outputs go</h2>
+<table>
+<tr><th>What</th><th>Where</th></tr>
+<tr><td>Everything about a client</td><td>The client's own <b>Project</b> folder. Nothing client-related is kept inside the team folders.</td></tr>
+<tr><td>The team's notes about that client (decisions, a short log, an index of official files)</td><td><code>&lt;Project&gt;\AI Agent Info\</code></td></tr>
+<tr><td>Project standards (logos list, fonts, wording, colours)</td><td><code>&lt;Project&gt;\Information\</code>. Open <b>Project Standards.md</b> to read them.</td></tr>
+<tr><td>3D booth work (moods, plan, CAD, renders)</td><td><code>&lt;Project&gt;\Booth\</code></td></tr>
+<tr><td>Finished deliverables</td><td>The <b>Save in</b> folder, or the project's usual output folder.</td></tr>
+<tr><td>Each request's notes and evidence</td><td><code>Requests\</code> inside the team folder.</td></tr>
+<tr><td>Lasting preferences for all clients</td><td><code>Memory\</code> in the team folder. Say "remember this" to the agent.</td></tr>
+</table>
+<p>Agents never delete your originals. Before changing a file they save a backup or a new version.</p>
+
+<h2 id="examples">6. Worked examples</h2>
+
+<h3>Example 1 · 2D · Update sponsor logos and make a new logo board</h3>
+<ol>
+  <li>Choose <b>Team Coordinator</b>, tick <b>Logo update task</b>, set Project to the client folder, attach the new logo SVGs (and the new Excel sheet if there is one).</li>
+  <li>Say: <div class="say">"New sponsor logos received. File them and update the checklist."</div></li>
+  <li>The team files the logos and updates the checklist, then asks: <i>do you need a new logo output?</i> Answer:
+    <div class="say">"Yes. 3000 x 1000 mm. Diamond and Gold only. Diamond 3 per row, Gold 5 per row."</div></li>
+  <li>The Logo Layout Tool opens and you watch the logos move into place. Check spacing and order yourself. If it's good, say <b>"Save settings and export SVG."</b></li>
+</ol>
+
+<h3>Example 2 · 2D · A small change to existing artwork</h3>
+<ol>
+  <li>Choose <b>Affinity Designer</b>, set Project, open Affinity.</li>
+  <li>Say: <div class="say">"Use the current banner master. Change the date to 12 March and move it below the title. Save a small review PDF."</div></li>
+  <li>Open the PDF, check it, and send it to the client yourself.</li>
+</ol>
+
+<h3>Example 3 · 2D · New concept, then an editable file</h3>
+<ol>
+  <li>Choose <b>Team Coordinator</b>, engine <b>Codex</b>, tick <b>Image separation task</b>.</li>
+  <li>Say: <div class="say">"Key visual for the Harbour Week opening, warm sunset mood, title and three sponsor logos."</div></li>
+  <li>Pick one of the three options (or say "more options"). Choose Affinity Designer or SVG Designer. If no font is recorded, you'll be asked which font to use.</li>
+  <li>You receive a layered file with the official logos and editable text. Check it before use.</li>
+</ol>
+
+<h3>Example 4 · 3D · A new booth</h3>
+<ol>
+  <li>Open the 3D dashboard, choose <b>Team (Coordinator)</b>, set Project, attach 2–3 reference pictures.</li>
+  <li>Say: <div class="say">"New booth: 6 x 6 m, one open side, Class B, theme 'clean tech, white and teal', counter and meeting table."</div></li>
+  <li>At each gate, answer in short sentences: <i>"G1: references 1 and 3." · "G2: mood 2, lower the canopy." · "GL: approved."</i></li>
+  <li>For V-Ray: open SketchUp, click <b>Extensions › MCP Server › Start Server</b>, then let the agent prepare the scenes. Click a scene tab and render it yourself. Then say <i>"G3: approved."</i></li>
+  <li>Open the AutoCAD drawings, check them, and say <i>"G4: approved"</i> and later <i>"G5: release."</i></li>
+</ol>
+
+<h2 id="yourjob">7. Your role: visual check and release</h2>
+<p>The team does the production work. These two things always stay with you; no agent does them.</p>
+<ul>
+  <li><b>Visual check (QC):</b> agents check technical facts: sizes, file types, spelling against the record, and that the official logo files are used. Only you judge whether the design <i>looks</i> right: balance, colour, logo spacing, nothing cut off, the right version of each logo.</li>
+  <li><b>Release:</b> agents never send files to clients, print shops or social media. You decide when work is final and you send it.</li>
+  <li><b>Confirm decisions:</b> when you approve wording, a font or a layout, say so ("This wording is confirmed"). The agent writes it into the project's <code>decisions.md</code>, so every agent uses it next time.</li>
+</ul>
+<div class="box tip"><b>Quick QC list:</b> correct client and project · newest logo versions · wording exactly as approved · fonts and colours from Project Standards · correct size and bleed for print · text still editable in the master file.</div>
+
+</main>
+<footer>User guide · December 2026</footer>
+</body>
+</html>

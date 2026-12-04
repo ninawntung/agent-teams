@@ -1,0 +1,103 @@
+{
+  "_note": "Owned by Agent Upgrade. Expected add-on versions for each app connection; update after upgrading a connection.",
+  "apps": {
+    "autocad": {
+      "name": "AutoCAD",
+      "process": [
+        "acad.exe"
+      ],
+      "connection": "OmniBridge (COM, no add-on)",
+      "omnibridge_id": "autocad",
+      "used_by": [
+        "autocad_drafter",
+        "construction_consultant",
+        "design_consultant"
+      ]
+    },
+    "freecad": {
+      "name": "FreeCAD",
+      "process": [
+        "freecad.exe"
+      ],
+      "connection": "FreeCAD MCP (FreeCADMCP add-on, RPC server)",
+      "port": 9875,
+      "addon_version_file": "%APPDATA%/FreeCAD/v1-1/Mod/FreeCADMCP/rpc_server/version.py",
+      "addon_version_pattern": "PROTOCOL_VERSION\\s*=\\s*(\\d+)",
+      "expected": "3",
+      "start_hint": "FreeCAD: MCP Addon workbench > FreeCAD MCP > Start RPC Server (Auto-Start is on).",
+      "update_hint": "Agent Upgrade copies addon/FreeCADMCP from the matching freecad-mcp release, backing up the old folder.",
+      "used_by": [
+        "freecad_modeler",
+        "construction_consultant"
+      ],
+      "paused": true
+    },
+    "blender": {
+      "name": "Blender",
+      "process": [
+        "blender.exe"
+      ],
+      "connection": "Blender MCP (MCP for Blender add-on)",
+      "port": 9876,
+      "addon_version_file": "%APPDATA%/Blender Foundation/Blender/5.1/scripts/addons/blender_mcp.py",
+      "addon_version_pattern": "ADDON_PROTOCOL_VERSION\\s*=\\s*(\\d+)",
+      "expected": "16",
+      "start_hint": "Blender: 3D Viewport > N sidebar > MCP for Blender > Connect to MCP server.",
+      "update_hint": "Agent Upgrade runs uvx mcp-for-blender install-addon; then restart Blender.",
+      "used_by": [
+        "blender_render",
+        "rendering_consultant"
+      ]
+    },
+    "revit": {
+      "name": "Revit",
+      "process": [
+        "revit.exe"
+      ],
+      "connection": "Revit MCP (revitmcp)",
+      "start_hint": "Open Revit with the project model; revitmcp connects through its Revit add-in.",
+      "used_by": [
+        "revit_bim"
+      ],
+      "paused": true
+    },
+    "blender_headless": {
+      "name": "Blender (headless)",
+      "process": [],
+      "executable": "C:\\Program Files\\Blender Foundation\\Blender 5.1\\blender.exe",
+      "connection": "blender --background --python (no add-on, app need not be open)",
+      "action_missing": "Install Blender 5.1 or tell Agent Upgrade its path.",
+      "used_by": [
+        "blender_render"
+      ]
+    },
+    "sketchup": {
+      "name": "SketchUp",
+      "process": [
+        "sketchup.exe"
+      ],
+      "connection": "sketchup MCP (Claude: user-scope MCP, C:/Users/YOUR-NAME/.claude/mcp/sketchup_bridge/server.py) via the su_mcp plugin server",
+      "port": 9876,
+      "addon_version_file": "%APPDATA%/SketchUp/SketchUp 2026/SketchUp/Plugins/su_mcp/extension.json",
+      "addon_version_pattern": "\"version\"\\s*:\\s*\"([^\"]+)\"",
+      "expected": "1.6.0",
+      "start_hint": "SketchUp 2026: Extensions > MCP Server > Start Server (each time SketchUp opens). Port 9876 is shared with the Blender MCP add-on: do not run both live.",
+      "update_hint": "Agent Upgrade replaces Plugins/su_mcp from the matching sketchup-mcp release, backing up the old folder; then restart SketchUp.",
+      "used_by": [
+        "sketchup_vray"
+      ],
+      "trial": true
+    },
+    "sketchup_headless": {
+      "name": "SketchUp (headless C API)",
+      "process": [],
+      "executable": "C:\\Program Files\\SketchUp\\SketchUp 2026\\SketchUp\\SketchUpAPI.dll",
+      "connection": "python build_skp.py through SketchUpAPI.dll (no add-on, SketchUp need not be open)",
+      "action_missing": "Install SketchUp 2026 or tell Agent Upgrade the SketchUpAPI.dll path.",
+      "used_by": [
+        "sketchup_builder"
+      ],
+      "trial": true
+    }
+  }
+}

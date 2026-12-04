@@ -1,0 +1,2608 @@
+{
+  "canopy-separation": [
+    "002d05738d6563ac"
+  ],
+  "pendant-hierarchy": [
+    "00343240686462cd",
+    "221b9cf80a5edf0f"
+  ],
+  "reflective-floor": [
+    "0043d49b58ef0b62",
+    "0e3c342d6f906281",
+    "66530bbba73ddd00"
+  ],
+  "emissive-balance": [
+    "009e229504953df0",
+    "8839d62e76ccbbb6",
+    "cda601c3140db75d",
+    "d0d8cff33b6e56c9",
+    "de54401e8cc0b947",
+    "f953055792aa1c67"
+  ],
+  "interior-fill": [
+    "00b4e2c301786c8b",
+    "0dac0df81403b8d5",
+    "147ffbe804fb5ab2",
+    "24b4fa0ef6682357",
+    "294d868c4e97f446",
+    "3805e6647e654080",
+    "4634051942f88681",
+    "5c7dc10dda0927a4",
+    "64b4a0c63b97ccbf",
+    "8e7806cd7ce918a9",
+    "975194ca148fb2d2",
+    "9e6855a45d548bd8",
+    "a6926219d08fb464",
+    "af9442339cf71ceb",
+    "b757d3a9283de04e",
+    "b91b3285ba1a38f9",
+    "c23536e40e22785e",
+    "c9b82d8381fcc9b2",
+    "db20189471d5bcce",
+    "e16ccc10743159b5",
+    "ec79c31a7db432b4",
+    "ff4bff1e770e63c2"
+  ],
+  "corner-camera": [
+    "00cbf832bbf6affe",
+    "c28cb9350c340f5f",
+    "d08b21583b42739a",
+    "d418aab78dcfe702",
+    "dc584d6e7813d734",
+    "de7ad3c84ade76d5"
+  ],
+  "elevated-camera": [
+    "00fc352f814d5936",
+    "c47414b7432ecb4a",
+    "c879317e30a029a4",
+    "ca2792e4568e76eb",
+    "ccf728d558db9c69",
+    "cdac00c9741720ee",
+    "cef77693e3d55914",
+    "d6acca805769d33f",
+    "d8069994f2d57cb1",
+    "d99831b50c1bb545",
+    "da8d8896994023a7",
+    "dd3f87b4483d2ab7",
+    "de3d8a89dc90bd46",
+    "e062fec11e0041c6",
+    "e2220d22bcaf90c1",
+    "e57e704323dc23ff",
+    "e993c0cdc4737940",
+    "ec1c4e58fa90d521",
+    "eca03a2ef2984038",
+    "ed4ed3e3d33356a0",
+    "ee82d8d6f3f5f5bc",
+    "f36cdd8e5a0d5d16",
+    "f3b665634dda512b",
+    "f434a99246138dbc",
+    "f575049624050bec",
+    "f5dcf435d702738e",
+    "f66f19952b7e8823",
+    "f88d181e8d8f502f",
+    "fce15d33b5ed2448"
+  ],
+  "layout-camera": [
+    "01414bb2fdb4bd7d",
+    "07bee6c7fcdfe463",
+    "4174aeacd480ce2a"
+  ],
+  "silhouette-framing": [
+    "017091d830b9b2c8"
+  ],
+  "radial-structure": [
+    "01abf51924ae2fef"
+  ],
+  "sign-occlusion": [
+    "01de2c7ec2d456bb",
+    "0bbd3ceaff13d10c",
+    "107f654825ef099f",
+    "3b6e68276de67aaa",
+    "428b021e932b79ef",
+    "448ced954101c132",
+    "4d89eb8e5072252d",
+    "67510820fa92cf37",
+    "6abe80bff957072e",
+    "6e0cb05794a6dd60",
+    "7e752cd22956c137",
+    "83244e19ef0ca4f6",
+    "a818e409c95e2c6f",
+    "a94c0f9811916746",
+    "ab9d7f789ead70c4",
+    "ce8646b1947dda4b",
+    "d00e6e4551eb31e4",
+    "daa30e1d42c1d056",
+    "e04f3dacc37f0a6e",
+    "fa4757683ea7c31d"
+  ],
+  "low-camera": [
+    "0250fb1fc229ae56",
+    "0b1a663b9fd70180",
+    "279d17fd004fedcd",
+    "4b50fd57e6e5b326",
+    "a47f355164e6769e",
+    "d1c57f98cd95547d"
+  ],
+  "frontal-camera": [
+    "025739e7ff7e2b1c",
+    "264c9ec9ce49f411",
+    "372bd695c7f770ad",
+    "39636346a0396bf5",
+    "3c7a12da61864a83",
+    "3ef8bccb1f97a8e2",
+    "4a956999fabaa112",
+    "705142b7a250245b",
+    "a0cb13864caf2ed0",
+    "bc2fc7a7a58dc9bd"
+  ],
+  "background-separation": [
+    "0271303af5615447",
+    "0ba6327fe444a5bb"
+  ],
+  "pale-materials": [
+    "029918004b7c4c49"
+  ],
+  "translucency": [
+    "02b9f14f788d8ffb",
+    "0ab73d9fc46376bb",
+    "0fbb64fc80bccaff",
+    "2628a138a6ab0037",
+    "288a999ba5e8e44f",
+    "2a750f519c7d3458",
+    "44f539816466966f",
+    "5dbb8d66e1c6b304",
+    "663f7ca42b2b1606",
+    "70a4cf30b0335008",
+    "85889dfac65b17c3",
+    "8bc726041d4db3f1",
+    "aca29aed6765b58c"
+  ],
+  "dark-interior": [
+    "02ba02aa285d91ed",
+    "1d2383b8d0bfc911",
+    "33c0fb04c4de0c21",
+    "3b727c369a243bfd",
+    "522b3a23d4585a88",
+    "69159dea5855c184",
+    "7b494a6b9ec17edb",
+    "9360a86da6b16313",
+    "98d40e5a26d3681a",
+    "9993eaedf2409603",
+    "9f1565a8f69bb52f",
+    "aece29acfc7caca2",
+    "b77e21a372f964a9",
+    "d56e5022fb78b357",
+    "e3cfe2e6c52508b6",
+    "f70d1a339f01d591",
+    "fadd3b86d054a5c3"
+  ],
+  "counter-separation": [
+    "02e34adbdbaa2e8f",
+    "39a36d26efa62ee4",
+    "4b90eb4d72dbc9c4",
+    "620a7011ecef8108",
+    "982f741a49fcfd20",
+    "a42139f5339eede4",
+    "ac248bdb3bc18817",
+    "b56e503483894ec8"
+  ],
+  "subject-scale": [
+    "02ebb3742c85c32d",
+    "06b38fe5cd5c1411",
+    "07bb84f60340279a",
+    "1037157b84acd9b8",
+    "1a494ab148b773e1",
+    "1a6c15a98205c4e3",
+    "1c230f7b1cf75adb",
+    "2422c583b0ccc989",
+    "245ae2b1c28abac4",
+    "2bc85426ea5fe132",
+    "2c3949d5ee8804fd",
+    "3fe25f3fb40002f5",
+    "4c8e2a555978496b",
+    "4e81fa13ceff5e5e",
+    "59fa2618f48b3cc9",
+    "5d791ca13ddb7859",
+    "60fbed85ba59c9ee",
+    "6506185f9097a1ef",
+    "6c51cf3ce9e747b5",
+    "7060ad90e07a322b",
+    "72eb209fa57d9057",
+    "78cde2e452971103",
+    "84a6ba489691ec57",
+    "86f891c594434913",
+    "8d2bff23d336280e",
+    "949642f37f5aeb02",
+    "9849348135a9ae10",
+    "9b93c9eb6fff3e69",
+    "9f8aac869c5778c0",
+    "a0fde484b52cb62c",
+    "a3d57680fe7f7090",
+    "a7b060eeff334ecd",
+    "b3206db12a5cbc64",
+    "b5629960c51dbe70",
+    "b68575b78f6924bd",
+    "b91f55107f52b9d9",
+    "bc823495ef1c073e"
+  ],
+  "reflection-composition": [
+    "02f53a3e24102554",
+    "087c9904bd781e18",
+    "0b15d38b04c6a67b",
+    "0f867280427e0eb4",
+    "21f52ef6f5abee0d",
+    "27b65fe2ef7baf50",
+    "397f2316b3ec9cc9",
+    "40c5369804a7bfc1",
+    "43d6add4fd9fb108",
+    "5167a1341c883de8",
+    "57edfadbefb5194d",
+    "5b7b507d491e2358",
+    "86c08783ea91be76",
+    "aad70313073d543a",
+    "aed0ddd128ddcbd3",
+    "b0cb46e9ae0f1813"
+  ],
+  "recess-lighting": [
+    "0310a466398a6c79",
+    "0c1c2a896789b377",
+    "4899471c999543e1",
+    "589081568c0344dd",
+    "6ab2786280044824",
+    "88b05d465caf18d3",
+    "8b55aea26b28396e",
+    "b7494bd28fcb317a",
+    "caae803a77c07b18",
+    "cdd35b90afae4d91",
+    "d4a4ddd4bb8eb944",
+    "e08f5404b477f707",
+    "f4a33a30f91aaca6"
+  ],
+  "hall-context": [
+    "032bf84464692acc",
+    "0e36f0bcc0045e3a",
+    "1eff47ced8120a8a",
+    "39a1ea1c7c1d125f",
+    "4207021ac67a6970",
+    "489322117727f2a8",
+    "6c98d2d1f66d08c1",
+    "7de3b551080962d1",
+    "c449c559b81536ab",
+    "c5514e958ebe2d91",
+    "f7c054e278f544e5"
+  ],
+  "vehicle-spacing": [
+    "03807d6703796654"
+  ],
+  "curved-wall-camera": [
+    "0381d900f9819c49"
+  ],
+  "roof-occlusion": [
+    "0392aaf2695502b4",
+    "12e22c05e04d780c",
+    "391e8e9906c23fff",
+    "3b4f6e6877423185",
+    "3f86a2f1c882b479",
+    "62bf4dac4d14ba82"
+  ],
+  "blue-exposure": [
+    "0394eb1caeeec5bf",
+    "b12315cfee4dcbcc",
+    "b55aeb53a55ecb4a"
+  ],
+  "overhead-camera": [
+    "03b6faf5792b38c0",
+    "107b356a2d4cd55c",
+    "4d1dd377227645e1"
+  ],
+  "repeated-displays": [
+    "03b7e6ff0d9ccf78",
+    "292011fd1a27209f"
+  ],
+  "wide-booth": [
+    "03b9b170a46e5864",
+    "404a18c34611db46",
+    "4f4c9512136d0849",
+    "7723f5464fbd1ad6",
+    "8be3c83dd92611a8",
+    "94d89c8c6d91708f",
+    "989eea3f58fd06b5",
+    "a50a3f771d2fa15a"
+  ],
+  "white-exposure": [
+    "03e3485a8bdfc47d",
+    "465e7d3acce4b493",
+    "5e6132c230b2c791",
+    "86beeeb361035086",
+    "893802d5304eaa22",
+    "a552a00dc61fff0e",
+    "aee6b28010db99c8",
+    "ca6746861ac0b666",
+    "d02f57ed93086cf7",
+    "d3f0ce67407cb5a0",
+    "f097f379ba766c97",
+    "f890f2fc24ecf05e",
+    "fded6e4cd8bcdc20"
+  ],
+  "camera-pair": [
+    "04a1f2e0272c9359"
+  ],
+  "fine-pattern-separation": [
+    "05318ad9281d5d38"
+  ],
+  "hall-lighting": [
+    "059474ef6f16944e",
+    "076911cdb080722f",
+    "38c6f589145fa116"
+  ],
+  "emissive-trim": [
+    "05c8ad776952ea2b"
+  ],
+  "ribbed-surface": [
+    "064132ac19bd8a15"
+  ],
+  "negative-space": [
+    "064d133a1ad1a272",
+    "0a93fdfc2e3f0b49",
+    "184ea4c1447b3c28"
+  ],
+  "prop-occlusion": [
+    "065c83066cfd109e"
+  ],
+  "column-lighting": [
+    "06717b10528a606c",
+    "72c541a8cffb93c7"
+  ],
+  "roof-separation": [
+    "069f6f8e976784ac"
+  ],
+  "floor-glow": [
+    "06e92a0603bb92d7",
+    "16dae02f06496741",
+    "2f4820f24236aab6",
+    "3c62cd78de029e2a",
+    "40d353621b80c400",
+    "42c0dc53523ece20",
+    "51bea5d3ee4010af",
+    "8260b6946782859d"
+  ],
+  "feature-framing": [
+    "073a0f16c650accc",
+    "9e7d514f4663e88a"
+  ],
+  "curved-lighting": [
+    "073ac1c061aadf3f",
+    "3e829fce2fc4eb20",
+    "4f66a62d92714d76",
+    "68a50751857cc830",
+    "71e5e6d41cbd0715",
+    "764ea5a1a14b8894",
+    "84726fe289fa0075",
+    "9058eb8171f7f4a4",
+    "926276eaa504dd52",
+    "94c9ab34e2487d5a",
+    "9a803042bd5a6d79",
+    "a207fcdfd2093c6a",
+    "bc070060649e8d25",
+    "c52ab53fad03b22e",
+    "c91b93422373e023",
+    "d8246596e07c02c1",
+    "e05bddf303afcf23",
+    "e41876d64d62c763",
+    "e78f0ccb3ce084ca",
+    "e9e4fb93230cf7af",
+    "feace45023cea194"
+  ],
+  "people-context": [
+    "07592ff329b734da",
+    "12083e91125cb4df",
+    "34a169167470e632",
+    "4205a32c03f08a80",
+    "7192acd057edd6dc"
+  ],
+  "frame-separation": [
+    "07612172a83e3691",
+    "24b5ac4036cc2af0",
+    "55b58f69d7f39feb"
+  ],
+  "slat-lighting": [
+    "07d0e3b8d7a358a3",
+    "1abf860412437185",
+    "41a138cccac5cef7",
+    "6fcf8a8f40dee877",
+    "9f24a90cca7bf378",
+    "ac7eb1ca96e0322c",
+    "d356a7ba12fc837b",
+    "e03d907a2def7961",
+    "e17d583c88edfc77",
+    "e1d22b5d159df5eb",
+    "ed84b8a96c78fe41"
+  ],
+  "metal-highlights": [
+    "07f747afa197cdd9",
+    "2c66d92d696ba11d",
+    "971d1e94d2738b9b"
+  ],
+  "floor-separation": [
+    "0827c3ca7911d5fb",
+    "272cae2c72de3dd5"
+  ],
+  "truss-camera": [
+    "08282b9737d0fff3",
+    "369678e552ee0ca4",
+    "6609320dc3d02996"
+  ],
+  "clean-export": [
+    "085a097ec79157b5",
+    "48541add5139cd85",
+    "5883f5833574f884",
+    "916bfebeadb36bda",
+    "97fa076a4445bfef"
+  ],
+  "saturated-exposure": [
+    "08d9825ad02bbd87",
+    "0fcff5d666bd310b",
+    "dcc6848cc253bc28"
+  ],
+  "relief-lighting": [
+    "09c8450a2e0eb33b",
+    "0f3a0a0b8cd13432",
+    "e3ae0706265a4b36"
+  ],
+  "white-relief": [
+    "0a38d213986f9030",
+    "1edfb4ad8344336a",
+    "6832f86a7e1b7268",
+    "9450eaef76ed6505",
+    "a928bd78ad3e7f0c"
+  ],
+  "circular-layout": [
+    "0a5d86715718b160"
+  ],
+  "product-hierarchy": [
+    "0a7010c6e318d195",
+    "2873d4075af4fc65",
+    "79a3656a51204aed"
+  ],
+  "hanging-displays": [
+    "0b74537a04c2cf55"
+  ],
+  "perforated-panel": [
+    "0b943fa4bcf94c4e"
+  ],
+  "light-pools": [
+    "0b9e0ff7e27fd977",
+    "11ed57aaff469ecc",
+    "3dd7b427861c0823"
+  ],
+  "interior-camera": [
+    "0bbcf665d041c9ec",
+    "a3b56fe89357625a",
+    "ab346fba52ea0361"
+  ],
+  "background-color": [
+    "0be24efff9864de0"
+  ],
+  "dark-frame": [
+    "0c38720a14f14779",
+    "dbaa6565c9284d9b",
+    "f8ae54bf79bc139a",
+    "fa92b98746b634c0"
+  ],
+  "rib-separation": [
+    "0c4dc8173d98d5ce",
+    "1537752c657f418b",
+    "3b85b6288049e6b8",
+    "44da97109462b6ae",
+    "6a04b8705a3dfb9c"
+  ],
+  "canopy-framing": [
+    "0c5f66ecf80ca91f"
+  ],
+  "hall-separation": [
+    "0c9f304da346b6d3",
+    "8919e9fcbff9bc3e",
+    "b3ad7995a5c2c366"
+  ],
+  "annotation-separation": [
+    "0ca7f46a96e5449a",
+    "33fbccf708b168cc",
+    "407c2cf188313346",
+    "77048602bec35744",
+    "7be20e56779928e8",
+    "bba8686ae331b337"
+  ],
+  "scale-props": [
+    "0cc4e27cc16d1650",
+    "6655cbf9de3d71fa",
+    "7aeb237fef1c6a80"
+  ],
+  "branch-separation": [
+    "0d04cf2b26cec0b7",
+    "3712c2bd4fae2e12",
+    "3ad81d5faadc2995",
+    "b9539eb1d5d8d845"
+  ],
+  "black-white-exposure": [
+    "0d2f50ca04b73f8d"
+  ],
+  "slender-support": [
+    "0d3ca8501c84c053",
+    "45218d5d4b191d27",
+    "b2f3f5ffd7da4bc7"
+  ],
+  "canopy-lighting": [
+    "0d5fbe100be40d24",
+    "6092b204efd24463",
+    "8208f64e44e20cbf",
+    "d2dcf9267a167a98",
+    "e0f2ab65faefc86d"
+  ],
+  "seating-layout": [
+    "0d7ca138d0dfc117",
+    "12a3efb0f8d0083a",
+    "28c1dd26179ca5ef",
+    "2c5ba0d1cafd506c",
+    "471242ac20539fda",
+    "5a2fd3c274c7fa30",
+    "6fbb76bc0125c40b",
+    "7677b96c51418e27",
+    "82b12ddf871f0cc3",
+    "a78a9e65f396b1c9",
+    "ab41539ae9811a62",
+    "ac1958cb549b873c"
+  ],
+  "curved-highlights": [
+    "0e1cdf82ac613083"
+  ],
+  "fin-separation": [
+    "0f0f13a4765eeb35",
+    "220f375477b9201c",
+    "2e7faa519f012553",
+    "38c3e31d5a03807b",
+    "86e55288a79767ff"
+  ],
+  "product-occlusion": [
+    "0fb6b542a15f68c6",
+    "1d42e8b8e14be8c7",
+    "258e9726e7836303",
+    "668a53633eed9a62",
+    "a6dee30c943a239d",
+    "b6060abe2cc7e450"
+  ],
+  "taper-lighting": [
+    "0fea07b18f5a324f"
+  ],
+  "vehicle-framing": [
+    "103c5738d4c3194f"
+  ],
+  "curved-support": [
+    "107a465c7bf41819",
+    "5fff57e73e6a1b31"
+  ],
+  "counter-lighting": [
+    "10c2b99b4f107a2a",
+    "52cfc6498c126883",
+    "74fbb6f182317244",
+    "a165290c4842d275",
+    "a336235a67b60ab8",
+    "af26e93af6765a6a"
+  ],
+  "repeated-bays": [
+    "110ffbce87541cf8"
+  ],
+  "cylinder-lighting": [
+    "115db99a81584ca0",
+    "1624626d1ec12a1c",
+    "1c9a110dfb2f3c91",
+    "40b8dd85ca8e32b9",
+    "44282cb876e3f3d9",
+    "48ee039bded75442",
+    "554dd53bee0028af",
+    "8b441268ba8d3e9b",
+    "a0a3defd8ba1c251",
+    "bcb7b364ab45963b",
+    "bd7bc66f74e24351",
+    "fb63341c729f110a"
+  ],
+  "fabric-canopy": [
+    "115eacd73c0be449",
+    "595955a5fbc376ff"
+  ],
+  "graphic-occlusion": [
+    "11e4e11d8311a78d",
+    "27172765efa04890",
+    "289f8c8587ba9455",
+    "2d4c635e8754577b",
+    "3d809079e8830fd1",
+    "535683468290ef6d",
+    "5465bd7ebb54f924",
+    "6175ba48391e445a",
+    "6a37042f7f7d6d6b",
+    "77b512c62f2d2545",
+    "7a1f2210d75eb431",
+    "960c4353b55227fa",
+    "97908fa2eae6533f",
+    "a5beb6c4a1c57a6a",
+    "b32f5aaa68a73699",
+    "dac733d4e3e11791",
+    "e5a8139efd569e01",
+    "e894f2cf91dc82f5",
+    "eb2a879503dfdfeb",
+    "f016c6ea2cb6cbc5",
+    "f19dbd3cebeb578d",
+    "fbc09199b2b6c666",
+    "fe8b05ea5c31b3c0"
+  ],
+  "spiral-framing": [
+    "11ed38d919fcafb4"
+  ],
+  "hanging-sign": [
+    "123a63e75ac9d1c4",
+    "2bce33ac58445fba",
+    "35d57600e646ea35",
+    "8ea28f188e095d1d"
+  ],
+  "pale-separation": [
+    "12442779ab55568c",
+    "1fbc7c0b9e612251",
+    "38128f875b7f1742",
+    "4396a85cafbc6e24",
+    "55abdaf879c14890",
+    "5917f7263c345e09",
+    "5e3b073c817b3cbe",
+    "99373e4c2a31810e",
+    "af923229d143c015"
+  ],
+  "cutout-framing": [
+    "126567abd643783c",
+    "21b8cfaf0b93f71f",
+    "665ea881f2aef03e",
+    "96cd402da9e6e902",
+    "ae03656a9d440045"
+  ],
+  "hall-reflection": [
+    "129c171e86fcf082"
+  ],
+  "arch-sign": [
+    "12b2c02221b96364"
+  ],
+  "dark-ribs": [
+    "12e3e8f933eb5bfa",
+    "779e5c1a7ad2505a"
+  ],
+  "red-interior": [
+    "12f53662e60c5b56",
+    "480fde8f42c870a4"
+  ],
+  "depth-lighting": [
+    "13694377b69b991b",
+    "226d1acc039c5c2d"
+  ],
+  "people-occlusion": [
+    "13a90470b0ddb589",
+    "5608f09b24d90e7d",
+    "ee43bab454efce5d"
+  ],
+  "floating-roof": [
+    "13cac7cdfdcf5944"
+  ],
+  "bright-hall": [
+    "13ebe3325e993b94"
+  ],
+  "tall-feature": [
+    "1470acb4eeb1603f",
+    "18613d84d76e9fd7",
+    "7dd2a68fe0f3e986",
+    "affe75ba2301a83f"
+  ],
+  "glazing-camera": [
+    "15121526dc5e1854"
+  ],
+  "band-separation": [
+    "152e418edbae4ce9"
+  ],
+  "hall-framing": [
+    "15321d71e73057f1",
+    "43328d6ac8c7c11f"
+  ],
+  "fabric-lighting": [
+    "15bca0abebbf03cf",
+    "7f9f5c8533cc6add",
+    "bf766fb8d4293196"
+  ],
+  "roof-framing": [
+    "1628e4c203273238",
+    "47475cfeedbdc76c"
+  ],
+  "shelf-lighting": [
+    "16819be63eaa3ed1",
+    "3a4e6beb479d9316",
+    "3fb85b2cca9e051e",
+    "6213b0957258cafd",
+    "809c397708755892",
+    "839086596c792e75",
+    "962d42524184a675",
+    "a458c0f1ccd6c5a5",
+    "ac148b6cf7deff0f",
+    "ac515bc3d046cc62",
+    "b88aa49386e8e4c5",
+    "c72648012da32c37",
+    "d2a580439395375b",
+    "dc8895ad02f5cd68",
+    "ec71913fa4bb38f7"
+  ],
+  "vehicle-occlusion": [
+    "16c9c68c329d0fa7",
+    "50c3d22645d387e7",
+    "b4fd6369fcc6ddc4",
+    "da0eeaf1585269a1"
+  ],
+  "display-case": [
+    "16d2384ee9989e65"
+  ],
+  "two-sided-glow": [
+    "16ddd44dd01b1b90",
+    "4a698ec274ad8e70",
+    "5e00e350b49f15cb"
+  ],
+  "red-exposure": [
+    "16fda849ad2dbef9"
+  ],
+  "ribbed-canopy": [
+    "16ff9f9697962965"
+  ],
+  "glass-highlights": [
+    "175e271eb1b3edf7"
+  ],
+  "hanging-feature": [
+    "1837edf9f82a53d8",
+    "2aa498bbdc41c8a3",
+    "4b5151977b45ad04",
+    "546afe00cc6d4015",
+    "66411c18a8f448b5",
+    "a2c69ef3ef9941e4",
+    "a68c1c6192c37bb2",
+    "ba6a8bc1ca19fd16"
+  ],
+  "rail-separation": [
+    "189a37a54767c4aa"
+  ],
+  "dark-columns": [
+    "18f6193ee2bcf54f",
+    "2ab49b184f473019"
+  ],
+  "mixed-light": [
+    "192de3ab5ef3e5ff",
+    "38273b9a9c9e3292"
+  ],
+  "pillar-occlusion": [
+    "1a03bc439de6ae37"
+  ],
+  "dome-lighting": [
+    "1a2d81739cdff918",
+    "a4e8ded03fe57186"
+  ],
+  "upper-volume": [
+    "1b040b1b87dd4376"
+  ],
+  "chair-separation": [
+    "1b0899a79dbecd4d",
+    "1ec1407d334de6bc",
+    "262ec62b132d5e1b",
+    "482b8a31a1e55bc7",
+    "796f5d8ce2c1db29"
+  ],
+  "overhead-feature": [
+    "1b1784d33f14501b"
+  ],
+  "background-effects": [
+    "1b67fc8f9de52eae",
+    "6e38783b58d213cd",
+    "815b3a3c0c6c4790"
+  ],
+  "dark-roof": [
+    "1c0ee9287c2147e5",
+    "4a83121e42ec34a0",
+    "6e518fe599f30c65"
+  ],
+  "louvre-lighting": [
+    "1c4db792774e9aec"
+  ],
+  "repeated-portals": [
+    "1c6452f3bfc23429",
+    "66d81d4cea57e2fc",
+    "74da3c7315239028"
+  ],
+  "white-background": [
+    "1d40aaf7d0e3ee72",
+    "335bcd3afeb7c3da",
+    "9226d7176406a6c3"
+  ],
+  "layered-canopy": [
+    "1d8bdd8af4805658",
+    "3ff7b896bb470efd"
+  ],
+  "curved-fascia": [
+    "1d8fdb4d2776506e",
+    "7e3a76c6896a4ce8",
+    "c3d32f924bc9b3a7"
+  ],
+  "projecting-feature": [
+    "1dcc27ae9764c19f"
+  ],
+  "wave-roof": [
+    "1dce85dd3b5e9aeb"
+  ],
+  "crossed-uprights": [
+    "1e1616098e09c649"
+  ],
+  "screen-occlusion": [
+    "1e1fdd512604dbbd",
+    "841b374b5d717c98",
+    "98412c5a05dc3697",
+    "d645025b3ef7e37d",
+    "ed805a16f03fed33"
+  ],
+  "curved-bands": [
+    "1ea9a09b3032b52d"
+  ],
+  "presentation-border": [
+    "1eef220467351ed7"
+  ],
+  "shadow-composition": [
+    "1f0e651cdae3f66b"
+  ],
+  "warm-interior": [
+    "1f3221aca29ab70a",
+    "492192a8bf07e475",
+    "4a9f474fbfd70e88",
+    "67ff032bc35a77ea"
+  ],
+  "ceiling-hierarchy": [
+    "1fa8d49444abcad4",
+    "228eea96c1022f8a",
+    "4f2b6e7a86c03514",
+    "531a2a8b0e013d41",
+    "6fbb37583405bf58",
+    "8cd2924ee70e472c"
+  ],
+  "people-scale": [
+    "1fb5486190288108",
+    "325069a5de5cb2ba",
+    "55fc42356beac408",
+    "69a08439e07aa644",
+    "990e65f8de48a453",
+    "a07c4d291e4e1cad",
+    "a5f4c4a2f4bb7f34",
+    "b1a054ad7d4285f7",
+    "c0015999e720eda0",
+    "e2ec9c83047ac2de",
+    "e74c0dc35b49f0f9"
+  ],
+  "portal-framing": [
+    "1fdf94baf21af28c"
+  ],
+  "bay-lighting": [
+    "200b78ab3fefa466",
+    "581cbebbe06c2068",
+    "6e83bf5078ce39fe",
+    "6f4b75c698178686",
+    "9c8151f630721167",
+    "a90845adc06fb268",
+    "bda9b97b21e0e2d7"
+  ],
+  "pendant-exposure": [
+    "2029e6d92f143f1a",
+    "28a8fcc77a64f0ec",
+    "cbd586daf29f6f5f",
+    "d837c8a340fd1bcf",
+    "d986a42dc27ff778",
+    "e621a827ced50b13"
+  ],
+  "platform-depth": [
+    "206f4e304ddbec56"
+  ],
+  "curved-wall": [
+    "207e8fe8bc19419f",
+    "36204daa0ae9db19"
+  ],
+  "display-window": [
+    "209e63a10f1ad30b"
+  ],
+  "counter-camera": [
+    "20e0823569c9370e",
+    "46fc40f3b94e1c70",
+    "794b02bb3540a932"
+  ],
+  "graphic-lighting": [
+    "2116f1d6d7e198d5",
+    "51535f7b8a0d2ee5",
+    "706c68641c478b9c",
+    "76efaa6bbbbaefec",
+    "80f7841fae716769",
+    "97cca8d57c0fcbf7",
+    "a4849449816b08a7",
+    "a6672fd986ac6821",
+    "c0f16e81f4efd1e0",
+    "d2fa9958ace059de",
+    "db448a052d06a7a9",
+    "e5508aab5f107cf8",
+    "f9a68141b18e94b9"
+  ],
+  "graphic-hierarchy": [
+    "211a4daae151dd8a",
+    "341369d0402cb2a5",
+    "551da3b6f9b14cbd",
+    "649becd7fcacd890",
+    "68978382ca1e6c66",
+    "797ff2db87de2c18",
+    "875e332e6bbb706c",
+    "a185ad7c2fdfb011",
+    "aedcc0d478d61eab",
+    "e87ae4dba78d83a3",
+    "ee0c35f2bbb944ab"
+  ],
+  "header-depth": [
+    "218db1f2e5cb1c68"
+  ],
+  "ring-camera": [
+    "219bdfc0b99e0564",
+    "25197a8aa4f3c8ac",
+    "2c1915802edb4e90",
+    "3ac60604193cfd29",
+    "5dfbf6346501a148"
+  ],
+  "roof-repetition": [
+    "21b56dcd52402e36"
+  ],
+  "repeated-rings": [
+    "21dff0870397e1b4",
+    "4e605e06814046fd",
+    "54f3e3e081645bae",
+    "7deddc7b290afb6f",
+    "8dd6296973a68e05"
+  ],
+  "equipment-occlusion": [
+    "21ff79e0713e87cf"
+  ],
+  "screen-exposure": [
+    "2296f1009db3fc41",
+    "24e5f635f7cc5d5b",
+    "29ce4daa623983b7",
+    "34a4d5e36ba2d120",
+    "491ff7c9ce3bdad3",
+    "5e58c372fa209ab6",
+    "62205d771cec048a",
+    "684a55db59d2c8cd",
+    "733900528e3417cb",
+    "77a2a0e110c5935a",
+    "8f212749dbeac0e3",
+    "9e13573ce0104323",
+    "9f592f07764eddad",
+    "a36f03f79d692808",
+    "a97bc84c1f1cfe84",
+    "ad8f581b159223d8",
+    "c26e01a0d1d1939a",
+    "d64745af1057de38",
+    "d9f43a2b05fe213a",
+    "de76c3625d5034c6",
+    "df527e2cdc9dce28",
+    "e68e3bd965f3d2b9",
+    "e88f29ab01ddd174",
+    "f76d9097dfa49661",
+    "fad831aace563827",
+    "febc465109ffb6ee"
+  ],
+  "panel-occlusion": [
+    "22e7bcd3ede8530b",
+    "2653212f7cbdd7a8"
+  ],
+  "layered-roof": [
+    "2344ff192b2d7c2f",
+    "2ec8c33a6ba40f23",
+    "32cf68235602a347",
+    "95ee992c2c81db7e",
+    "a0baf7403a447080",
+    "a499dead242b1a62"
+  ],
+  "loop-framing": [
+    "24183d0a8375402a",
+    "690a59d0a606cadf"
+  ],
+  "display-hierarchy": [
+    "24caa598ac8d2522",
+    "57d7e58626b1daf6"
+  ],
+  "sign-exposure": [
+    "25aed6f80394288f",
+    "3492faa84e7f33e9",
+    "3cd32014116cef5d",
+    "3ed6c7a4dd4020c2",
+    "63975073a9d69b65",
+    "6a9b82505fcadf30",
+    "713c4add83e2873b",
+    "7b6086be3df9b2ba",
+    "8922cda2c9046e70",
+    "a27aa4efb8113c64",
+    "b4e3afc51c2b763a",
+    "baa3ca0034ddd621",
+    "c3f29fd2fc10c10e",
+    "f646f9f9b5a47f09"
+  ],
+  "sign-framing": [
+    "26920330b3bf646c",
+    "680f0acc1f41eb29",
+    "cf009456d59d8938"
+  ],
+  "metal-canopy": [
+    "26d8635645c9c6c5",
+    "a2baf326d5cc5c6e",
+    "a86b5f78897d08cc"
+  ],
+  "gold-highlights": [
+    "2703e4930fa7454c",
+    "2d99e971c865064a",
+    "5c2bcc080b94c90e",
+    "6873b7f2f4385028"
+  ],
+  "truss-context": [
+    "27a8767bb788c369"
+  ],
+  "lattice-lighting": [
+    "27ba67408390925c",
+    "310931b47bd36d5e",
+    "544a63becfbb6c2a",
+    "9074ef3da21087f1",
+    "a5067d6310ca47f3",
+    "b2d0fc01d08d7a2b"
+  ],
+  "sail-framing": [
+    "280547c18837ab38"
+  ],
+  "diagonal-frame": [
+    "28b250e55e6b0ccf"
+  ],
+  "wall-occlusion": [
+    "2957a59d96170dcc"
+  ],
+  "colored-spill": [
+    "2a92353346db7e13",
+    "4ca0de2ab3007d31",
+    "54084ed843d80341",
+    "5c492d1cf327f061",
+    "5d2523a1765e572c",
+    "7132f05930bd3fab",
+    "8b37f7f86e32bd04",
+    "906d22ad654f314b",
+    "9442df8cdd862e6b",
+    "9c248ff9aa01a4f6",
+    "9e17a13ece4aef8d",
+    "a4301530b3c2ebe3",
+    "bd61ecd39bb47d26"
+  ],
+  "stair-context": [
+    "2aad99a3c23cbb71"
+  ],
+  "portrait-panel": [
+    "2b174873ba99ec23"
+  ],
+  "frontal-canopy": [
+    "2b3033fb27f52649"
+  ],
+  "dark-products": [
+    "2bbbc4945cbe4cfa",
+    "2f9d65f55f6ba146",
+    "40a06734690d6a4a",
+    "8b8c5ec74ad2b4e6"
+  ],
+  "pedestal-separation": [
+    "2c8bae7abb4f5aa4"
+  ],
+  "glow-texture": [
+    "2cea176d4c87dfe4",
+    "92e87cd35da6ac29",
+    "9a1987099a7faa33"
+  ],
+  "loop-separation": [
+    "2d6a8b4d7e9b1a50",
+    "6c38270a6e4e1c52"
+  ],
+  "frontal-display": [
+    "2dba3a12bf6a8e97",
+    "b414cad598b993ec"
+  ],
+  "grid-lighting": [
+    "2e194c2a9a6c7020",
+    "8a03e2e791790955"
+  ],
+  "rib-occlusion": [
+    "2e780317be3a2722"
+  ],
+  "warm-light": [
+    "2ec339a49df3e6df",
+    "36da2e389847ab73",
+    "62319ac92bc6da6f"
+  ],
+  "ellipse-framing": [
+    "2f4baf65c20f0184",
+    "8271a89266be8e57"
+  ],
+  "fine-detail-separation": [
+    "2f5797eda18333f6"
+  ],
+  "colored-light": [
+    "2f987c930d246b48",
+    "6d1b3dee19f2e85f",
+    "bff1a9662aa4bbbe"
+  ],
+  "canopy-exposure": [
+    "305ad67707d5bb5b",
+    "38632db5e6d82510",
+    "65d4ac85b2e446f4",
+    "82964de4bfd20189",
+    "c5549acbdf3261e9",
+    "cfdddbe06103a3b4",
+    "da9a6bea574aac0c"
+  ],
+  "glazing": [
+    "308752053658e94d",
+    "33c8166e29273217",
+    "3ac1b9e6e068e22c",
+    "3d6f3eba526ad45a",
+    "42cbc4f8d276a322",
+    "48233959eba7d50a",
+    "4f982a22df377fa2",
+    "58879856dda825dc",
+    "662c9632571180f5",
+    "6805d665046b55c4",
+    "6c79fca32bf7daaf",
+    "6d6d4de642ffedef",
+    "6e485cad5c225421",
+    "73d3a5030e33a2c4",
+    "7ad91ad707da0da6",
+    "81b7338b1a8e69e1",
+    "82bdd0bd08c6b43f",
+    "96669c65ef5b3e9b",
+    "a72f54daf0cc9723",
+    "ab44e97027046346",
+    "abefe4ffece61507",
+    "b3119822c77475a7",
+    "b77e3b9909dd5b58",
+    "bfe27431d31b57a4",
+    "c0e57a64d430150d",
+    "cdd9e00583304828",
+    "ce8ee37839fc284e",
+    "d3c384fab0c69a2b",
+    "dd15a380f60027a2",
+    "dd5aff3bc0ebd76e",
+    "dea8311dfa614b09",
+    "e0ced735a52dc920",
+    "eb408c3c6181574d",
+    "eedb1cb64f1396dc",
+    "fe019affad666d9b",
+    "ff814e104cc889f2"
+  ],
+  "strip-lighting": [
+    "312b8b5720b12fe6",
+    "3ecc4c4cbdccd0c3",
+    "42888c7abc79af97",
+    "694c490c9044830e"
+  ],
+  "ring-framing": [
+    "313e415b24abcbc9",
+    "3de84b75afb9bea3",
+    "59b9088b80953400",
+    "ac540f7e1a5c705d"
+  ],
+  "glass-display": [
+    "315b24d63bb6045b"
+  ],
+  "overlap-lighting": [
+    "32224bfb7151e2bc"
+  ],
+  "textured-wall": [
+    "32777f34c02d3e6c",
+    "a8b621263cd924c6",
+    "c76e17a48c30e6ea",
+    "e1c43dd27c4cbcf3",
+    "ef40b8780a20530e",
+    "f45e8778eb569ace",
+    "ff5a24c316a6a38a"
+  ],
+  "curved-roof": [
+    "329e5dc075ecaf47",
+    "57e6b1e1685c986d"
+  ],
+  "hanging-cubes": [
+    "32f13fff32d8e62c"
+  ],
+  "graphic-camera": [
+    "347a051d53b41902",
+    "591c604707018e6a",
+    "5ff7b7bf74255fbf",
+    "a2d1bcd8b383e82a",
+    "a7b50d8d1247293f",
+    "a9cb8d553d08652f"
+  ],
+  "repeated-arches": [
+    "353fc128e58ca1bc",
+    "48846b575e61ee7a",
+    "89f4ff7ed59690f1"
+  ],
+  "wave-lighting": [
+    "358901ed6d2eda65"
+  ],
+  "color-separation": [
+    "35b3fe29489c698f"
+  ],
+  "graphic-glazing": [
+    "35f1389a653149c8"
+  ],
+  "overlay-limitation": [
+    "3615b9a8b7e7c9ea"
+  ],
+  "rim-lighting": [
+    "3648c00332f6f63c",
+    "66958b11905c7eaa"
+  ],
+  "vehicle-lighting": [
+    "3716471c2832319d",
+    "3de98c828bc2cdc1",
+    "5104acb43d20c33c",
+    "6baaf0502621f00f",
+    "792066eb1e8718b1",
+    "7b0588573b66c3e7",
+    "849cfb01136d68d3",
+    "90e0dfcc540f0252",
+    "a3d91bca04fe32ac"
+  ],
+  "transparent-wall": [
+    "37243f0550ec30f3"
+  ],
+  "recess-exposure": [
+    "37552ed239fc2abc"
+  ],
+  "support-occlusion": [
+    "376a13d235ae9358"
+  ],
+  "floating-frame": [
+    "3773560621d339f9"
+  ],
+  "roof-shadow": [
+    "378c8837ff0981b8",
+    "3debef35719b36a1"
+  ],
+  "repeated-ribs": [
+    "38beb092fd7651c8"
+  ],
+  "graphic-exposure": [
+    "38c49d1f6b79651f",
+    "558bc40ded64c53f",
+    "807b0b751e418d9c",
+    "c29766fd2047a249",
+    "c4cfeb6622a97161",
+    "ca1a5715a5ea50f8",
+    "d18e0e6327cd3f6b",
+    "e20a0f194c832db9"
+  ],
+  "entry-framing": [
+    "3965d1b628f9a993",
+    "397e2269a2c145b1",
+    "69d5c2f62957aef1",
+    "81281fdcc88eab3b",
+    "9ca24a2be7be1698",
+    "ab55eaa0c879c34e",
+    "b4c0dc1bd7ff0532",
+    "b814c9e85d2a8133"
+  ],
+  "camera-set": [
+    "397e17efb1936121",
+    "705a2a96f036bc48",
+    "8463b49be1978858"
+  ],
+  "island-layout": [
+    "398068b8db73e036",
+    "60ffafeddeaa8e6b",
+    "b0496185c8bb5e90"
+  ],
+  "timber-lighting": [
+    "39a8cac91362983d",
+    "5ef3ffed722fd8c1",
+    "b307c7227e92af5c"
+  ],
+  "entry-contrast": [
+    "3a31f74fb8afba3c",
+    "86cf632d5597d8bb",
+    "ac15a83d3903fda3",
+    "b71fcc929a7b872c"
+  ],
+  "ceiling-glow": [
+    "3aec2a100e353d23",
+    "673883fdc52ff150",
+    "86033d7c91e4c95e",
+    "a52ff15716820401",
+    "bc567be595809a50"
+  ],
+  "grey-separation": [
+    "3b343a0bf2e1f52d",
+    "80ebde55e6c291a4",
+    "e64746e544f5215b"
+  ],
+  "hall-exposure": [
+    "3b78e3bae5743b3e",
+    "6bb0a6f7f1367297",
+    "b03f5f45b2b383c1",
+    "f0385d43d6cf1843"
+  ],
+  "floating-fascia": [
+    "3bb1fd9fbda04127"
+  ],
+  "shelf-occlusion": [
+    "3bc3fc0c4df3c0bc"
+  ],
+  "picture-lighting": [
+    "3bca76a431174529"
+  ],
+  "plant-occlusion": [
+    "3c047aec638e38d9",
+    "64a3f0ed628072ba",
+    "66a8b1355cf2b9ae",
+    "68d70b06270a627a",
+    "836a8baf5de9477f",
+    "8536adb8e5c69275",
+    "879fc6c496428cb4",
+    "8e689d534f44077c",
+    "a7b04068b3216366"
+  ],
+  "display-separation": [
+    "3cdcd2112db8bc5a",
+    "42bb4df709b0d67c"
+  ],
+  "radial-lighting": [
+    "3cdf7011ad31f1ad",
+    "78518a470dda9bcf"
+  ],
+  "curved-layout": [
+    "3d64fb900e800fa8",
+    "63c269b6b1ea46fd",
+    "983f776525be9dc8",
+    "a067d8e3fe17957e",
+    "ad31402d2afb6bf5"
+  ],
+  "fixture-separation": [
+    "3dc465cb7ffdcb3e"
+  ],
+  "truss-separation": [
+    "3dedc4fdffdf5311",
+    "446dd966e2640346",
+    "5697c23fb96e7199",
+    "5806500a1cc711b8",
+    "6a588eecb13ef219",
+    "7f189ccda6f7719d",
+    "a93bf0eddd23a9d4"
+  ],
+  "floating-canopy": [
+    "3e13c914c5600598"
+  ],
+  "comparison-view": [
+    "3f369520674ab499",
+    "6cf62be9a2270df3"
+  ],
+  "product-scale": [
+    "3f6890c6a9f5bfd2",
+    "5de22e0a8aadeae9"
+  ],
+  "step-camera": [
+    "4035a226805acd35"
+  ],
+  "fixture-exposure": [
+    "40f0c574cdabee03",
+    "5afd7672942d06b2"
+  ],
+  "shelf-depth": [
+    "4132a0e1e8c9760d"
+  ],
+  "feature-separation": [
+    "4193c9049c4d446d",
+    "4a9e3f1e63d62ca1",
+    "587afe13fc76fcf5",
+    "6ca1cc614a987ea0"
+  ],
+  "thin-frame": [
+    "41a72d5a44d600f8",
+    "4a3bc552e0bb2439",
+    "87a214a193b0c654",
+    "b127dbca79624155"
+  ],
+  "vehicle-scale": [
+    "41c9ca69f758a1de",
+    "8a1f8da6fb7452da"
+  ],
+  "curved-canopy": [
+    "433ef960a3504182"
+  ],
+  "feature-occlusion": [
+    "4396aebfbac776de",
+    "51d31ae7f7b81d06"
+  ],
+  "product-separation": [
+    "447ff5dfb7aa8a43",
+    "71eec9e6037ea242",
+    "a3501bb2e75e60b4",
+    "ac7bbcf05a521b50"
+  ],
+  "curved-camera": [
+    "4497ed0e7fb53459",
+    "cbd87104c84ed751",
+    "d12a1e3b551cc3e0",
+    "f729c125224bc25d",
+    "fbd2e866e332cfab",
+    "ff3f7121b98be3bc"
+  ],
+  "pattern-lighting": [
+    "44fc20fc6aa83507",
+    "4c0daf8cda9a337e"
+  ],
+  "rib-lighting": [
+    "4549fe46807d08d6",
+    "5b072043ed6c19cb",
+    "745f87cfe70b8205",
+    "8686995d8a723efe",
+    "988856d305c9c890",
+    "bef1a1b54f3e4126",
+    "cfe68fd4ba17743e",
+    "d468eb881985b7e6",
+    "e85f552d29a1765c",
+    "ef2b8c5247a06b82",
+    "fd8c08016ec5abe6"
+  ],
+  "graphic-scale": [
+    "45ba50a81edd0d70",
+    "9891fa6a71ddac92"
+  ],
+  "sail-separation": [
+    "46d2ffcfad3d14ec"
+  ],
+  "metal-ribs": [
+    "4702ae8c8a72ffe6"
+  ],
+  "detail-separation": [
+    "4815ec9bca855272"
+  ],
+  "curved-depth": [
+    "48b1fb572833f8f8"
+  ],
+  "repeated-fins": [
+    "493950537cc3ec2c"
+  ],
+  "crossed-supports": [
+    "49541cc67c1b99cb",
+    "543a0398ef501923",
+    "b6dde4a7d1fc00c2"
+  ],
+  "vehicle-layout": [
+    "496d16dbe62da8b1",
+    "55f4b4ffde0974de",
+    "7f57b75afeef779f",
+    "87e080b84bf59f9c"
+  ],
+  "sign-separation": [
+    "49adca51dd111824",
+    "56252d0b6e394186",
+    "743932cb6a03318d",
+    "89e6e5289e12fc50"
+  ],
+  "table-glow": [
+    "49b5f73b8445f7a4"
+  ],
+  "frontal-pattern": [
+    "4a3ba2deecf7bda2",
+    "555fb6862fb54dc3"
+  ],
+  "display-lighting": [
+    "4b4519ba87c6f2fb",
+    "772c723d0be98695",
+    "826ef0f0de7c4e40"
+  ],
+  "flared-column": [
+    "4bb8afdb5c159934",
+    "99caa69b7819406f",
+    "a427e47055098d46",
+    "b5dbeab40ccc53ac"
+  ],
+  "support-separation": [
+    "4c62aa439b77a6a7"
+  ],
+  "thin-detail": [
+    "4d09bc80523b2ca5",
+    "928a36fbc6a0b675"
+  ],
+  "entry-lighting": [
+    "4d2bef5ec70edece",
+    "4d527ad0448a0d7f",
+    "5c984623bbff48e6",
+    "66ba255251d2cf3c",
+    "6f38e9c38fe1307a"
+  ],
+  "panel-depth": [
+    "4e660f58f6b7c128",
+    "61e3b8fdf644c405",
+    "b46b379fbb8c9ba9"
+  ],
+  "gold-lighting": [
+    "4ea0922b29776aad"
+  ],
+  "white-separation": [
+    "4ea412e1fe6e235f",
+    "69527eaba194efff",
+    "7ce772956e4eb6e0",
+    "94f1d764b6178a37",
+    "b286487228776e0f",
+    "c43eddb6c443ce9a",
+    "c652dcea982f351a",
+    "d7610174d66445b9",
+    "db134200d2dead7d",
+    "e03a17b7560c95f7",
+    "efa5ed1b94bdcc78",
+    "f1eaab1d8409e83f",
+    "f4ffabb36c389e67",
+    "f650a7ea37572acb",
+    "f7f45d5c2ad58ef6",
+    "f8ff342954b53b07",
+    "fb420845f6f8b3d8"
+  ],
+  "grid-shadow": [
+    "4eb83fdaf64d03b1"
+  ],
+  "edge-glow": [
+    "4f05bf694b69dddb",
+    "5fa1048ec3911866"
+  ],
+  "overview-camera": [
+    "4fbc9624594c7caa"
+  ],
+  "vehicle-canopy": [
+    "4fed0179200417aa",
+    "b4858373b260191c"
+  ],
+  "panel-separation": [
+    "506fcd09bdcd2edb"
+  ],
+  "black-curves": [
+    "50b7051e037c635c"
+  ],
+  "transparent-roof": [
+    "50d8a8a0684ec204",
+    "b8a989cfb752673f"
+  ],
+  "vehicle-hierarchy": [
+    "51088c7339c95e6f"
+  ],
+  "hanging-panel": [
+    "51c2f7f6c44bc11e",
+    "abc13d0d2a8cbb92"
+  ],
+  "retail-layout": [
+    "51f9c88a90eb7dbc"
+  ],
+  "layout-lighting": [
+    "5224da3c4b63c0de"
+  ],
+  "ring-lighting": [
+    "5283a01393fbfe67",
+    "605c9e116573f5bc",
+    "75f4d090e100f66c",
+    "9c9f55fdab1f7bc7",
+    "a8186205cb08bef5",
+    "ebdbd475e7c0cf7f"
+  ],
+  "wood-relief": [
+    "5286b2993dc27d09"
+  ],
+  "material-separation": [
+    "53a3bc18babef63d",
+    "8ae1d6bbee13e480",
+    "b8f4bac06f1ce2f1"
+  ],
+  "fin-lighting": [
+    "541e94fdcfa06882",
+    "7b3d6948b88be8d0",
+    "95ad83b81e1b8740",
+    "9ea1e4453e8b4a2c",
+    "a82e151e9141e52d",
+    "d140c718430d2f73",
+    "f469030e3a96c4da"
+  ],
+  "stair-camera": [
+    "54209a70d3572180",
+    "686a1d469699ae36",
+    "76d497ba3fdd8284",
+    "8189b9f4ab122aeb",
+    "9ff142e5b6c27e78",
+    "a89d1cae5590711f",
+    "b579a4cde264c5a4",
+    "c55aec96646beed7",
+    "d7407d0f410478b2"
+  ],
+  "alcove-lighting": [
+    "542704941cc1cc84"
+  ],
+  "canopy-fill": [
+    "54e662a0a23809fb",
+    "85781a1dd0e9b3da",
+    "ab636294d87d7c87"
+  ],
+  "seating-lighting": [
+    "5587a59851ab7c32",
+    "5bc71617ccb8014b",
+    "7eaf8610b55a879b",
+    "85618192cbc0e367",
+    "9d9e071bb3fd30e3",
+    "a36d092bd6d19f56",
+    "aaa2fe0ebc19e62e",
+    "b55a992b4481a587",
+    "c09c194fad5d8d51"
+  ],
+  "roof-overview": [
+    "558d076aa1319da8",
+    "58d27e4c00f34f28",
+    "73db9dad307c9f8e",
+    "81aa9eed2a181740"
+  ],
+  "pin-lighting": [
+    "5678d23b19005ad9"
+  ],
+  "crowd-context": [
+    "567d9efd3d3a5881",
+    "7c3ee41cece9b024",
+    "bb8a85f910b75281"
+  ],
+  "grey-lighting": [
+    "56df34b5ca239e07"
+  ],
+  "graphic-only-view": [
+    "58622794f6474bd7"
+  ],
+  "upper-deck": [
+    "58c72fac109fb865",
+    "a264c4cbf48d7aa8"
+  ],
+  "striped-wall": [
+    "58e43c5f1f54af55"
+  ],
+  "sail-lighting": [
+    "59708777f8d7a1d6",
+    "632a95949850d5c3",
+    "9d0b517429ad6f67",
+    "a5c03806332e5743"
+  ],
+  "dark-bars": [
+    "597e1a52a5767b90"
+  ],
+  "screen-ceiling": [
+    "598f800cc34faf98",
+    "687336fc873b018e",
+    "92d18488c9e57324"
+  ],
+  "lettering-separation": [
+    "59bf7f2a70f26815"
+  ],
+  "sign-hierarchy": [
+    "5a51b1ec82dffe6a",
+    "6a84e6afeeada002"
+  ],
+  "ring-separation": [
+    "5b5fb20735ec35e7",
+    "6353ca31fd8d9770",
+    "83f15c29fefc9c46",
+    "91e6f6642ac4f1c4"
+  ],
+  "thin-rails": [
+    "5bc1324b6891a85e",
+    "97b394b2a079a3b8",
+    "a087beb587f60c4a"
+  ],
+  "vehicle-camera": [
+    "5c2d82a8c704c7c2"
+  ],
+  "display-layout": [
+    "5cc9ee88c1f07ec2",
+    "9128c1fd0906de44"
+  ],
+  "product-exposure": [
+    "5ce8b1c3d80c5f5b",
+    "6d0b15d156da2a4b",
+    "bcc890a45108e7d0"
+  ],
+  "cutout-lighting": [
+    "5d6cd3f25d645390",
+    "7828ff0c43828347",
+    "9c8ed4030912ff97",
+    "b8387c2b5ed12873"
+  ],
+  "yellow-exposure": [
+    "5db090786e9264d0",
+    "a11f09104b3f1f4b"
+  ],
+  "feature-lighting": [
+    "5e693dd7ee338a4b"
+  ],
+  "sign-lighting": [
+    "5f5dfb681607cdfe"
+  ],
+  "portrait-occlusion": [
+    "5feabc3321988705",
+    "7c2d4c0bf397599e"
+  ],
+  "window-lighting": [
+    "606b0418e01e7624",
+    "85b7d5b5a48b4452"
+  ],
+  "overhead-layout": [
+    "627ebf26d8caedf2"
+  ],
+  "wire-grid": [
+    "62842fc8d7c680b2"
+  ],
+  "product-lighting": [
+    "6403354dd0249039",
+    "8962ca7ed9a7a2df",
+    "89f0047c31ff919e",
+    "8fa304c8162a51f5",
+    "981408b53cfd433d",
+    "b0dd250f73e6fa8a",
+    "b1738a7e2cf285ab",
+    "b7d3d5e5578dffbd",
+    "dd482d3d4d418c33",
+    "defd3bf509cf5d47",
+    "e0fdd829aa2bf64c",
+    "e8716c2d983baf79",
+    "e97415db97a17b4f",
+    "effe9595c302f7c0",
+    "faa9f09a30bdb851"
+  ],
+  "beam-separation": [
+    "649f77a58e799474"
+  ],
+  "counter-glow": [
+    "64a3c23871a74c17"
+  ],
+  "partition-layout": [
+    "64e295f8ddfa350e",
+    "96be9244b98ae349"
+  ],
+  "tower-lighting": [
+    "65961bddb385deee",
+    "7ab58d278eda0330",
+    "95050b5f9ace8bbb"
+  ],
+  "curved-display": [
+    "65c820d0a17b21a7"
+  ],
+  "block-lighting": [
+    "6610fb04a5718e34",
+    "a9c426bea14337de"
+  ],
+  "column-separation": [
+    "661bd305f39523e1",
+    "935f9efbfd916255"
+  ],
+  "glow-hierarchy": [
+    "66d216dab2e43295"
+  ],
+  "truss-lighting": [
+    "67e86b0c3d08965b",
+    "95a3659f23d4633c",
+    "b86ef822f150b5f2",
+    "d23ec3f52dd874f5",
+    "dedf3d397621fa47"
+  ],
+  "stair-lighting": [
+    "68356e1dc3395d53",
+    "d0f28ac27a917be2"
+  ],
+  "arch-separation": [
+    "693ebd973e5a451b"
+  ],
+  "faceted-lighting": [
+    "69bb314961b08532"
+  ],
+  "bicycle-lighting": [
+    "6a1f275028e423d1"
+  ],
+  "entry-camera": [
+    "6a9b51419b3d7a8e"
+  ],
+  "floating-header": [
+    "6b6e9f8118e95c16"
+  ],
+  "disc-framing": [
+    "6c4843924c7f5ba3"
+  ],
+  "leaf-framing": [
+    "6ee268f054a7582d"
+  ],
+  "lettering-occlusion": [
+    "6ef0d21bcb854f25"
+  ],
+  "black-beams": [
+    "6ef9cbbe2c706618"
+  ],
+  "layered-fascia": [
+    "7119b8a246b0efb4",
+    "99dcbaf1ba508d6c",
+    "b6707b34f1ef4aab"
+  ],
+  "equipment-context": [
+    "72eb81e67006f105"
+  ],
+  "screen-lighting": [
+    "738c9298a8b87f2e",
+    "9f776fb5a74bc965",
+    "b2af76e4587ae35f"
+  ],
+  "display-scale": [
+    "763a32edb469af76"
+  ],
+  "wall-lighting": [
+    "79f9cd74aa358a95"
+  ],
+  "seating-camera": [
+    "7a8406560cba8dae"
+  ],
+  "white-volumes": [
+    "7b1a18a7a99f865b"
+  ],
+  "lantern-lighting": [
+    "7b6c5b09de2adf2f"
+  ],
+  "display-glazing": [
+    "7b84d4e1b64c001c",
+    "83f55135fe3ef5f2",
+    "b87bf24bb6f769b9"
+  ],
+  "ring-glow": [
+    "7b9a78f43b8b3036"
+  ],
+  "tall-kiosk": [
+    "7ba568ebaabc14eb"
+  ],
+  "classical-lighting": [
+    "7c4a24e90c3b2237",
+    "83dbf879c659224c",
+    "8fc58d3e4e50605c",
+    "b695b138941430a8"
+  ],
+  "kiosk-layout": [
+    "7d4c02aa703f0185"
+  ],
+  "roof-lighting": [
+    "7dbdfe27962d8497"
+  ],
+  "wavy-wall": [
+    "7de35e6c32055d3a"
+  ],
+  "display-occlusion": [
+    "800d7fc017ecc4a9"
+  ],
+  "step-lighting": [
+    "80ecfc22e7c6790f",
+    "ac9f9286c5502240"
+  ],
+  "loop-lighting": [
+    "81be6171ce1dd13d"
+  ],
+  "circle-separation": [
+    "82109c4324d94bbb",
+    "987e4bf7d3b87061",
+    "a9b0b7744c44f9de"
+  ],
+  "portal-depth": [
+    "82187453b213a6ad",
+    "cbe22878e5e7b6af",
+    "da9cf55e713a7120",
+    "dc54ca3065e1125a",
+    "e2cf88aafc724789",
+    "f415acb99339526a",
+    "fa83008ab482641c",
+    "ffaef0c4a371cb3e"
+  ],
+  "ring-layout": [
+    "8230ac04fb86e9a4"
+  ],
+  "pendant-occlusion": [
+    "830c78eac6d3e1fa",
+    "b62c76a92e59b1db"
+  ],
+  "kiosk-camera": [
+    "8341a75d62580981",
+    "df836b66f337e714"
+  ],
+  "island-lighting": [
+    "836721a77d5e25df"
+  ],
+  "curved-sign": [
+    "83c6cb527eda730c",
+    "c2473a0e37929031",
+    "c5786b8575868dec",
+    "e2386a75e0838e28",
+    "e5c5e981a085e727",
+    "ea48bd6bb6ebf6ad"
+  ],
+  "green-exposure": [
+    "83e0968a906e862e",
+    "a6b9fd22e6c8c3f2"
+  ],
+  "people-lighting": [
+    "851e6818b8753633"
+  ],
+  "product-packshot": [
+    "85ad6fd8f59b989c"
+  ],
+  "white-products": [
+    "85cf02a1aad94cf5"
+  ],
+  "glazing-grid": [
+    "8614ce36dbdc1afc"
+  ],
+  "gallery-lighting": [
+    "86bb555ac3c47c59"
+  ],
+  "window-exposure": [
+    "871d62f394c9c454"
+  ],
+  "crossed-arches": [
+    "873d75514c30aa2d"
+  ],
+  "screen-separation": [
+    "8755ed055bc1cdb4"
+  ],
+  "textured-arch": [
+    "88071f950c38e3a8"
+  ],
+  "decorative-detail": [
+    "886016b54bd92184"
+  ],
+  "counter-scale": [
+    "891394073fee1ed3"
+  ],
+  "ceiling-loops": [
+    "8934ea166162b920"
+  ],
+  "sign-glazing": [
+    "8942c92972c606b6",
+    "90466124ccdae94c"
+  ],
+  "petal-lighting": [
+    "8b29d9203cad1983",
+    "a93bb9d80f8d32e5"
+  ],
+  "ring-occlusion": [
+    "8b868aa177151def"
+  ],
+  "screen-people": [
+    "8bdb9b540eb077ba"
+  ],
+  "floating-sign": [
+    "8d0544511786d884"
+  ],
+  "pattern-hierarchy": [
+    "8d50bb3c26f25f9c"
+  ],
+  "ceiling-exposure": [
+    "8d59e2f4fdb4c4bb",
+    "d307aac1c8109619",
+    "ec1d1e3a9058f283",
+    "f6fcbe4ab1002977",
+    "f92ab18431e434e0"
+  ],
+  "stair-glazing": [
+    "8f930c8b9df8d92c"
+  ],
+  "lattice-separation": [
+    "8fb16b50ab32e0d6",
+    "bc5875177fb5a7e8"
+  ],
+  "portrait-framing": [
+    "905e29574ec00edd"
+  ],
+  "textured-lighting": [
+    "914646397fc2b0b3",
+    "ab176b2a70eeb273"
+  ],
+  "white-curves": [
+    "91d3cfb2e58250af",
+    "a90f13f862e3e4a0",
+    "b171f2572c374ade"
+  ],
+  "flare-control": [
+    "9220f1253e77b977"
+  ],
+  "hall-flare": [
+    "93edba502567fec2"
+  ],
+  "kiosk-lighting": [
+    "93efc2a0a3339e62",
+    "af971f0f8dc28ad1"
+  ],
+  "portrait-hierarchy": [
+    "93f04ac635e4bb1c"
+  ],
+  "door-lighting": [
+    "95615be6170f37fa"
+  ],
+  "disc-separation": [
+    "95677a857e5c6471"
+  ],
+  "sign-readability": [
+    "958851a971506039"
+  ],
+  "portal-layout": [
+    "960fca5fbfd04102",
+    "bcb19e54537bdcf7"
+  ],
+  "counter-layout": [
+    "9625efe4c57b6e70",
+    "a5a9c2fd4419bd0a",
+    "abd710004bfe7183"
+  ],
+  "open-tower": [
+    "9698b20013d81147",
+    "b862f12bfa79bf81"
+  ],
+  "construction-context": [
+    "972dea0614abe90d"
+  ],
+  "arch-lighting": [
+    "97a65ea0c8fea6a1",
+    "b783699d1f234e01",
+    "f5c0b0496e4534de"
+  ],
+  "beam-hierarchy": [
+    "980415b340625068"
+  ],
+  "nested-frame": [
+    "983e1a70741bf057"
+  ],
+  "fashion-lighting": [
+    "99ca722b68b609d4",
+    "b42ffd697bd17918"
+  ],
+  "fine-detail": [
+    "9a338e9df6f9d435"
+  ],
+  "graphic-framing": [
+    "9a53ad0bbb31fef3",
+    "d7ae00055f302bf0"
+  ],
+  "dark-cylinder": [
+    "9bb8668b93f35d67"
+  ],
+  "wave-framing": [
+    "9d81a070cfaac8e4"
+  ],
+  "glass-tables": [
+    "9dbf9ae9b9b92edc"
+  ],
+  "portal-separation": [
+    "9f8a6415693dd3a4"
+  ],
+  "warm-bays": [
+    "a018f144d141ad34"
+  ],
+  "platform-lighting": [
+    "a07e41c69f210590"
+  ],
+  "equipment-page": [
+    "a0949f85a5ab0711"
+  ],
+  "panel-lighting": [
+    "a1486ce288223cc9"
+  ],
+  "wing-framing": [
+    "a1fed98b3ef13430"
+  ],
+  "dark-tower": [
+    "a2e134677b804503"
+  ],
+  "frame-depth": [
+    "a52b20e9dd63d5fe"
+  ],
+  "light-slots": [
+    "a533a80eb4747211"
+  ],
+  "classical-glazing": [
+    "a5f77b05b1f74586"
+  ],
+  "canopy-depth": [
+    "a7a298a2371105a4"
+  ],
+  "radial-layout": [
+    "a7fe422926be33b2"
+  ],
+  "niche-lighting": [
+    "a83f4452e40affb0",
+    "bd35a3fb45730825",
+    "d57bbf6b92de1525",
+    "e21b9a5f38d50fbb",
+    "fcbd319e3a4ce4ad"
+  ],
+  "portrait-lighting": [
+    "ad6280916a8a637c"
+  ],
+  "workstation-layout": [
+    "ae160cde02b6f1b2"
+  ],
+  "white-model": [
+    "af7eb2851c3e85bd"
+  ],
+  "tree-silhouette": [
+    "b0177fd38ea1f5e0"
+  ],
+  "shell-lighting": [
+    "b0cb109c7e8b40af"
+  ],
+  "portrait-scale": [
+    "b398e8f6bd1023f7"
+  ],
+  "green-texture": [
+    "b4d824cad42018ce"
+  ],
+  "lounge-lighting": [
+    "b75639c8172ccd4b"
+  ],
+  "tower-separation": [
+    "b7b33cf241bdb8d8"
+  ],
+  "tall-sign": [
+    "b813493de3469e58"
+  ],
+  "hanging-glazing": [
+    "b95571fcca31f3ad"
+  ],
+  "cutout-exposure": [
+    "b958702d2edcf017"
+  ],
+  "curved-glazing": [
+    "b983bbafd8b14c25"
+  ],
+  "stair-layout": [
+    "b9843e5f4bcd3d6b"
+  ],
+  "striped-fascia": [
+    "ba28452fbc5308a7"
+  ],
+  "white-plinths": [
+    "ba97fef235327982"
+  ],
+  "white-depth": [
+    "bb6595edc2ae7e6b"
+  ],
+  "led-exposure": [
+    "bc4e1e168c7d989d"
+  ],
+  "faceted-glazing": [
+    "bd0db5cbe5473b92"
+  ],
+  "dark-arches": [
+    "bd6e301598783216"
+  ],
+  "shelf-rhythm": [
+    "c10cc8697c3f9915"
+  ],
+  "graphic-presentation": [
+    "c1543109a577b428",
+    "cb18fe079d3452bb"
+  ],
+  "saturated-surfaces": [
+    "c1aadd61a76df28d",
+    "db8522936580c417",
+    "fe8e1208d8699ad0"
+  ],
+  "tower-framing": [
+    "c2a26bef9a66b189",
+    "c8f047482128d38d",
+    "d276213e46121e53",
+    "d8537ebc4f92a260",
+    "de0e7aec1e47cad9",
+    "f6acf30778f01e36"
+  ],
+  "under-deck-lighting": [
+    "c3264bd27ad9c3d2",
+    "d9a5bc60802e2ea8",
+    "ebdb613192a82dbc",
+    "f68c66eab400495c",
+    "f70c296144dbe298"
+  ],
+  "metal-separation": [
+    "c3eed97ada094276"
+  ],
+  "ceiling-camera": [
+    "c4408bc0c3633c99"
+  ],
+  "canopy-camera": [
+    "c51010ce1e3511ef"
+  ],
+  "translucent-canopy": [
+    "c566b327988ab4ac",
+    "c9e31e62231396e1",
+    "ef017abf7d7bdad4"
+  ],
+  "lattice-detail": [
+    "c57e49d6d96751c9"
+  ],
+  "metal-reflections": [
+    "c5802d4838b14321",
+    "c7af8a407c81c208",
+    "cf13803057821859",
+    "d644e959bea0a400",
+    "dc9ce3f3469657c2",
+    "dfc5ae06d3bb1718",
+    "e2baf8e957c9c942",
+    "e84d0542561d84e1",
+    "f97effa7dfa52268",
+    "fe42927e70f15de9",
+    "ffc3a82c4424ee47"
+  ],
+  "multi-view-consistency": [
+    "c5e01cf6d249f655",
+    "df6f2cbd08813998",
+    "ea6867c7733f2aed",
+    "f8392c2f8d30f32e"
+  ],
+  "hall-ceiling-separation": [
+    "c6134d9641007ade"
+  ],
+  "angular-camera": [
+    "c637c09baccba914",
+    "d499cc62eb36d265",
+    "da2e63f3009499bd",
+    "e6b29a3e4e46c58a"
+  ],
+  "warm-wall-lighting": [
+    "c64fc19d6257712a"
+  ],
+  "under-canopy-fill": [
+    "c6806449f46b8c08",
+    "dcd04411332ebff8",
+    "df8033d983ef536d",
+    "e8cf8deceb343b49",
+    "f7b052f010164910",
+    "f906f929e5afa496"
+  ],
+  "truss-contrast": [
+    "c6fb661df98f75d9",
+    "eb4a689346aa6233"
+  ],
+  "screen-reflection": [
+    "c702f5075f94c9c4"
+  ],
+  "floor-reflection": [
+    "c7c33d9106531e09",
+    "d0f3e3f1b97b9973",
+    "d37f86ff599331b4",
+    "e8a11c8f00737aea"
+  ],
+  "spotlight-pools": [
+    "c892d9ac0a42d1be",
+    "f50563b70754853f"
+  ],
+  "dark-surface": [
+    "c8b842c061fc0c4c",
+    "e09f05a3a92892f5"
+  ],
+  "translucent-piers": [
+    "c8e61e58fd9f07d3",
+    "cbb26dd4c87465e3"
+  ],
+  "metal-slats": [
+    "c8f69057e0f19da2"
+  ],
+  "white-balance": [
+    "c9a806d9f740b202"
+  ],
+  "preview-limit": [
+    "c9f3f8b6cd955b78",
+    "cd861fcc7bb99225",
+    "cdaec2b0d62d8e81",
+    "d2ae4cb2d230ff7b",
+    "d85c3c189964da00",
+    "db327e072f89beff",
+    "f139c09bacfe9bce",
+    "f285034b98047fd0",
+    "f6765a5fb0d3c862",
+    "f9e83c47fccf0dac",
+    "ff3d18f7d19bf394"
+  ],
+  "diagonal-camera": [
+    "c9f8d58b474aa555"
+  ],
+  "counter-occlusion": [
+    "ca98cc906a0e3c88",
+    "df38aa894d7c95c5",
+    "f29d7a224515aca3",
+    "f32998e01d0e1561"
+  ],
+  "presentation-sheet": [
+    "caa4b599cd21f90b",
+    "df8ad73f6ea3853d",
+    "e89a01dbd4cd60dc"
+  ],
+  "furniture-scale": [
+    "caef6b6015c3039d",
+    "f0589c601270e5f5"
+  ],
+  "beam-depth": [
+    "cafdd550491a2781"
+  ],
+  "slat-depth": [
+    "cb81a21c33b2fa26"
+  ],
+  "people-exposure": [
+    "cc3a5b0cf2214e35"
+  ],
+  "base-lighting": [
+    "ccbaffff74e7e1ff",
+    "d33fd58ec9736328",
+    "dddd37b5869ed8d9"
+  ],
+  "curved-material": [
+    "ccef1140e0171500"
+  ],
+  "colour-spill": [
+    "cd0dddb020d016a4",
+    "dbecc69f990b1332",
+    "e7a33251b6b2239f",
+    "f7cfbcb3a7b19991"
+  ],
+  "edge-lighting": [
+    "cd11e2494bb722e0",
+    "d00056473d641c64",
+    "d87ae27557309e38",
+    "e26497e9072b2c77",
+    "e4cbdc514e67e88f",
+    "e89f011b8e4e0dc2"
+  ],
+  "corner-occlusion": [
+    "cd6288f0322c0515"
+  ],
+  "display-exposure": [
+    "ce040021b02c93eb",
+    "d73cfcbe91b618be",
+    "dbee611d262f0f84"
+  ],
+  "wide-camera": [
+    "ce5256572af1fb9f",
+    "df12093b48c358d0",
+    "e80780971203dca4",
+    "ef73b8e0acd30154"
+  ],
+  "perforation-lighting": [
+    "ce566843358a6f1d"
+  ],
+  "front-camera": [
+    "ce59855097413233",
+    "e1b2d4d68c832d3d"
+  ],
+  "ring-depth": [
+    "ce84983f43da9690"
+  ],
+  "translucent-panels": [
+    "cee15c8a7d148a9b",
+    "e264b4a4035ad8e9",
+    "efe9b5b950c83ded"
+  ],
+  "contact-shadows": [
+    "cf34f003688926bc",
+    "f52ca3d865982bf0"
+  ],
+  "dark-exposure": [
+    "cfb0c220fbd19438",
+    "e4bd3c2efc51b67b"
+  ],
+  "plinth-lighting": [
+    "cfc32ffe3ea4de82"
+  ],
+  "portal-lighting": [
+    "cfdb4a347c94e902",
+    "d461c63041111367"
+  ],
+  "camera-distance": [
+    "d07fba3033000ef8"
+  ],
+  "panel-reflections": [
+    "d29a76a4e246c3bd"
+  ],
+  "silhouette-camera": [
+    "d2b2b69951e40df8"
+  ],
+  "vehicle-context": [
+    "d33a8086217d07ab"
+  ],
+  "vehicle-reflections": [
+    "d378b10816bf073e"
+  ],
+  "image-limit": [
+    "d428f5584e6a4bf7",
+    "dce5403e34eebb7f",
+    "e01a7397563677f8",
+    "f6ec2d6afc6abbaa",
+    "fbf04876c7cb2516"
+  ],
+  "photo-context": [
+    "d4898caa5dc7470b"
+  ],
+  "mixed-lighting": [
+    "d55e06b711d31ca3",
+    "dc2c12be4f349541",
+    "f2929194244b0f43"
+  ],
+  "lighting-hierarchy": [
+    "d55e5490dbcbb717",
+    "e0b5e58fbbcc46af",
+    "e42772ecebf09113",
+    "e8b292f88f0612f1",
+    "f205bdcc502f5eb2"
+  ],
+  "nested-form-camera": [
+    "d56c2eda0f9fabe5"
+  ],
+  "foreground-occlusion": [
+    "d5d7dcdba7b04ab2",
+    "fc1373795eb217eb"
+  ],
+  "warm-sign-lighting": [
+    "d72245b0b8a553fe"
+  ],
+  "arch-depth": [
+    "d754dc765264e507"
+  ],
+  "diagonal-lighting": [
+    "d7c9db0306050d95"
+  ],
+  "background-contrast": [
+    "d83e2a0a6fb7372d"
+  ],
+  "dark-recess": [
+    "d8d005641b11bd16"
+  ],
+  "shelf-camera": [
+    "d9f9ab1d0dc8a1c2"
+  ],
+  "vertical-trim": [
+    "da8a9e3b5da86a20"
+  ],
+  "furniture-reflections": [
+    "dab08f486028c0db",
+    "e63ab364b4dfc7e6"
+  ],
+  "sculptural-lighting": [
+    "dabcceed32c6fffe",
+    "f5f888ce186a071c"
+  ],
+  "two-level-camera": [
+    "db11ff6d28296122"
+  ],
+  "curved-occlusion": [
+    "dc3b7d2d110082d1",
+    "f403e545babc5330",
+    "fcaa35e90acaf558"
+  ],
+  "repeated-form-camera": [
+    "dd445793eb742597"
+  ],
+  "shelf-exposure": [
+    "dd5ae1ad13d5973a",
+    "ea07f210de01d535"
+  ],
+  "angular-lighting": [
+    "ddf5d2df75477730",
+    "f74d56e28fb731ca",
+    "fe04479d1bdb27df",
+    "ff185d7b0a5344ff"
+  ],
+  "detail-camera": [
+    "de2d08475870d4c7"
+  ],
+  "layered-lighting": [
+    "e034d5663e94ba07"
+  ],
+  "opening-camera": [
+    "e15b0466642eb51f"
+  ],
+  "symmetry-camera": [
+    "e2624e9b8a7548a6"
+  ],
+  "tower-camera": [
+    "e368e3cc171c439f"
+  ],
+  "frame-lighting": [
+    "e45b4931bb2df1d5"
+  ],
+  "product-camera": [
+    "e5982b5d3203dc34",
+    "f256157269a9b592"
+  ],
+  "metal-rings": [
+    "e608f086e577216a",
+    "e779eb599cb0fffa",
+    "f0088317abd2df5f"
+  ],
+  "slender-frame": [
+    "e697a2b63c8b1cd1"
+  ],
+  "emissive-exposure": [
+    "e854f3cac8913b5e",
+    "eb851b09c917f7d0",
+    "ec94fdffde8f83b3"
+  ],
+  "circular-camera": [
+    "e8c206a553553c9f"
+  ],
+  "wall-accent-lighting": [
+    "e9488b9a6cd11ca6"
+  ],
+  "opening-lighting": [
+    "e949cd520633908a"
+  ],
+  "warm-lighting": [
+    "e9c16a0266c5a071"
+  ],
+  "blank-fascia": [
+    "eb03bad04731e1fe"
+  ],
+  "pier-occlusion": [
+    "ebb5bd0aecbcf0ac",
+    "f627ddf90afe73b3",
+    "fda7097451a42d59"
+  ],
+  "emblem-lighting": [
+    "ec09f4542f9548b1"
+  ],
+  "pier-camera": [
+    "ed815dff69cf871f"
+  ],
+  "tensile-lighting": [
+    "effdd4d6222c10d0",
+    "f77bdd5816b4eace",
+    "fa5935000f438a1e"
+  ],
+  "floor-pattern": [
+    "f023e74e1fd9eb39"
+  ],
+  "artwork-lighting": [
+    "f148f7839fdb9099"
+  ],
+  "pier-lighting": [
+    "f306cd6c90ef9f43"
+  ],
+  "presentation-limit": [
+    "f3743e36fcb29379",
+    "f428617cbd133bbf"
+  ],
+  "circular-lighting": [
+    "f37cc59dcc72c519"
+  ],
+  "themed-facade": [
+    "f3af9c3d8b5efa52"
+  ],
+  "facade-lighting": [
+    "f72b6e98f5aefdf3"
+  ],
+  "framed-camera": [
+    "f8271521d2da0aab"
+  ],
+  "repeated-form-lighting": [
+    "fb07da13d94d6603"
+  ],
+  "translucent-partitions": [
+    "fb85ff428f2df834"
+  ],
+  "glass-counter": [
+    "fe10181657d410c8"
+  ],
+  "arch-camera": [
+    "ff3a2029f13060b6"
+  ]
+}
