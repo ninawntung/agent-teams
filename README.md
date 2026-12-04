@@ -6,7 +6,7 @@ Two teams of AI assistants for event design work, run from a dashboard on your o
 - **3D Agent Team**: exhibition booths, from brief and references through mood pictures, a SketchUp model ready for V-Ray, to AutoCAD drawings.
 - **Logo Agent**: the Logo Layout Tool used by the 2D team's Logo Agent.
 
-**How to use the teams:** open [USER-GUIDE.html](USER-GUIDE.html) in your browser.
+**How to use the teams:** read the user guide online at https://ninawntung.github.io/agent-teams/ (or open `USER-GUIDE.html` from the download).
 
 © ninawntung. All rights reserved. You may read this repository; no licence is granted to copy or reuse it.
 
