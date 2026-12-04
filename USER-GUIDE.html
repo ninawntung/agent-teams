@@ -28,6 +28,9 @@
   code { background:var(--bg); padding:1px 5px; border-radius:4px; font-size:14px; }
   .tag { display:inline-block; font-size:12px; padding:1px 8px; border-radius:10px; background:var(--bg); color:var(--muted); margin-left:6px; }
   details { border:1px solid var(--line); border-radius:8px; padding:8px 14px; margin:8px 0; }
+  figure { margin:18px 0 22px; }
+  figure img { width:100%; height:auto; border:1px solid var(--line); border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,.06); }
+  figcaption { color:var(--muted); font-size:14px; margin-top:6px; }
   summary { cursor:pointer; font-weight:600; }
   footer { color:var(--muted); font-size:13px; text-align:center; padding:20px; }
 </style>
@@ -102,6 +105,7 @@
 <tr><td><b>Consultant</b> / <b>Agent Upgrade</b></td><td>Same as the 2D team: questions about past work / changes to the team.</td></tr>
 </table>
 <p style="color:var(--muted);font-size:14px">Paused or retired (hidden on the dashboard): FreeCAD Modeler, Revit BIM, Blender Render, Three.js Preview.</p>
+<figure><img src="guide-images/dashboard-3d-board.png" alt="3D team dashboard: live team board with one card per agent, a Connections check and the booth pipeline"><figcaption>The 3D dashboard. Each card is one agent. <b>Connections</b> checks that SketchUp and AutoCAD are reachable, and <b>Booth pipeline</b> follows your project through the five stages.</figcaption></figure>
 
 <h2 id="run">4. Starting a run from the dashboard</h2>
 <ol>
@@ -111,9 +115,16 @@
   <li><b>Project</b>: paste the client's project folder, e.g. <code>D:\Clients\Harbour</code>. This tells the agent which client it is working on. It must already exist.</li>
   <li><b>Save in</b> (optional): the folder where finished files should go. Leave it blank to use the project's usual place.</li>
   <li>Type your request in plain words. Attach files if needed.</li>
-  <li>Tick <b>New Agent</b> to open a fresh window, or leave it unticked to continue in the current one. Press <b>Send</b>.</li>
+  <li>Tick <b>New window</b> to open a fresh agent window, or leave it unticked to continue in the window chosen under <b>Current agent window</b>. Press <b>Send</b>.</li>
   <li>Watch the <b>Live team board</b>: green = working, amber = waiting for you, red = blocked, blue = done.</li>
 </ol>
+
+<h3>What you will see</h3>
+<figure><img src="guide-images/dashboard-2d-board.png" alt="2D team dashboard: live team board with a card for each agent and a Recent steps list"><figcaption><b>1. The live team board</b> (top of the 2D dashboard). One card per agent shows if it is idle, working, waiting or done. <b>Recent steps</b> lists what the agents just finished.</figcaption></figure>
+<figure><img src="guide-images/dashboard-2d-request.png" alt="Request form: agent list on the left; workflow tick boxes, request text, Project, Save in, attachments, engine and New window on the right"><figcaption><b>2. Sending a request.</b> Left: choose who to ask. Right: tick a workflow if it fits, type your request, fill in <b>Project</b> (and <b>Save in</b> if you like), attach files, choose <b>Run with</b> (Codex or Claude), tick <b>New window</b>, then press <b>Send</b>.</figcaption></figure>
+<figure><img src="guide-images/agent-window-cli.png" alt="An agent window: a dark command-line window where the agent writes its answer"><figcaption><b>3. The agent window.</b> After you press Send, a window like this opens. The agent shows its work and answers here. When it asks you something, type your reply after the <code>&gt;</code> and press Enter. You can also reply from the dashboard: untick <b>New window</b> and choose this window under <b>Current agent window</b>.</figcaption></figure>
+<figure><img src="guide-images/dashboard-2d-usage.png" alt="Usage section with time and subscription allowance per task and token records per agent"><figcaption><b>4. Usage</b> (bottom of the dashboard). It shows time and subscription allowance per task, and each agent's share of tokens. Click <b>Refresh</b> to update.</figcaption></figure>
+<figure><img src="guide-images/dashboard-3d-request.png" alt="3D team request form with agents grouped by stage on the left"><figcaption>The 3D dashboard works the same way: choose the <b>Team (Coordinator)</b> or one agent, describe the booth, set the Project folder and press <b>Send</b>.</figcaption></figure>
 <div class="box tip"><b>Good habits:</b> one client per window. Start a new window for another client. When the board turns amber, the agent is waiting for <b>your</b> answer in its window.</div>
 
 <h2 id="files">5. Where project files and outputs go</h2>

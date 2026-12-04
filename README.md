@@ -46,7 +46,7 @@ Client projects, past requests, logs, live status, saved sessions, backups, the 
 | Problem | Fix |
 |---|---|
 | Dashboard window closes at once / "python not found" | Reinstall Python with **Add Python to PATH**, then run `Setup.cmd` again. |
-| Send does nothing | Tick **New Agent** and send again; finish any login or approval screen in the new window. |
+| Send does nothing | Tick **New window** and send again; finish any login or approval screen in the new window. |
 | Affinity not connected | Open Affinity and the document; check the Affinity connection is on in Claude. |
 | SketchUp step fails | In SketchUp: **Extensions > MCP Server > Start Server** (every time SketchUp opens). |
 | AutoCAD step fails | Open full AutoCAD with a saved drawing; approve `omnibridge` when Claude asks. |
